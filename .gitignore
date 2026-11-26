@@ -1,0 +1,13 @@
+# CAD / CAE large solver scratch & binary files
+*.h3d
+*.fem
+*.sh
+*.hm
+*.stat
+*.dab
+*.SLDPRT
+*.STEP
+*.IGS
+__pycache__/
+.DS_Store
+Thumbs.db
