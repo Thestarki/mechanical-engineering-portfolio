@@ -35,45 +35,59 @@ This two-phase structural engineering case study evaluates and optimizes a steel
 
 ---
 
-## Memorial de Cálculo Completo (Folhas 0 a 7)
+## Memorial de Cálculo Passo a Passo (Folhas 0 a 7)
 
-> Versão em texto integral do documento [`Memorial_de_calculo_Assoalho_estrutural_de_chassi.pdf`](./reports/Memorial_de_calculo_Assoalho_estrutural_de_chassi.pdf) gerado automaticamente por [`estudo_estrutural_assoalho.ipynb`](./estudo_estrutural_assoalho.ipynb).
+> Versão integral e comentada do memorial [`Memorial_de_calculo_Assoalho_estrutural_de_chassi.pdf`](./reports/Memorial_de_calculo_Assoalho_estrutural_de_chassi.pdf), cujos números são gerados diretamente pelo notebook [`estudo_estrutural_assoalho.ipynb`](./estudo_estrutural_assoalho.ipynb).
 
 ### Folha 0 — Dados de entrada
+
+Todos os parâmetros abaixo são centralizados na Seção 1 do notebook com marcador explícito de origem (`[CAD]`, `[FEA]`, `[OptiStruct]`, `[cat]`, `[adotado]` ou `[req.]`) para garantir rastreabilidade integral.
 
 | Nome | Símbolo | Valor | Unidade | Origem |
 |---|:---:|---:|:---:|:---:|
 | Largura do assoalho (X) | $X$ | 900,00 | mm | `[CAD]` |
 | Comprimento do assoalho (Y) | $Y$ | 1400,00 | mm | `[CAD]` |
-| Espessura baseline V2 (5/16'') | $t_{\mathrm{0}}$ | 7,93 | mm | `[CAD]` |
-| Vão livre 1 (entre Apoios 1 e 2) | $L_{\mathrm{1}}$ | 308,90 | mm | `[FEA]` |
-| Vão livre crítico 2 (entre Apoios 2 e 3) | $L_{\mathrm{2}}$ | 376,70 | mm | `[FEA]` |
-| Massa baseline V2 | $m_{\mathrm{0}}$ | 75,72 | kg | `[FEA]` |
+| Espessura baseline V2 (5/16'') | $t_{\text{0}}$ | 7,93 | mm | `[CAD]` |
+| Vão livre 1 (entre Apoios 1 e 2) | $L_{\text{1}}$ | 308,90 | mm | `[FEA]` |
+| Vão livre crítico 2 (entre Apoios 2 e 3) | $L_{\text{2}}$ | 376,70 | mm | `[FEA]` |
+| Massa baseline V2 | $m_{\text{0}}$ | 75,72 | kg | `[FEA]` |
 | Módulo de elasticidade do aço | $E$ | 210000,00 | MPa | `[cat]` |
 | Coeficiente de Poisson | $\nu$ | 0,3000 | – | `[cat]` |
 | Massa específica do aço | $\rho$ | 7850,00 | kg/m³ | `[cat]` |
-| Tensão de escoamento (ASTM A36) | $S_{\mathrm{y}}$ | 250,00 | MPa | `[cat]` |
-| Elementos sólidos CTETRA4 | $N_{\mathrm{el}}$ | 601999 | – | `[FEA]` |
-| Graus de liberdade ativos | $N_{\mathrm{GDL}}$ | 380670 | – | `[FEA]` |
-| Carga estática vertical total | $F_{\mathrm{z}}$ | 2373,65 | N | `[FEA]` |
-| Pressão média na borda direita do Vão 2 | $q_{\mathrm{eq}}$ | 5,84 | kPa | `[FEA]` |
-| Deslocamento máximo FEA (Grid 2782) | $w_{\mathrm{FEA}}$ | 0,0313 | mm | `[FEA]` |
-| Compliance baseline (OptiStruct) | $C_{\mathrm{V2}}$ | 5,88 | N·mm | `[FEA]` |
-| Espessura da chapa na topologia (3/16'') | $t_{\mathrm{top}}$ | 4,76 | mm | `[CAD]` |
-| Massa cheia do Design Space (PSOLID 1) | $m_{\mathrm{des0}}$ | 45,21 | kg | `[OptiStruct]` |
-| Massa fixa do Non-Design Space (PSOLID 2) | $m_{\mathrm{nd}}$ | 0,2750 | kg | `[OptiStruct]` |
-| Carga total no deck SIMP (13 pontos) | $F_{\mathrm{top}}$ | 1950,00 | N | `[OptiStruct]` |
-| Membro mínimo (DTPL MEMBSIZ) | $d_{\mathrm{min}}$ | 10,00 | mm | `[OptiStruct]` |
-| Limite de flecha no Vão 2 (L_2/500) | $w_{\mathrm{lim}}$ | 0,7534 | mm | `[req.]` |
-| Fator de segurança estático mínimo (1g) | $FS_{\mathrm{1g}}$ | 2,00 | – | `[req.]` |
-| Fator de segurança dinâmico mínimo (3g) | $FS_{\mathrm{3g}}$ | 1,50 | – | `[req.]` |
+| Tensão de escoamento (ASTM A36) | $S_{\text{y}}$ | 250,00 | MPa | `[cat]` |
+| Elementos sólidos CTETRA4 | $N_{\text{el}}$ | 601999 | – | `[FEA]` |
+| Graus de liberdade ativos | $N_{\text{GDL}}$ | 380670 | – | `[FEA]` |
+| Carga estática vertical total | $F_{\text{z}}$ | 2373,65 | N | `[FEA]` |
+| Pressão média na borda direita do Vão 2 | $q_{\text{eq}}$ | 5,84 | kPa | `[FEA]` |
+| Deslocamento máximo FEA (Grid 2782) | $w_{\text{FEA}}$ | 0,0313 | mm | `[FEA]` |
+| Compliance baseline (OptiStruct) | $C_{\text{V2}}$ | 5,88 | N·mm | `[FEA]` |
+| Espessura da chapa na topologia (3/16'') | $t_{\text{top}}$ | 4,76 | mm | `[CAD]` |
+| Massa cheia do Design Space (PSOLID 1) | $m_{\text{des0}}$ | 45,21 | kg | `[OptiStruct]` |
+| Massa fixa do Non-Design Space (PSOLID 2) | $m_{\text{nd}}$ | 0,2750 | kg | `[OptiStruct]` |
+| Carga total no deck SIMP (13 pontos) | $F_{\text{top}}$ | 1950,00 | N | `[OptiStruct]` |
+| Membro mínimo (DTPL MEMBSIZ) | $d_{\text{min}}$ | 10,00 | mm | `[OptiStruct]` |
+| Limite de flecha no Vão 2 (L_2/500) | $w_{\text{lim}}$ | 0,7534 | mm | `[req.]` |
+| Fator de segurança estático mínimo (1g) | $FS_{\text{1g}}$ | 2,00 | – | `[req.]` |
+| Fator de segurança dinâmico mínimo (3g) | $FS_{\text{3g}}$ | 1,50 | – | `[req.]` |
 | Fator de forma em flexão (nervuras/abas) | $\varphi$ | 3,50 | – | `[adotado]` |
 
-### Folha 1 — Modelo baseline (7,93 mm): cargas, apoios e vãos
+---
 
-As três faixas transversais de apoio (`SPC = 1`, face inferior `Z = 0`) dividem a chapa de `900 × 1.400 × 7,93 mm` em dois vãos livres em flexão (**Vão 1:** `L₁ = 308,9 mm`; **Vão Crítico 2:** `L₂ = 376,7 mm`). Como `L₂/t = 47,5 ≫ 20` e `X/t = 113,5`, aplica-se a teoria de placas finas de Kirchhoff-Love (*Roark*, Cap. 11; *Logan*, Cap. 12).
+### Folha 1 — Modelo baseline (7,93 mm): regime de placa, apoios e cargas
 
-$$\frac{L_2}{t} \gg 20, \qquad m = \rho V, \qquad q_{eq} = \frac{F}{A_{car}} \tag{1.1}$$
+**Objetivo:** classificar o regime estrutural da chapa e separar a parcela da carga que efetivamente gera flexão nos vãos livres daquela que descarrega diretamente sobre os apoios.
+
+**Passo 1.1 — Classificação como placa fina (Kirchhoff-Love):**
+As três faixas transversais engastadas na face inferior ($Z = 0$) dividem o assoalho em dois vãos livres: Vão 1 ($L_1 = 308{,}9\text{ mm}$) e Vão Crítico 2 ($L_2 = 376{,}7\text{ mm}$). Verifica-se a razão vão/espessura:
+
+$$
+\frac{L_1}{t_0} = \frac{308.9}{7.93} = 39.0, \qquad \frac{L_2}{t_0} = \frac{376.7}{7.93} = 47.5, \qquad \frac{X}{t_0} = \frac{900.0}{7.93} = 113.5 \gg 20 \tag{1.1}
+$$
+
+Como todas as razões excedem largamente $20$, o painel opera em regime clássico de **placa fina**, onde a deformação por cisalhamento transversal é desprezível (*Roark*, Cap. 11; *Logan*, Cap. 12). Isso também antecipa que elementos sólidos tetraédricos lineares (`CTETRA4`) com apenas 2 camadas na espessura tendem a apresentar enrijecimento artificial (*shear locking*).
+
+**Passo 1.2 — Mapeamento dos quatro grupos de carregamento:**
+Extraindo os cards `FORCE` e `SPC` do deck `.fem`, observa-se que $56{,}0\%$ da carga total ($2.373{,}65\text{ N}$) solicita os vãos livres, enquanto $44{,}0\%$ (incluindo todo o Grupo 4) recai diretamente sobre regiões engastadas:
 
 | Grupo de carga (LOAD = 2) | Nós | Fz/nó [N] | F total [N] | F total [kgf] | Região e efeito estrutural |
 |---|---:|---:|---:|---:|---|
@@ -82,32 +96,93 @@ $$\frac{L_2}{t} \gg 20, \qquad m = \rho V, \qquad q_{eq} = \frac{F}{A_{car}} \ta
 | Grupo 3 (Vão 2: faixa esq.) | 4872 | -0,018 | -87,70 | 8,9 | Baixa intensidade na borda esquerda (q ≈ 1,61 kPa) |
 | Grupo 4 (Sobre Apoio 2) | 2543 | -0,300 | -762,90 | 77,8 | Integralmente sobre SPC (compressão direta) |
 
-- **Parcela atuante sobre os vãos livres:** `56,0 %` (`44 %` descarrega diretamente sobre os apoios SPC) · **Peso próprio (fora do card GRAV):** `742,8 N` · **Resíduo MUMPS:** `ε = 1,22·10⁻¹²`.
+- **Peso próprio ausente no deck baseline:** $W = m_0 \cdot g = 75{,}72 \times 9{,}80665 = 742{,}6\text{ N}$ (equivalente a $31\%$ da carga externa aplicada — registrado na auditoria para inclusão via card `GRAV`).
+- **Qualidade numérica do solver MUMPS:** razão de energia residual $\varepsilon = 1{,}22 \times 10^{-12} \ll 10^{-9}$, confirmando excelente condicionamento da matriz de rigidez.
+
+---
 
 ### Folha 2 — Resultados FEA baseline e validação analítica (Roark & Shigley)
 
-$$D = \frac{E\,t^3}{12(1 - \nu^2)}, \qquad EI_b = \frac{E\,t^3}{12} \tag{2.1}$$
+**Objetivo:** validar independentemente a ordem de grandeza do deslocamento máximo obtido no Altair OptiStruct ($w_{\text{FEA}} = 0{,}0313\text{ mm}$ no Grid 2782, meio do Vão Crítico 2 junto à borda livre $X = 900\text{ mm}$) e estimar a tensão máxima de flexão e o fator de segurança.
 
-$$w_{an} = \frac{q_{eq}\,L_2^4}{384\,D}, \qquad M_{eng} = \frac{q_{eq}\,L_2^2}{12}, \qquad \sigma_{\max} = \frac{6\,M_{eng}}{t^2} \tag{2.2}$$
+**Passo 2.1 — Rigidez flexural da placa ($D$) e da borda livre ($EI_b$):**
+Pela teoria de placas finas (*Roark's Formulas*, Cap. 11), a rigidez por unidade de largura no interior da placa (com restrição anticlástica pelo efeito Poisson $\nu = 0{,}30$) e na borda livre vale:
 
-$$FS_{1g} = \frac{S_y}{\sigma_{\max}}, \qquad FS_{3g} = \frac{FS_{1g}}{3} \tag{2.3}$$
+$$
+D = \frac{E\,t_0^3}{12(1 - \nu^2)} = \frac{210000 \times 7.93^3}{12(1 - 0.30^2)} = 9.59 \times 10^6 \ \text{N}\cdot\text{mm} \tag{2.1}
+$$
+
+
+$$
+EI_b = \frac{E\,t_0^3}{12} = \frac{210000 \times 7.93^3}{12} = 8.73 \times 10^6 \ \text{N}\cdot\text{mm} \tag{2.2}
+$$
+
+
+**Passo 2.2 — Deflexão máxima analítica no Vão Crítico 2:**
+Modelando a faixa crítica direita ($L_2 = 376{,}7\text{ mm}$, pressão média $q_{eq} = 5{,}84\text{ kPa} = 5{,}84 \times 10^{-3}\text{ MPa}$) como faixa biengastada entre os Apoios 2 e 3:
+
+$$
+w_{\text{unif}} = \frac{q_{eq}\,L_2^4}{384\,D} = \frac{0.00584 \times 376.7^4}{384 \times 9.59 \times 10^6} = 0.0319 \ \text{mm} \tag{2.3}
+$$
+
+Integrando a função de Green exata sobre a distribuição nodal real da borda direita ($F = 437{,}16\text{ N}$), obtém-se $w_{\text{placa}} = 0{,}0372\text{ mm}$ (rigidez $D$) a $w_{\text{borda}} = 0{,}0409\text{ mm}$ (borda livre). Comparando com $w_{\text{FEA}} = 0{,}0313\text{ mm}$:
+- A concordância de ordem de grandeza valida unidades, material e condições de contorno do modelo FEA.
+- A diferença de $-15{,}9\%$ (FEA mais rígido) decorre da colaboração transversal da chapa vizinha não carregada somada ao *shear locking* dos elementos `CTETRA4`.
+
+**Passo 2.3 — Tensão máxima de flexão e Fator de Segurança (Shigley Cap. 5):**
+A partir do momento fletor de engaste $M_{eng}$ na extremidade $Y = 1.302{,}7\text{ mm}$:
+
+$$
+\sigma_{\max} = \frac{6\,M_{eng}}{t_0^2} = 8.15 \ \text{MPa} \tag{2.4}
+$$
+
+Pelo critério de von Mises para aço dúctil ASTM A36 ($S_y = 250\text{ MPa}$) sob carga estática ($1g$) e sobrecarga dinâmica de impacto ($3g$):
+
+$$
+FS_{1g} = \frac{S_y}{\sigma_{\max}} = \frac{250}{8.15} = 30.7, \qquad FS_{3g} = \frac{FS_{1g}}{3} = 10.2 \tag{2.5}
+$$
+
 
 | Grandeza (Vão Crítico 2) | Símbolo | Analítico (Roark) | FEA (OptiStruct) | Unidade | Origem |
 |---|:---:|---:|---:|:---:|:---:|
-| Rigidez flexural da placa | $D$ | 9,59·10⁶ | — | N·mm | [2.1] |
-| Rigidez de borda livre | $EI_b$ | 8,73·10⁶ | — | N·mm | [2.1] |
-| Deslocamento máximo (placa) | $w$ | 0,0372 | 0,0313 | mm | [2.2] |
-| Deslocamento máximo (borda livre) | $w_b$ | 0,0409 | 0,0313 | mm | [2.2] |
-| Diferença FEA × analítico | — | -15,9 | — | % | shear locking + placa |
-| Tensão máxima no engaste | $\sigma_{\max}$ | 8,15 | — | MPa | [2.2] |
-| Fator de segurança estático (1g, A36) | $FS_{1g}$ | 30,7 | — | – | [2.3] |
-| Fator de segurança dinâmico (3g, A36) | $FS_{3g}$ | 10,2 | — | – | [2.3] |
+| Rigidez flexural da placa | $D$ | 9,59 × 10⁶ | — | N·mm | [2.1] |
+| Rigidez de borda livre | $EI_{\text{b}}$ | 8,73 × 10⁶ | — | N·mm | [2.2] |
+| Deflexão sob carga uniforme (fechada) | $w_{\text{unif}}$ | 0,0319 | 0,0313 | mm | [2.3] |
+| Deflexão integração exata (placa) | $w_{\text{placa}}$ | 0,0372 | 0,0313 | mm | [2.3] |
+| Deflexão integração exata (borda livre) | $w_{\text{borda}}$ | 0,0409 | 0,0313 | mm | [2.3] |
+| Diferença relativa FEA × analítico | — | -15,9 | — | % | placa + shear locking |
+| Tensão máxima de flexão no engaste | $\sigma_{\max}$ | 8,15 | — | MPa | [2.4] |
+| Fator de segurança estático (1g, A36) | $FS_{1g}$ | 30,7 | — | – | [2.5] |
+| Fator de segurança dinâmico (3g, A36) | $FS_{3g}$ | 10,2 | — | – | [2.5] |
+
+**Conclusão diagnóstica:** o deslocamento é $24\times$ menor que o limite $L_2/500 = 0{,}753\text{ mm}$ e o fator de segurança é uma ordem de grandeza acima do necessário, comprovando forte superdimensionamento em massa ($75{,}72\text{ kg}$).
+
+---
 
 ### Folha 3 — Estudo paramétrico de espessura e fator de forma (Ashby §12.6)
 
-$$M_1 = \frac{E^{1/3}}{\rho}, \qquad M_2 = \frac{S_y^{1/2}}{\rho} \tag{3.1}$$
+**Objetivo:** quantificar quanta massa pode ser eliminada reduzindo a espessura $t$ e introduzindo rigidez geométrica (nervuras estampadas ou abas dobradas em viradeira CNC).
 
-$$w(t,\varphi) = \frac{w_0}{\varphi}\left(\frac{t_0}{t}\right)^3, \qquad \sigma(t,\varphi) = \frac{\sigma_0}{\sqrt{\varphi}}\left(\frac{t_0}{t}\right)^2 \tag{3.2}$$
+**Passo 3.1 — Índices de desempenho para painéis em flexão:**
+Segundo *Ashby* (3ª ed., Cap. 5 e §12.6 — *Increasing the Stiffness of Steel Sheet*), a massa mínima de um painel sob rigidez ou resistência prescritas é governada pelos índices:
+
+$$
+M_1 = \frac{E^{1/3}}{\rho}, \qquad M_2 = \frac{S_y^{1/2}}{\rho} \tag{3.1}
+$$
+
+Como a rigidez de uma chapa plana varia com $t^3$ enquanto a massa varia apenas linearmente com $t$, aumentar a espessura maciça penaliza fortemente o peso. A solução eficiente é reduzir $t$ e elevar o **fator de forma elástico em flexão** ($\varphi = 3{,}5$ típico com nervuras/flanges).
+
+**Passo 3.2 — Leis de escala de deflexão, tensão e massa:**
+Partindo do baseline ($t_0 = 7{,}93\text{ mm}$, $w_0 = 0{,}0313\text{ mm}$, $\sigma_0 = 8{,}15\text{ MPa}$):
+
+$$
+w(t,\varphi) = \frac{w_0}{\varphi}\left(\frac{t_0}{t}\right)^3, \qquad \sigma(t,\varphi) = \frac{\sigma_0}{\sqrt{\varphi}}\left(\frac{t_0}{t}\right)^2 \tag{3.2}
+$$
+
+Para o alvo recomendado ($t = 3{,}00\text{ mm}$ com $\varphi = 3{,}5$):
+- Massa: $m = 75{,}72 \times (3{,}00 / 7{,}93) = 28{,}65\text{ kg}$ ($-62{,}2\%$, economia de $47{,}1\text{ kg}$).
+- Deflexão: $w = (0{,}0313 / 3{,}5) \times (7{,}93 / 3{,}00)^3 = 0{,}165\text{ mm} \ll 0{,}753\text{ mm}$ ($L_2/500$).
+- Tensão e segurança $3g$: $\sigma = (8{,}15 / \sqrt{3{,}5}) \times (7{,}93 / 3{,}00)^2 = 30{,}5\text{ MPa}$ → $FS_{1g} = 8{,}2$ e $FS_{3g} = 2{,}7 \ge 1{,}5$.
 
 | Configuração | t [mm] | φ [–] | Massa [kg] | Red. [%] | w_máx [mm] | σ_máx [MPa] | FS 1g | FS 3g |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -117,16 +192,42 @@ $$w(t,\varphi) = \frac{w_0}{\varphi}\left(\frac{t_0}{t}\right)^3, \qquad \sigma(
 | Alt. 3 — Alvo 3,0 mm + nervuras | 3,00 | 3,5 | 28,65 | -62,2 | 0,1650 | 30,4 | 8,2 | 2,7 |
 | Alt. 4 — Ultra-leve 2,5 mm + nerv. | 2,50 | 3,5 | 23,87 | -68,5 | 0,2851 | 43,8 | 5,7 | 1,9 |
 
-![Ashby Stiffness, Safety Factor and Mass Trade-off](./images/12_memorial_ashby_curves.png)
+![Curvas Ashby de Rigidez, Segurança 3g e Massa](./images/12_memorial_ashby_curves.png)
+
+---
 
 ### Folhas 4 e 5 — Otimização topológica SIMP (chapa 4,76 mm), convergência e Pareto
 
-$$\min_{\rho} C(\rho) = \mathbf{f}^T\mathbf{u}(\rho), \qquad E_e = \rho_e^p E_0 \ (p=3), \qquad \frac{\sum_e \rho_e V_e}{V_{des}} \le f_{\max}, \qquad 0{,}01 \le \rho_e \le 1 \tag{4.1}$$
+**Objetivo:** partindo da chapa comercial padrão **3/16"** ($4{,}76\text{ mm}$, massa cheia $45{,}48\text{ kg}$), identificar os caminhos ótimos de carga mantendo intactos todos os furos de fixação (*Non-Design Space*) e comparar duas metas de massa ($60\%$ e $40\%$).
+
+**Passo 4.1 — Formulação matemática SIMP (Altair OptiStruct):**
+O otimizador minimiza a compliance global $C(\rho)$ (o que equivale a maximizar a rigidez estrutural) penalizando densidades intermediárias com $p = 3$, sob restrição de fração de massa no domínio otimizável (`PSOLID 1`, $297.176$ elementos) e membro mínimo `MEMBSIZ = 10 mm`:
+
+$$
+\min_{\rho} \; C(\rho) = \mathbf{f}^{T}\mathbf{u}(\rho) \tag{4.1}
+$$
+
+
+$$
+E_e(\rho_e) = \rho_e^{3}\,E_0, \qquad \frac{\sum_{e} \rho_e V_e}{V_{\text{des}}} \le f_{\max}, \qquad 0.01 \le \rho_e \le 1.0 \tag{4.2}
+$$
+
+
+**Passo 5.1 — Interpretação da fronteira de Pareto (40 % vs. 60 %):**
+Comparando as duas rodadas convergidas:
+
+$$
+\Delta m = \frac{18.36 - 27.40}{27.40} = -33.0\%, \qquad \Delta C = \frac{161.98 - 157.74}{157.74} = +2.69\% \tag{5.1}
+$$
+
+Remover **$9{,}04\text{ kg}$ adicionais** custa apenas $+2{,}69\%$ em compliance — evidência clara de que quase toda a rigidez útil do assoalho concentra-se nos caminhos de carga principais retidos no caso de $40\%$, com excelente binarização 0/1 ($94{,}1\%$ dos elementos nos extremos).
 
 | Métrica SIMP (PSOLID 1 + 2) | Caso 60 % (.out) | Caso 40 % (_001.out) | Unidade |
 |---|---:|---:|:---:|
 | Restrição MASSFRAC (PSOLID 1) | 0,60 | 0,40 | – |
-| Massa final total (Design + Non-Design) | 27,40 | 18,36 | kg |
+| Massa final do Design Space | 27,12 | 18,08 | kg |
+| Massa fixa do Non-Design Space | 0,275 | 0,275 | kg |
+| Massa final total | 27,40 | 18,36 | kg |
 | Redução vs. chapa 3/16'' (45,48 kg) | -39,8 | -59,6 | % |
 | Redução acumulada vs. baseline 7,93 mm | -63,8 | -75,8 | % |
 | Compliance inicial (Iter. 0) → final | 430,52 → 157,74 | 960,06 → 161,98 | N·mm |
@@ -134,15 +235,20 @@ $$\min_{\rho} C(\rho) = \mathbf{f}^T\mathbf{u}(\rho), \qquad E_e = \rho_e^p E_0 
 | Índice de discretização (0/1) | 0,90 (87,0 %) | 0,92 (94,1 %) | – |
 | Violação máxima / iterações | 0,00044 % (6 iter.) | 0,00000 % (12 iter.) | – |
 
-![SIMP Convergence and Mass Pareto](./images/13_memorial_simp_convergence_pareto.png)
+![Convergência SIMP e Fronteira de Pareto](./images/13_memorial_simp_convergence_pareto.png)
 
-### Folha 6 — Auditoria crítica FEA e diretrizes DFM para V3
+---
 
-- **Elemento `CTETRA4` vs. Casca 2D (`CQUAD4`/`PSHELL`):** com `L/t = 113,5`, extrair a superfície média elimina *shear locking*, reduz o modelo de ~602 mil para ~20 mil elementos e habilita Otimização Topográfica direta.
-- **Cargas nodais vs. `PLOAD4`/`RBE3`:** substituir forças nodais constantes/pontuais por acoplamento `RBE3` nos furos *Non-Design* e incluir peso próprio (`GRAV`), casos dinâmicos `2,5g–3g`, torção e análise modal (`EIGRL`).
-- **Manufatura em chapa CNC (`PATRN` + `EXTRUDE`):** ajustar simetria para plano lateral `X = 450 mm` `(1,0,0)` com `EXTRUDE` em Z, reconstruir via OSSmooth (`ρ ≥ 0,30`) com raios `R ≥ 15–20 mm` e abas dobradas de `25–30 mm` nas bordas livres.
+### Folha 6 — Auditoria crítica FEA e diretrizes DFM para reconstrução CAD (V3)
 
-### Folha 7 — Verificações e conferência do modelo (25/25 OK)
+1. **Formulação de elemento (`CTETRA4` → `CQUAD4`):** extrair a superfície média e migrar para casca 2D (`PSHELL`), eliminando o *shear locking* e habilitando Otimização Topográfica direta no OptiStruct.
+2. **Modelagem de cargas (`FORCE` → `RBE3` / `PLOAD4`):** distribuir as forças sobre os furos do *Non-Design Space* para remover singularidades nodais e adicionar peso próprio (`GRAV`), subcasos dinâmicos ($2{,}5g\text{ a }3g$, frenagem, torção) e análise modal (`EIGRL`).
+3. **Manufatura em chapa CNC (`PATRN` + `EXTRUDE`):** alterar o plano de simetria para lateral ($X = 450\text{ mm}$, normal $(1,0,0)$) com restrição `EXTRUDE` em $Z$, garantindo janelas passantes fabricáveis por corte a laser/plasma.
+4. **Reconstrução CAD V3 via OSSmooth:** extrair a isosuperfície ($\rho \ge 0{,}30$), arredondar recortes com $R \ge 15\text{ a }20\text{ mm}$ (controle de $K_t$, *Shigley* Cap. 3) e dobrar abas de $25\text{ a }30\text{ mm}$ nas bordas livres $X = 0$ e $X = 900\text{ mm}$.
+
+---
+
+### Folha 7 — Verificações e conferência do modelo (**25/25 OK**)
 
 | Verificação estrutural / numérica | Obtido | Referência | Unidade | Situação |
 |---|---:|:---:|:---:|:---:|
@@ -166,7 +272,7 @@ $$\min_{\rho} C(\rho) = \mathbf{f}^T\mathbf{u}(\rho), \qquad E_e = \rho_e^p E_0 
 | Soma dos 4 grupos de carga × F_total | 0,0 | < 0,05 | N | **OK** |
 | Razão w_Green / w_uniforme (Roark) | 1,16 | 0,8 a 1,5 | – | **OK** |
 
-### Pendências e limitações
+### Pendências para fechamento da revisão V3
 
 - Reconstruir a geometria V3 no SolidWorks a partir do OSSmooth (ρ ≥ 0,30) com raios R ≥ 15–20 mm nos recortes e abas dobradas nas bordas livres.
 - Migrar o modelo de validação V3 de CTETRA4 para casca 2D CQUAD4 (PSHELL) e substituir forças nodais pontuais por RBE3 / PLOAD4.
