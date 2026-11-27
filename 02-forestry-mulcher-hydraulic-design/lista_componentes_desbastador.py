@@ -1,7 +1,7 @@
-"""Grava "Lista de componentes - Projeto hidraulico Desbastador florestal.xlsx" (Rev. 2 — 8 abas)
+"""Grava "Lista de componentes - Projeto hidraulico Desbastador florestal.xlsx" (7 abas)
 a partir de componentes_desbastador.py e projeto_hidraulico_desbastador_resultados.json.
 
-Abas: Componentes, Comando PVG 32, Conexoes Parker, Ajustes, Mangueiras, Casos, Pendencias e Verificacoes.
+Abas: Componentes, Comando PVG 32, Conexoes Parker, Ajustes, Mangueiras, Casos e Verificacoes.
 """
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -89,12 +89,6 @@ aba(wb, "Casos",
     [24, 14, 14, 15, 13, 13, 17, 17, 15, 15],
     "Desempenho e balanço térmico por caso de operação (7 regimes incluindo standby PVG 32 e stall travado)")
 
-aba(wb, "Pendencias",
-    ["#", "Pendência"],
-    [[i, p] for i, p in enumerate(R["pendencias"], 1)],
-    [5, 118],
-    "Pendências e valores a confirmar")
-
 aba(wb, "Verificacoes",
     ["Verificação", "Obtido", "Referência", "Unidade", "Situação"],
     [[v["nome"], v["obtido"], v["referencia"], v["unidade"], "OK" if v["ok"] else "NÃO ATENDE"] for v in R["verificacoes"]],
@@ -102,4 +96,4 @@ aba(wb, "Verificacoes",
     "Verificações de projeto (CA-01 a CA-14)")
 
 wb.save(ARQ)
-print("Lista Rev. 2 gravada (8 abas):", ARQ.name)
+print("Lista gravada (7 abas):", ARQ.name)

@@ -145,8 +145,8 @@ txt((X_MANC_D0 + X_MANC_D1) / 2, YC - 21.5, "Cubo D (FLUTUANTE*)\n2× SKF 32008 
 
 # marcação das 3 seções críticas do eixo esquerdo (A, B, C)
 for xs, lbl, dy in [(28.0, "Seção A\n(chaveta Ø38,1)", -40), (41.0, "Seção B\n(rosca/Ø40)", 45), (67.0, "Seção C\n(ressalto Ø54→40)", 45)]:
-    ln((xs, YC - 15 if dy < 0 else YC + 15), (xs, YC + dy * 0.72), lw=0.65, ls="--", cor=VERM, z=6)
-    txt(xs, YC + dy * 0.85, lbl, size=4.6, cor=VERM, weight="bold")
+    ln((xs, YC - 15 if dy < 0 else YC + 15), (xs, YC + dy * 0.72), lw=0.65, ls="--", cor=K, z=6)
+    txt(xs, YC + dy * 0.85, lbl, size=4.6, cor=K, weight="bold")
 
 # cotas principais
 cota_h(X_TUBO_0, X_TUBO_1, 152.0, "L_tubo = 717 mm", y_ref=182.0)
@@ -168,9 +168,9 @@ for xa, lbl in [(55.0, "R_E (Cubo E)"), (245.0, "R_D (Cubo D)")]:
     txt(xa, YD - 28, lbl, size=5.2, cor=AZUL, weight="bold")
 
 # força da correia em balanço (x=28)
-seta(28, YD + 24, 28, YD + 2, cor=VERM, lw=1.2)
+seta(28, YD + 24, 28, YD + 2, cor=K, lw=1.2)
 txt(28, YD + 30, "F_corr\n%s N (cont.)\n%s N (pico)" % (_f(R["cargas"]["F_corr_cont"], 0), _f(R["cargas"]["F_corr_pico"], 0)),
-    size=4.8, cor=VERM, weight="bold")
+    size=4.8, cor=K, weight="bold")
 
 # peso próprio + desbalanceamento G16 + corte (centro x=150)
 seta(150, YD + 26, 150, YD + 2, cor=LAR, lw=1.2)
@@ -179,9 +179,9 @@ txt(150, YD + 33, "W + F_desb (G16) + F_corte\nW = %s N · F_desb = %s N · F_c 
     size=4.8, cor=LAR, weight="bold")
 
 # carga de impacto em um dente (Caso 3 — em x=115)
-seta(112, YD - 24, 112, YD - 2, cor=VERM, lw=1.3)
+seta(112, YD - 24, 112, YD - 2, cor=K, lw=1.3)
 txt(112, YD - 31, "Caso 3 — Impacto em 1 dente (stall inercial)\nF_imp = %s kN · T_imp = %s N·m"
-    % (_f(R["cargas"]["F_imp_N"] / 1000.0, 2), _f(R["cargas"]["T_imp_Nm"], 0)), size=4.8, cor=VERM, weight="bold")
+    % (_f(R["cargas"]["F_imp_N"] / 1000.0, 2), _f(R["cargas"]["T_imp_Nm"], 0)), size=4.8, cor=K, weight="bold")
 
 # caixa resumo das reações nos casos
 caixa(18, 12, 268, 28, lw=0.6, fc="#f8f9fa", ec=CINZA)
@@ -198,7 +198,7 @@ txt(22, 18, "• Caso 3 (Impacto inercial em 1 dente): F_imp = %s kN | s_0 rolam
        _f(R["tubo"]["n_y_impacto"], 2), _f(R["soldas"]["tau_coq_imp_MPa"], 1)), size=4.9, ha="left")
 
 # =====================================================================================================================
-# 3. Coluna direita: Tabela de peças estruturais, Notas, Pendências e Carimbo
+# 3. Coluna direita: Tabela de peças estruturais, Notas de fabricação e Carimbo (padrão LS)
 # =====================================================================================================================
 CX0, CX1 = 300.0, 413.0
 caixa(CX0, 128.0, CX1 - CX0, 162.0, lw=0.6, fc=None)
@@ -242,14 +242,14 @@ for k, l_ in enumerate(textwrap.wrap(notas, 64)):
     txt(CX0 + 2, 115.5 - 3.3 * k, l_, size=4.4, ha="left")
 
 caixa(CX0, 50.0, CX1 - CX0, 35.0, lw=0.6, fc=None)
-txt(CX0 + 2, 81.5, "Pendências e ações recomendadas", size=5.8, weight="bold", ha="left", cor=VERM)
+txt(CX0 + 2, 81.5, "Notas de fabricação e montagem", size=5.8, weight="bold", ha="left", cor=K)
 pend = (
     "Especificar raio de concordância r ≥ 1,5 mm nos ressaltos dos eixos Ø53,98→40→38,1 mm "
     "(ausente no desenho V4); adotar filete h ≥ 6 mm contínuo nos coquinhos (WPS ER70S-6, ISO 5817-C); "
     "garantir cubo direito flutuante axialmente; executar balanceamento dinâmico ISO 21940-11 G 16 após soldagem."
 )
 for k, l_ in enumerate(textwrap.wrap(pend, 64)):
-    txt(CX0 + 2, 76.5 - 3.3 * k, l_, size=4.5, ha="left", cor=VERM)
+    txt(CX0 + 2, 76.5 - 3.3 * k, l_, size=4.5, ha="left", cor=K)
 
 caixa(CX0, 8.0, CX1 - CX0, 39.0, lw=0.9, fc=None)
 txt((CX0 + CX1) / 2, 41.5, "Desbastador florestal de tambor 70 cm", size=7.5, weight="bold")

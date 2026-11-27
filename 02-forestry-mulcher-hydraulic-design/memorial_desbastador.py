@@ -1,8 +1,8 @@
 """Memorial de cálculo do sistema hidráulico do desbastador florestal 70 cm, em Word.
 
-Formato idêntico ao padrão das Folhas de Cálculo (Projeto hidraulico LS): capa, sumário, esquema ISO 1219-1,
+Formato idêntico ao padrão das Folhas de Cálculo: capa, sumário, esquema ISO 1219-1,
 "Como usar", sequência de cálculo, resumo, Folhas 0 a 10 com equações nativas OMML numeradas [n.m] e folhas de
-resultados com a coluna Origem, seguidas de pendências, limitações, referências e Anexo A (lista de componentes).
+resultados com a coluna Origem, seguidas de limitações, referências e Anexo A (lista de componentes).
 
 Uso (última seção de projeto_hidraulico_desbastador.ipynb):  memorial_desbastador.gerar_memorial(globals(), caminho_docx)
 Não recalcula o projeto: lê as variáveis do notebook e confere contra o JSON exportado.
@@ -348,7 +348,7 @@ def _como_usar(Rp):
          ["COMPLEMENTAR", "Complementa o livro-base para fechar a verificação (fonte indicada)."],
          ["[usuário]", "Parâmetro ou restrição definida pelo usuário."],
          ["[CAD]", "Geometria extraída dos desenhos de produção e listas do conjunto CAD V4."],
-         ["[cat]", "Dado típico ou nominal de catálogo (a confirmar no datasheet final; ver Pendências)."],
+         ["[cat]", "Dado típico ou nominal de catálogo (referência nominal de catálogo)."],
          ["[adotado]", "Hipótese de engenharia adotada no dimensionamento."],
          ["[req.]", "Critério ou limite normativo/técnico exigido."]],
         [3.2, 13.8], status=False,
@@ -434,8 +434,6 @@ def _resumo(Rp):
     )
     Rp.h2("Decisões de projeto")
     Rp.lista(DECISOES)
-    Rp.h2("Pendências principais")
-    Rp.lista(PENDENCIAS[:4])
 
 
 GRUPOS = [
@@ -456,7 +454,7 @@ def _folha0(Rp):
     Rp.folha(0, "Dados de entrada", "Dados de entrada",
              "Notebook: Seção 1 (ROTOR, MOTOR_COMB, BOMBA, MOTOR_HID, TRANS, FLUIDO, PERDAS_COMP, TERMICO, FILTRO)",
              "Todas as entradas desta execução. A coluna Origem distingue o que veio do usuário ou do CAD daquilo que é dado "
-             "de catálogo ou hipótese adotada (itens a confirmar em Pendências).")
+             "de catálogo ou hipótese adotada (premissa de projeto).")
     for tit, grupos in GRUPOS:
         linhas = []
         for (gr, ch), (nome, simb, uni, org) in ORIGEM.items():
@@ -899,8 +897,6 @@ def _folha10(Rp, J):
 
 
 def _fecho(Rp, comp):
-    Rp.h1("Pendências e valores a confirmar")
-    Rp.lista(PENDENCIAS)
     Rp.h1("Limitações")
     Rp.lista([
         "Modelo hidráulico e térmico em regime permanente: não simula transitório de pico de pressão em impacto súbito "

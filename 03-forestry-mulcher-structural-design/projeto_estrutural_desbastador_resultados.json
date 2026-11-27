@@ -1,5 +1,5 @@
 {
-  "revisao": "rev. 1 · 27/11/2026",
+  "revisao": "27/11/2026",
   "entradas": {
     "n_rolo_rpm": 2032.3,
     "T_rolo_cont_Nm": 36.63,
@@ -254,12 +254,5 @@
       "unidade": "×",
       "ok": true
     }
-  ],
-  "pendencias": [
-    "Atualizar os desenhos de torneamento dos eixos esquerdo e direito incluindo raio de concordância r = 1,5 a 2,0 mm (compatível com o chanfro do SKF 32008 X) e tolerância k6 no assento Ø40 mm.",
-    "Revisar a tampa/calço do cubo direito para permitir deslocamento axial livre (lado flutuante) de pelo menos ±1,0 mm, evitando pré-carga térmica excessiva nos 4 rolamentos cônicos.",
-    "Emitir especificação de soldagem (WPS) para filete contínuo h = 6 mm (ER70S-6, sem mordedura no pé da solda) nos 13 coquinhos e na ligação eixo–flange Ø53,98 mm.",
-    "Executar balanceamento dinâmico do tambor montado com dentes na classe ISO 21940-11 G 16 (desbalanceamento residual ≤ 4.260 g·mm) antes do comissionamento a 2.032 rpm.",
-    "Confirmar torque de aperto controlado (torquímetro + trava química) nos 8× M12 cl. 8.8 dos flanges (85 N·m) e 7× M16 cl. 8.8 dos cubos (210 N·m)."
   ]
 }

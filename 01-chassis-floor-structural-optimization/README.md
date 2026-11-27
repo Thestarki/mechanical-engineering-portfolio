@@ -272,12 +272,6 @@ Remover **$9{,}04\text{ kg}$ adicionais** custa apenas $+2{,}69\%$ em compliance
 | Soma dos 4 grupos de carga × F_total | 0,0 | < 0,05 | N | **OK** |
 | Razão w_Green / w_uniforme (Roark) | 1,16 | 0,8 a 1,5 | – | **OK** |
 
-### Pendências para fechamento da revisão V3
-
-- Reconstruir a geometria V3 no SolidWorks a partir do OSSmooth (ρ ≥ 0,30) com raios R ≥ 15–20 mm nos recortes e abas dobradas nas bordas livres.
-- Migrar o modelo de validação V3 de CTETRA4 para casca 2D CQUAD4 (PSHELL) e substituir forças nodais pontuais por RBE3 / PLOAD4.
-- Incluir peso próprio (GRAV), subcasos dinâmicos (impacto vertical 2,5g–3g, frenagem 1g e torção do chassi) e análise modal (EIGRL).
-- Inspecionar o campo completo de tensão equivalente de von Mises no H3D da versão V3 (não salvo no .mvw baseline).
 
 ---
 

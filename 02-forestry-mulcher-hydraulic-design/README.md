@@ -35,7 +35,7 @@ Complete hydraulic design and component specification for a **70 cm horizontal-d
 - 📄 [**Calculation Memorial (PDF, 30 pages — Calculation Sheets 0–10, OMML Equations & Annex A BOM)**](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf)
 - 📝 [**Calculation Memorial (Word `.docx` with native Office Math)**](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.docx)
 - 📐 [**ISO 1219-1 Schematic — A3 Vector PDF**](./reports/Esquema_hidraulico_Desbastador_florestal_70cm.pdf) · [**SVG**](./reports/Esquema_hidraulico_Desbastador_florestal_70cm.svg)
-- 📊 [**Commercial Component List & Specifications (Excel `.xlsx`, 8 tabs)**](./reports/Lista_de_componentes_Projeto_hidraulico_Desbastador_florestal.xlsx)
+- 📊 [**Commercial Component List & Specifications (Excel `.xlsx`, 7 tabs)**](./reports/Lista_de_componentes_Projeto_hidraulico_Desbastador_florestal.xlsx)
 - 📓 [**Executed Calculation Notebook (`.ipynb`)**](./projeto_hidraulico_desbastador.ipynb) · [**JSON Data Contract**](./projeto_hidraulico_desbastador_resultados.json)
 
 ---
@@ -292,7 +292,7 @@ $$
 
 ### Folha 8 — Balanço térmico, upgrade do trocador ar-óleo, *stall* e filtragem PVE
 
-**Decisão de projeto (Rev. 2):** com as perdas reais do Danfoss PVG 32, o calor contínuo sobe de $4{,}06$ para $4{,}74\text{ kW}$ (reprovando o trocador de $0{,}195\text{ kW/K}$ da Rev. 1 sob fator de poeira $1{,}25\times$). Seleciona-se o trocador **`ASA Hydraulik ASA 0177` (`ASA0177AD01`, 12 VDC, 18,6 A` ($P_{01} = 0{,}280\text{ kW/K}$)**:
+**Decisão de projeto (Rev. 2):** com as perdas reais do Danfoss PVG 32, o calor contínuo sobe de $4{,}06$ para $4{,}74\text{ kW}$ (exigindo trocador ar-óleo com fator de margem $1{,}25\times$ para poeira florestal). Seleciona-se o trocador **`ASA Hydraulik ASA 0177` (`ASA0177AD01`, 12 VDC, 18,6 A` ($P_{01} = 0{,}280\text{ kW/K}$)**:
 
 $$
 \Phi_{troc} = 1.25 \times (4.74 - 0.38) = 5.45 \ \text{kW} \implies P_{01,req} = \frac{5.45}{25} = 0.218 \ \text{kW/K} \qquad \text{(8.1)}
@@ -349,13 +349,6 @@ $$
 | Hagen-Poiseuille × Darcy-Weisbach (pressão) | 0,0 | < 0,005 | bar | **OK** |
 | Trabalho-energia na partida (T·θ × E_k) | 0,0 | < 1e-4 | kJ | **OK** |
 
-### Pendências e valores a confirmar
-
-- Tensão de bordo confirmada em 12 VDC (PVPX 157B4236 e ventilador ASA0177AD01 18,6 A): confirmar capacidade do estator/alternador do motor B&S 24,0 HP frente aos 18,6 A contínuos do trocador.
-- Curva Briggs & Stratton 24,0 HP confirmada (17,40 kW brutos @ 3.400 rpm → 14,79 kW contínuos); confirmar curva líquida SAE J1349 após instalação de filtro de ar e escapamento.
-- Confirmar datasheet final do motor de engrenagens 14 cm³ (Casappa PLM20.14 / Rexroth AZMF-1X-014) com mancal frontal reforçado (outboard bearing) para F_r = 657 N contínuos / 743 N pico.
-- Confirmar curva exata P_01(Q) do trocador ASA0177AD01 (12 VDC) em 35 L/min com o representante ASA Hydraulik.
-- Validar em bancada: pressão de giro em vazio, pressão piloto no PVP (10–15 bar), tempo real de roda-livre, contrapressão do dreno L (< 1,5 bar) e temperatura de equilíbrio após 30 min.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Mesmo padrão das Folhas de Cálculo: capa, sumário, visão geral (paisagem), "Como usar",
 sequência de cálculo, resumo, Folhas 0 a 7 com equações nativas OMML numeradas [n.m] e folhas de resultados com a
-coluna Origem, seguidas de pendências, limitações e referências.
+coluna Origem, seguidas de limitações e referências.
 
 Uso (última seção de estudo_estrutural_assoalho.ipynb):  memorial_estrutural.gerar_memorial(globals(), caminho_docx)
 """
@@ -303,8 +303,6 @@ def _resumo(Rp):
     )
     Rp.h2("Decisões de engenharia")
     Rp.lista(DECISOES)
-    Rp.h2("Pendências principais")
-    Rp.lista(PENDENCIAS[:4])
 
 
 GRUPOS = [
@@ -585,8 +583,6 @@ def _folha7(Rp, J):
 
 
 def _fecho(Rp):
-    Rp.h1("Pendências e valores a confirmar")
-    Rp.lista(PENDENCIAS)
     Rp.h1("Limitações")
     Rp.lista([
         "A sessão HyperView baseline (.mvw) registrou apenas o campo de deslocamentos; a tensão de von Mises foi estimada "

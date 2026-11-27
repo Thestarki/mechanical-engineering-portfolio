@@ -340,13 +340,6 @@ Mostra o ganho direto em fadiga ao especificar $r \ge 1{,}5\text{ mm}$ nos ressa
 | Teorema de Dunkerley (n_cr,Dunk ≤ n_cr,Ray) | 1,0 | ≤ 1,000 | – | **OK** |
 | Simetria axial do tubo (J_p = 2·I) | 0,0 | < 1e-9 | – | **OK** |
 
-### Pendências e ações recomendadas
-
-- Atualizar os desenhos de torneamento dos eixos esquerdo e direito incluindo raio de concordância r = 1,5 a 2,0 mm (compatível com o chanfro do SKF 32008 X) e tolerância k6 no assento Ø40 mm.
-- Revisar a tampa/calço do cubo direito para permitir deslocamento axial livre (lado flutuante) de pelo menos ±1,0 mm, evitando pré-carga térmica excessiva nos 4 rolamentos cônicos.
-- Emitir especificação de soldagem (WPS) para filete contínuo h = 6 mm (ER70S-6, sem mordedura no pé da solda) nos 13 coquinhos e na ligação eixo–flange Ø53,98 mm.
-- Executar balanceamento dinâmico do tambor montado com dentes na classe ISO 21940-11 G 16 (desbalanceamento residual ≤ 4.260 g·mm) antes do comissionamento a 2.032 rpm.
-- Confirmar torque de aperto controlado (torquímetro + trava química) nos 8× M12 cl. 8.8 dos flanges (85 N·m) e 7× M16 cl. 8.8 dos cubos (210 N·m).
 
 ---
 

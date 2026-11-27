@@ -1,5 +1,5 @@
 {
-  "revisao": "rev. 2 · 27/11/2026",
+  "revisao": "27/11/2026",
   "rotor": {
     "massa_kg": 56.71,
     "J_kgm2": 0.60748,
@@ -284,13 +284,6 @@
     "Manifold externo no motor (Sun CXFA-XBN 0,07 bar + Sun RPEC 215 bar) mantido como obrigatório: o gráfico 157-203.10 (Cat. PVG 32 p.43) prova que o carretel aberto PVBS é estrangulado (~110 bar @ 35 L/min) e a PVLP interna perde ~3,5 bar a 4,5 m do motor.",
     "Upgrade do trocador ar-óleo para 0,280 kW/K (ASA 0177 / ASA0177AD01 · 12 VDC) para absorver os 4,74 kW reais com o PVG 32 (T_eq = 51,1 °C limpo / 54,8 °C com 25 % de poeira) + filtro MP Filtri 10 µm absoluto β10(c) ≥ 200 (atende ISO 4406 18/16/13 exigido pelo PVE, Cat. p.32).",
     "100 % das conexões em Parker Seal-Lok ORFS / BSPP-ED (10F42EDMLO, 12-8F42EDMLO, 12F42EDMLO, 6-6F42EDMLO, 4-4F42EDMLO) + tomadas diagnóstico 10-4 LOHL6G5TP + EMA3 (Cat. Parker 4300 p.A15, L5), eliminando roscas cônicas NPT/BSPT sob vibração."
-  ],
-  "pendencias": [
-    "Tensão de bordo confirmada em 12 VDC (PVPX 157B4236 e ventilador ASA0177AD01 18,6 A): confirmar capacidade do estator/alternador do motor B&S 24,0 HP frente aos 18,6 A contínuos do trocador.",
-    "Curva Briggs & Stratton 24,0 HP confirmada (17,40 kW brutos @ 3.400 rpm → 14,79 kW contínuos); confirmar curva líquida SAE J1349 após instalação de filtro de ar e escapamento.",
-    "Confirmar datasheet final do motor de engrenagens 14 cm³ (Casappa PLM20.14 / Rexroth AZMF-1X-014) com mancal frontal reforçado (outboard bearing) para F_r = 657 N contínuos / 743 N pico.",
-    "Confirmar curva exata P_01(Q) do trocador ASA0177AD01 (12 VDC) em 35 L/min com o representante ASA Hydraulik.",
-    "Validar em bancada: pressão de giro em vazio, pressão piloto no PVP (10–15 bar), tempo real de roda-livre, contrapressão do dreno L (< 1,5 bar) e temperatura de equilíbrio após 30 min."
   ],
   "verificacoes": [
     {

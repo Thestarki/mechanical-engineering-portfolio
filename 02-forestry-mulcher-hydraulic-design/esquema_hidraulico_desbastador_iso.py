@@ -288,7 +288,7 @@ item(XR - 16.0, 52.0, "9.0", ha="right")
 txt(XR - 16.0, 46.5, "filtro 10 µm (β≥200)\nby-pass %s bar" % _f(fi["bypass"], 1), fontsize=4.4, ha="right")
 
 # =====================================================================================================================
-# 6. Coluna da direita: Lista de componentes, Legenda, Pendências e Carimbo (idêntico ao padrão LS)
+# 6. Coluna da direita: Lista de componentes, Legenda, Notas e Carimbo (idêntico ao padrão LS)
 # =====================================================================================================================
 CX0, CX1 = 300.0, 413.0
 comp = componentes(R)
@@ -330,15 +330,16 @@ txt(CX0 + 3, YL0 - 22.0,
     fontsize=4.2, ha="left", va="top")
 
 caixa(CX0, 50.0, CX1 - CX0, 35.0, lw=0.6, fc=None)
-txt(CX0 + 2, 81.5, "Pendências do projeto", fontsize=6.0, fontweight="bold", ha="left", color=VERM)
+txt(CX0 + 2, 81.5, "Notas de montagem e comissionamento", fontsize=5.8, fontweight="bold", ha="left", color=K)
 pend = (
-    "Confirmar: curva líquida SAE J1349 do B&S 24,0 HP @ %s rpm; mancal frontal reforçado (outboard bearing) "
-    "no motor 7.0 para F_r = %s N; capacidade do estator 12 VDC p/ 18,6 A do trocador ASA0177AD01 (≥ %s kW/K); "
-    "massa/inércia no CAD final (J = %s kg·m²). Validar T_óleo e dreno L (< %s bar) em bancada."
-    % (_f(mc["n_rpm"]), _f(tr["F_radial_cont"]), _f(te["P01_spec"], 3), _f(ro["J_kgm2"], 3), _f(aj["dreno_max"], 1))
+    "Montagem e comissionamento: instalar reservatório com nível mínimo ≥ +0,30 m acima do motor 7.0 "
+    "(anti-cavitação Q_P=0); especificar motor 7.0 com mancal frontal reforçado (F_r = %s N) e dreno L "
+    "direto ao tanque abaixo do nível (< %s bar); verificar estator 12 VDC p/ 18,6 A do trocador ASA0177AD01 "
+    "(≥ %s kW/K) e validar T_óleo, pressão piloto (10–15 bar) e J = %s kg·m² em bancada."
+    % (_f(tr["F_radial_cont"]), _f(aj["dreno_max"], 1), _f(te["P01_spec"], 3), _f(ro["J_kgm2"], 3))
 )
 for k, l_ in enumerate(textwrap.wrap(pend, 64)):
-    txt(CX0 + 2, 77.0 - 3.2 * k, l_, fontsize=4.6, ha="left", color=VERM)
+    txt(CX0 + 2, 77.0 - 3.2 * k, l_, fontsize=4.6, ha="left", color="#333333")
 
 caixa(CX0, 8.0, CX1 - CX0, 39.0, lw=0.9, fc=None)
 txt((CX0 + CX1) / 2, 41.5, "Desbastador florestal de tambor 70 cm", fontsize=7.5, fontweight="bold")

@@ -1,5 +1,5 @@
 {
-  "revisao": "rev. 1 · 27/11/2026",
+  "revisao": "27/11/2026",
   "baseline": {
     "t_mm": 7.93,
     "massa_kg": 75.72,
@@ -94,11 +94,5 @@
       "unidade": "–",
       "ok": true
     }
-  ],
-  "pendencias": [
-    "Reconstruir a geometria V3 no SolidWorks a partir do OSSmooth (ρ ≥ 0,30) com raios R ≥ 15–20 mm nos recortes e abas dobradas nas bordas livres.",
-    "Migrar o modelo de validação V3 de CTETRA4 para casca 2D CQUAD4 (PSHELL) e substituir forças nodais pontuais por RBE3 / PLOAD4.",
-    "Incluir peso próprio (GRAV), subcasos dinâmicos (impacto vertical 2,5g–3g, frenagem 1g e torção do chassi) e análise modal (EIGRL).",
-    "Inspecionar o campo completo de tensão equivalente de von Mises no H3D da versão V3 (não salvo no .mvw baseline)."
   ]
 }

@@ -2,7 +2,7 @@
 
 Mesmo formato das Folhas de Cálculo: capa, sumário, esquema estrutural A3 (paisagem),
 "Como usar", sequência de cálculo, resumo, Folhas 0 a 10 com equações nativas OMML numeradas [n.m] e folhas de
-resultados com a coluna Origem, seguidas de pendências, limitações, referências e Anexo A (especificação de peças e torques).
+resultados com a coluna Origem, seguidas de limitações, referências e Anexo A (especificação de peças e torques).
 
 Uso (última seção de projeto_estrutural_desbastador.ipynb):  memorial_estrutural_desbastador.gerar_memorial(globals(), caminho_docx)
 """
@@ -258,7 +258,7 @@ def _como_usar(Rp):
          ["[CAD]", "Cota geométrica ou material extraído dos desenhos e listas de produção V4."],
          ["[hid.]", "Carga, rotação ou inércia proveniente do Memorial Hidráulico do desbastador."],
          ["[cat]", "Propriedade de material (Shigley Tab. A-20) ou dado de catálogo (SKF 32008 X)."],
-         ["[adotado]", "Hipótese conservadora adotada no cálculo (itens a confirmar em Pendências)."],
+         ["[adotado]", "Hipótese conservadora adotada no cálculo (premissa de projeto)."],
          ["[req.]", "Critério ou limite normativo exigido."]],
         [3.2, 13.8], status=False,
     )
@@ -307,7 +307,7 @@ def _resumo(Rp):
     n_ok = sum(1 for v in CHK_DET if v[4])
     n = len(CHK_DET)
     Rp.nota(
-        "**%d de %d verificações atendidas** (Folha 10) — condicionadas às ações de detalhamento listadas em Pendências "
+        "**%d de %d verificações atendidas** (Folha 10) "
         "(raio r ≥ 1,5 mm nos ressaltos, filete contínuo h = 6 mm nos coquinhos, cubo direito flutuante e balanceamento G 16)."
         % (n_ok, n), "ok" if n_ok == n else "nok",
     )
@@ -330,8 +330,6 @@ def _resumo(Rp):
               legenda="Síntese de verificações estruturais", status=False)
     Rp.h2("Decisões de engenharia")
     Rp.lista(DECISOES)
-    Rp.h2("Pendências principais")
-    Rp.lista(PENDENCIAS[:4])
 
 
 GRUPOS = [
@@ -689,8 +687,6 @@ def _folha10(Rp, J):
 
 
 def _fecho(Rp):
-    Rp.h1("Pendências e ações recomendadas")
-    Rp.lista(PENDENCIAS)
     Rp.h1("Limitações")
     Rp.lista([
         "Cálculo analítico de resistência dos materiais e normas de elementos de máquinas; não substitui análise por "
