@@ -81,7 +81,7 @@ Todos os parâmetros abaixo são centralizados na Seção 1 do notebook com marc
 As três faixas transversais engastadas na face inferior ($Z = 0$) dividem o assoalho em dois vãos livres: Vão 1 ($L_1 = 308{,}9\text{ mm}$) e Vão Crítico 2 ($L_2 = 376{,}7\text{ mm}$). Verifica-se a razão vão/espessura:
 
 $$
-\frac{L_1}{t_0} = \frac{308.9}{7.93} = 39.0, \qquad \frac{L_2}{t_0} = \frac{376.7}{7.93} = 47.5, \qquad \frac{X}{t_0} = \frac{900.0}{7.93} = 113.5 \gg 20 \tag{1.1}
+\frac{L_1}{t_0} = \frac{308.9}{7.93} = 39.0, \qquad \frac{L_2}{t_0} = \frac{376.7}{7.93} = 47.5, \qquad \frac{X}{t_0} = \frac{900.0}{7.93} = 113.5 \gg 20 \qquad \text{(1.1)}
 $$
 
 Como todas as razões excedem largamente $20$, o painel opera em regime clássico de **placa fina**, onde a deformação por cisalhamento transversal é desprezível (*Roark*, Cap. 11; *Logan*, Cap. 12). Isso também antecipa que elementos sólidos tetraédricos lineares (`CTETRA4`) com apenas 2 camadas na espessura tendem a apresentar enrijecimento artificial (*shear locking*).
@@ -109,12 +109,12 @@ Extraindo os cards `FORCE` e `SPC` do deck `.fem`, observa-se que $56{,}0\%$ da 
 Pela teoria de placas finas (*Roark's Formulas*, Cap. 11), a rigidez por unidade de largura no interior da placa (com restrição anticlástica pelo efeito Poisson $\nu = 0{,}30$) e na borda livre vale:
 
 $$
-D = \frac{E\,t_0^3}{12(1 - \nu^2)} = \frac{210000 \times 7.93^3}{12(1 - 0.30^2)} = 9.59 \times 10^6 \ \text{N}\cdot\text{mm} \tag{2.1}
+D = \frac{E\,t_0^3}{12(1 - \nu^2)} = \frac{210000 \times 7.93^3}{12(1 - 0.30^2)} = 9.59 \times 10^6 \ \text{N}\cdot\text{mm} \qquad \text{(2.1)}
 $$
 
 
 $$
-EI_b = \frac{E\,t_0^3}{12} = \frac{210000 \times 7.93^3}{12} = 8.73 \times 10^6 \ \text{N}\cdot\text{mm} \tag{2.2}
+EI_b = \frac{E\,t_0^3}{12} = \frac{210000 \times 7.93^3}{12} = 8.73 \times 10^6 \ \text{N}\cdot\text{mm} \qquad \text{(2.2)}
 $$
 
 
@@ -122,7 +122,7 @@ $$
 Modelando a faixa crítica direita ($L_2 = 376{,}7\text{ mm}$, pressão média $q_{eq} = 5{,}84\text{ kPa} = 5{,}84 \times 10^{-3}\text{ MPa}$) como faixa biengastada entre os Apoios 2 e 3:
 
 $$
-w_{\text{unif}} = \frac{q_{eq}\,L_2^4}{384\,D} = \frac{0.00584 \times 376.7^4}{384 \times 9.59 \times 10^6} = 0.0319 \ \text{mm} \tag{2.3}
+w_{\text{unif}} = \frac{q_{eq}\,L_2^4}{384\,D} = \frac{0.00584 \times 376.7^4}{384 \times 9.59 \times 10^6} = 0.0319 \ \text{mm} \qquad \text{(2.3)}
 $$
 
 Integrando a função de Green exata sobre a distribuição nodal real da borda direita ($F = 437{,}16\text{ N}$), obtém-se $w_{\text{placa}} = 0{,}0372\text{ mm}$ (rigidez $D$) a $w_{\text{borda}} = 0{,}0409\text{ mm}$ (borda livre). Comparando com $w_{\text{FEA}} = 0{,}0313\text{ mm}$:
@@ -133,13 +133,13 @@ Integrando a função de Green exata sobre a distribuição nodal real da borda 
 A partir do momento fletor de engaste $M_{eng}$ na extremidade $Y = 1.302{,}7\text{ mm}$:
 
 $$
-\sigma_{\max} = \frac{6\,M_{eng}}{t_0^2} = 8.15 \ \text{MPa} \tag{2.4}
+\sigma_{\max} = \frac{6\,M_{eng}}{t_0^2} = 8.15 \ \text{MPa} \qquad \text{(2.4)}
 $$
 
 Pelo critério de von Mises para aço dúctil ASTM A36 ($S_y = 250\text{ MPa}$) sob carga estática ($1g$) e sobrecarga dinâmica de impacto ($3g$):
 
 $$
-FS_{1g} = \frac{S_y}{\sigma_{\max}} = \frac{250}{8.15} = 30.7, \qquad FS_{3g} = \frac{FS_{1g}}{3} = 10.2 \tag{2.5}
+FS_{1g} = \frac{S_y}{\sigma_{\max}} = \frac{250}{8.15} = 30.7, \qquad FS_{3g} = \frac{FS_{1g}}{3} = 10.2 \qquad \text{(2.5)}
 $$
 
 
@@ -167,7 +167,7 @@ $$
 Segundo *Ashby* (3ª ed., Cap. 5 e §12.6 — *Increasing the Stiffness of Steel Sheet*), a massa mínima de um painel sob rigidez ou resistência prescritas é governada pelos índices:
 
 $$
-M_1 = \frac{E^{1/3}}{\rho}, \qquad M_2 = \frac{S_y^{1/2}}{\rho} \tag{3.1}
+M_1 = \frac{E^{1/3}}{\rho}, \qquad M_2 = \frac{S_y^{1/2}}{\rho} \qquad \text{(3.1)}
 $$
 
 Como a rigidez de uma chapa plana varia com $t^3$ enquanto a massa varia apenas linearmente com $t$, aumentar a espessura maciça penaliza fortemente o peso. A solução eficiente é reduzir $t$ e elevar o **fator de forma elástico em flexão** ($\varphi = 3{,}5$ típico com nervuras/flanges).
@@ -176,7 +176,7 @@ Como a rigidez de uma chapa plana varia com $t^3$ enquanto a massa varia apenas 
 Partindo do baseline ($t_0 = 7{,}93\text{ mm}$, $w_0 = 0{,}0313\text{ mm}$, $\sigma_0 = 8{,}15\text{ MPa}$):
 
 $$
-w(t,\varphi) = \frac{w_0}{\varphi}\left(\frac{t_0}{t}\right)^3, \qquad \sigma(t,\varphi) = \frac{\sigma_0}{\sqrt{\varphi}}\left(\frac{t_0}{t}\right)^2 \tag{3.2}
+w(t,\varphi) = \frac{w_0}{\varphi}\left(\frac{t_0}{t}\right)^3, \qquad \sigma(t,\varphi) = \frac{\sigma_0}{\sqrt{\varphi}}\left(\frac{t_0}{t}\right)^2 \qquad \text{(3.2)}
 $$
 
 Para o alvo recomendado ($t = 3{,}00\text{ mm}$ com $\varphi = 3{,}5$):
@@ -204,12 +204,12 @@ Para o alvo recomendado ($t = 3{,}00\text{ mm}$ com $\varphi = 3{,}5$):
 O otimizador minimiza a compliance global $C(\rho)$ (o que equivale a maximizar a rigidez estrutural) penalizando densidades intermediárias com $p = 3$, sob restrição de fração de massa no domínio otimizável (`PSOLID 1`, $297.176$ elementos) e membro mínimo `MEMBSIZ = 10 mm`:
 
 $$
-\min_{\rho} \; C(\rho) = \mathbf{f}^{T}\mathbf{u}(\rho) \tag{4.1}
+\min_{\rho} \; C(\rho) = \mathbf{f}^{T}\mathbf{u}(\rho) \qquad \text{(4.1)}
 $$
 
 
 $$
-E_e(\rho_e) = \rho_e^{3}\,E_0, \qquad \frac{\sum_{e} \rho_e V_e}{V_{\text{des}}} \le f_{\max}, \qquad 0.01 \le \rho_e \le 1.0 \tag{4.2}
+E_e(\rho_e) = \rho_e^{3}\,E_0, \qquad \frac{\sum_{e} \rho_e V_e}{V_{\text{des}}} \le f_{\max}, \qquad 0.01 \le \rho_e \le 1.0 \qquad \text{(4.2)}
 $$
 
 
@@ -217,7 +217,7 @@ $$
 Comparando as duas rodadas convergidas:
 
 $$
-\Delta m = \frac{18.36 - 27.40}{27.40} = -33.0\%, \qquad \Delta C = \frac{161.98 - 157.74}{157.74} = +2.69\% \tag{5.1}
+\Delta m = \frac{18.36 - 27.40}{27.40} = -33.0\%, \qquad \Delta C = \frac{161.98 - 157.74}{157.74} = +2.69\% \qquad \text{(5.1)}
 $$
 
 Remover **$9{,}04\text{ kg}$ adicionais** custa apenas $+2{,}69\%$ em compliance — evidência clara de que quase toda a rigidez útil do assoalho concentra-se nos caminhos de carga principais retidos no caso de $40\%$, com excelente binarização 0/1 ($94{,}1\%$ dos elementos nos extremos).

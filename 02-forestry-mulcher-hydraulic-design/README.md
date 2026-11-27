@@ -93,12 +93,12 @@ Entradas centralizadas na Seção 1 do notebook, distinguindo parâmetros do usu
 Para cada cilindro vazado em aço carbono ($\rho = 7.850\text{ kg/m}^3$), com raio externo $r_e$, raio interno $r_i$ e comprimento $L$:
 
 $$
-m = \rho\,\pi\,(r_e^2 - r_i^2)\,L \tag{1.1}
+m = \rho\,\pi\,(r_e^2 - r_i^2)\,L \qquad \text{(1.1)}
 $$
 
 
 $$
-J = \frac{1}{2}\,m\,(r_e^2 + r_i^2) \tag{1.2}
+J = \frac{1}{2}\,m\,(r_e^2 + r_i^2) \qquad \text{(1.2)}
 $$
 
 
@@ -106,7 +106,7 @@ $$
 Como o centro de massa de cada conjunto fica a uma distância radial $r_{CG,k}$ do eixo ($125\text{ mm}$ nos coquinhos e $162\text{ mm}$ nos dentes), aplica-se o teorema dos eixos paralelos e soma-se a contribuição de todas as 54 peças girantes:
 
 $$
-J_k = m_k\,r_{CG,k}^2, \qquad J_{tot} = \sum_{k} J_k \tag{1.3}
+J_k = m_k\,r_{CG,k}^2, \qquad J_{tot} = \sum_{k} J_k \qquad \text{(1.3)}
 $$
 
 
@@ -134,7 +134,7 @@ $$
 Um motor industrial de $23\text{ hp}$ ($17{,}15\text{ kW}$ brutos a $3.400\text{ rpm}$) sofre derating contínuo $k_{cont} = 0{,}85$ por temperatura ambiente, altitude e regime ininterrupto:
 
 $$
-P_{E,cont} = k_{cont}\,P_{E,bruta} = 0.85 \times 17.15 = 14.58 \ \text{kW} \tag{2.1}
+P_{E,cont} = k_{cont}\,P_{E,bruta} = 0.85 \times 17.15 = 14.58 \ \text{kW} \qquad \text{(2.1)}
 $$
 
 
@@ -142,7 +142,7 @@ $$
 Com deslocamento $V_{D,P} = 11{,}3\text{ cm}^3/\text{rev}$ acoplada direto ($i = 1{,}00$) a $n_P = 3.400\text{ rpm}$ e rendimento volumétrico $\eta_{v,P} = 0{,}92$:
 
 $$
-Q_P = \frac{V_{D,P}\,n_P\,\eta_{v,P}}{1000} = \frac{11.3 \times 3400 \times 0.92}{1000} = 35.35 \ \text{L/min} \tag{2.2}
+Q_P = \frac{V_{D,P}\,n_P\,\eta_{v,P}}{1000} = \frac{11.3 \times 3400 \times 0.92}{1000} = 35.35 \ \text{L/min} \qquad \text{(2.2)}
 $$
 
 
@@ -150,12 +150,12 @@ $$
 Operando em regime contínuo a $p_P = 175\text{ bar}$ ($\eta_{hm,P} = 0{,}92$, acoplamento $\eta_{ac} = 0{,}98$):
 
 $$
-P_{hid} = \frac{Q_P\,p_P}{600} = \frac{35.35 \times 175}{600} = 10.31 \ \text{kW} \tag{2.3}
+P_{hid} = \frac{Q_P\,p_P}{600} = \frac{35.35 \times 175}{600} = 10.31 \ \text{kW} \qquad \text{(2.3)}
 $$
 
 
 $$
-P_{eixo} = \frac{P_{hid}}{\eta_{v,P}\,\eta_{hm,P}} = \frac{10.31}{0.92 \times 0.92} = 12.18 \ \text{kW}, \qquad P_E = \frac{P_{eixo}}{\eta_{ac}} = \frac{12.18}{0.98} = 12.43 \ \text{kW} \tag{2.4}
+P_{eixo} = \frac{P_{hid}}{\eta_{v,P}\,\eta_{hm,P}} = \frac{10.31}{0.92 \times 0.92} = 12.18 \ \text{kW}, \qquad P_E = \frac{P_{eixo}}{\eta_{ac}} = \frac{12.18}{0.98} = 12.43 \ \text{kW} \qquad \text{(2.4)}
 $$
 
 - **Reserva contínua a 175 bar:** $(1 - 12{,}43 / 14{,}58) = \mathbf{14{,}7\%}$.
@@ -171,12 +171,12 @@ $$
 Com o motor de engrenagens adotado ($V_{D,m} = 14{,}0\text{ cm}^3/\text{rev}$, $\eta_{v,m} = 0{,}92$) e polias redutoras $\varnothing 140 \to \varnothing 160\text{ mm}$ ($i = 160 / 140 = 1{,}143$):
 
 $$
-n_m = \frac{1000\,Q_P\,\eta_{v,m}}{V_{D,m}} = \frac{1000 \times 35.35 \times 0.92}{14.0} = 2323 \ \text{rpm} \tag{3.1}
+n_m = \frac{1000\,Q_P\,\eta_{v,m}}{V_{D,m}} = \frac{1000 \times 35.35 \times 0.92}{14.0} = 2323 \ \text{rpm} \qquad \text{(3.1)}
 $$
 
 
 $$
-n_{rolo} = \frac{n_m}{i} = \frac{2323}{1.143} = 2032 \ \text{rpm}, \qquad v_{ponta} = \frac{\pi\,D_{corte}\,n_{rolo}}{60} = \frac{\pi \times 0.390 \times 2032}{60} = 41.5 \ \text{m/s} \tag{3.2}
+n_{rolo} = \frac{n_m}{i} = \frac{2323}{1.143} = 2032 \ \text{rpm}, \qquad v_{ponta} = \frac{\pi\,D_{corte}\,n_{rolo}}{60} = \frac{\pi \times 0.390 \times 2032}{60} = 41.5 \ \text{m/s} \qquad \text{(3.2)}
 $$
 
 
@@ -184,17 +184,17 @@ $$
 Usando a queda de pressão efetiva no motor $\Delta p_m = 166{,}48\text{ bar}$ (calculada na Folha 6), $\eta_{hm,m} = 0{,}90$, rendimento das correias $\eta_{corr} = 0{,}96$ e $\omega_{rolo} = 2\pi n_{rolo}/60 = 212{,}8\text{ rad/s}$:
 
 $$
-T_m = \frac{\Delta p_m\,V_{D,m}\,\eta_{hm,m}}{20\pi} = \frac{166.48 \times 14.0 \times 0.90}{20\pi} = 33.4 \ \text{N}\cdot\text{m} \tag{3.3}
+T_m = \frac{\Delta p_m\,V_{D,m}\,\eta_{hm,m}}{20\pi} = \frac{166.48 \times 14.0 \times 0.90}{20\pi} = 33.4 \ \text{N}\cdot\text{m} \qquad \text{(3.3)}
 $$
 
 
 $$
-T_{rolo} = T_m\,i\,\eta_{corr} = 33.4 \times 1.143 \times 0.96 = 36.6 \ \text{N}\cdot\text{m}, \qquad P_{rolo} = \frac{T_{rolo}\,\omega_{rolo}}{1000} = 7.80 \ \text{kW} \tag{3.4}
+T_{rolo} = T_m\,i\,\eta_{corr} = 33.4 \times 1.143 \times 0.96 = 36.6 \ \text{N}\cdot\text{m}, \qquad P_{rolo} = \frac{T_{rolo}\,\omega_{rolo}}{1000} = 7.80 \ \text{kW} \qquad \text{(3.4)}
 $$
 
 
 $$
-E_k = \frac{1}{2}\frac{J_{tot}\,\omega_{rolo}^2}{1000} = \frac{0.5 \times 0.6075 \times 212.8^2}{1000} = 13.76 \ \text{kJ} \tag{3.5}
+E_k = \frac{1}{2}\frac{J_{tot}\,\omega_{rolo}^2}{1000} = \frac{0.5 \times 0.6075 \times 212.8^2}{1000} = 13.76 \ \text{kJ} \qquad \text{(3.5)}
 $$
 
 
@@ -224,19 +224,19 @@ $$
 **Passo 4.1 — Velocidade linear da correia e força tangencial na polia motora ($D_1 = 140\text{ mm}$):**
 
 $$
-v_c = \frac{\pi\,D_1\,n_m}{60000} = \frac{\pi \times 140 \times 2323}{60000} = 17.0 \ \text{m/s} \tag{4.1}
+v_c = \frac{\pi\,D_1\,n_m}{60000} = \frac{\pi \times 140 \times 2323}{60000} = 17.0 \ \text{m/s} \qquad \text{(4.1)}
 $$
 
 
 $$
-F_t = \frac{2000\,T_m}{D_1} = \frac{2000 \times 33.4}{140} = 476.8 \ \text{N} \tag{4.2}
+F_t = \frac{2000\,T_m}{D_1} = \frac{2000 \times 33.4}{140} = 476.8 \ \text{N} \qquad \text{(4.2)}
 $$
 
 
 **Passo 4.2 — Carga radial resultante no eixo do motor (razão de tração $k_T = F_1/F_2 = 5$):**
 
 $$
-F_r = F_t\,\frac{k_T + 1}{k_T - 1} = 476.8 \times \frac{6}{4} = 715 \ \text{N} \quad (\text{pico a 195 bar: } 801 \ \text{N}) \tag{4.3}
+F_r = F_t\,\frac{k_T + 1}{k_T - 1} = 476.8 \times \frac{6}{4} = 715 \ \text{N} \quad (\text{pico a 195 bar: } 801 \ \text{N}) \qquad \text{(4.3)}
 $$
 
 - **Verificação normativa:** $D_1 = 140\text{ mm} \ge 125\text{ mm}$ (mínimo de norma para correias perfil B/BX), suportando $> 12\text{ kW}$ com $2\times\text{BX}$ ou $3\times\text{3VX}$.
@@ -251,7 +251,7 @@ $$
 **Passo 5.1 — Tempo mínimo físico de partida inercial (com bomba no alívio a 195 bar, $T_{rolo,pico} = 41{,}0\text{ N}\cdot\text{m}$):**
 
 $$
-t_{part} = \frac{J_{tot}\,\omega_{rolo}}{T_{rolo,pico}} = \frac{0.6075 \times 212.8}{41.0} = 3.15 \ \text{s} \tag{5.1}
+t_{part} = \frac{J_{tot}\,\omega_{rolo}}{T_{rolo,pico}} = \frac{0.6075 \times 212.8}{41.0} = 3.15 \ \text{s} \qquad \text{(5.1)}
 $$
 
 A rampa eletrônica do comando proporcional `Y1` (Danfoss PVG 32) estende a aceleração para $4{,}0\text{ s}$, suavizando o pico na correia e no motor térmico.
@@ -260,7 +260,7 @@ A rampa eletrônica do comando proporcional `Y1` (Danfoss PVG 32) estende a acel
 Ao retornar o comando ao centro motor ($A, B \to T$), a retenção `6.1` ($B \to A$) recircula o óleo em malha fechada local enquanto o tambor desacelera sob o torque resistivo de arrasto ($T_{res} \approx 6{,}5\text{ N}\cdot\text{m}$ adotado):
 
 $$
-t_{roda} = \frac{J_{tot}\,\omega_{rolo}}{T_{res}} = \frac{0.6075 \times 212.8}{6.5} = 19.9 \ \text{s} \tag{5.2}
+t_{roda} = \frac{J_{tot}\,\omega_{rolo}}{T_{res}} = \frac{0.6075 \times 212.8}{6.5} = 19.9 \ \text{s} \qquad \text{(5.2)}
 $$
 
 - **Escada de pressões coordenada:** Anti-cavitação `0,5 bar` < By-pass filtro `1,7 bar` < Limite dreno L `2,0 bar` < By-pass trocador `3,0 bar` < Corte contínuo `175 bar` < Alívio principal `195 bar` < Choque cross-port `205 bar` < Limite pico motor `250 bar`.
@@ -276,7 +276,7 @@ $$
 **Passo 6.1 — Velocidade média e número de Reynolds (Fox Cap. 8):**
 
 $$
-v = \frac{4\,Q}{60000\,\pi\,d^2}, \qquad Re = \frac{v\,d}{\nu} \tag{6.1}
+v = \frac{4\,Q}{60000\,\pi\,d^2}, \qquad Re = \frac{v\,d}{\nu} \qquad \text{(6.1)}
 $$
 
 Como todas as linhas resultam em $Re < 2.300$, o escoamento é **laminar**, logo o fator de atrito é exatamente $f = 64 / Re$.
@@ -284,7 +284,7 @@ Como todas as linhas resultam em $Re < 2.300$, o escoamento é **laminar**, logo
 **Passo 6.2 — Perda de carga distribuída + localizada (Darcy-Weisbach, Fialho Cap. 6):**
 
 $$
-\Delta p = \left(f\,\frac{L}{d} + \sum K\right)\frac{\rho\,v^2}{2 \times 10^5} \quad [\text{bar}] \tag{6.2}
+\Delta p = \left(f\,\frac{L}{d} + \sum K\right)\frac{\rho\,v^2}{2 \times 10^5} \quad [\text{bar}] \qquad \text{(6.2)}
 $$
 
 
@@ -311,14 +311,14 @@ $$
 As perdas mecânicas das correias vão direto para o ar ambiente; tudo o que se perde entre o eixo da bomba e o eixo do motor hidráulico vira calor no óleo:
 
 $$
-P_{m,eixo} = \frac{T_m\,\omega_m}{1000}, \qquad \Phi = P_{eixo} - P_{m,eixo} \tag{7.1}
+P_{m,eixo} = \frac{T_m\,\omega_m}{1000}, \qquad \Phi = P_{eixo} - P_{m,eixo} \qquad \text{(7.1)}
 $$
 
 
 **Passo 7.2 — Decomposição por componente (usada na conferência de conservação de energia):**
 
 $$
-\Phi = \Phi_{bomba} + \Phi_{lin} + \Phi_{val} + \Phi_{mot} + \Phi_{ret} \tag{7.2}
+\Phi = \Phi_{bomba} + \Phi_{lin} + \Phi_{val} + \Phi_{mot} + \Phi_{ret} \qquad \text{(7.2)}
 $$
 
 onde cada perda de carga $\Delta p$ converte exatamente $Q_P \cdot \Delta p / 600$ [kW] em calor.
@@ -342,7 +342,7 @@ onde cada perda de carga $\Delta p$ converte exatamente $Q_P \cdot \Delta p / 60
 **Passo 8.1 — Dissipação natural do tanque de 65 L úteis ($A_{tq} = 1{,}08\text{ m}^2$, $k = 14\text{ W/m}^2\text{K}$):**
 
 $$
-\Phi_{tq} = \frac{k\,A_{tq}\,\Delta T}{1000} = \frac{14 \times 1.08 \times 25}{1000} = 0.38 \ \text{kW} \tag{8.1}
+\Phi_{tq} = \frac{k\,A_{tq}\,\Delta T}{1000} = \frac{14 \times 1.08 \times 25}{1000} = 0.38 \ \text{kW} \qquad \text{(8.1)}
 $$
 
 Como o reservatório dissipa menos de $10\%$ dos $4{,}06\text{ kW}$ gerados em corte contínuo, o trocador ar-óleo é obrigatório.
@@ -350,24 +350,24 @@ Como o reservatório dissipa menos de $10\%$ dos $4{,}06\text{ kW}$ gerados em c
 **Passo 8.2 — Capacidade mínima especificada do trocador (fator de poeira florestal $f_{suj} = 1{,}25$):**
 
 $$
-\Phi_{troc} = f_{suj}\,(\Phi - \Phi_{tq}) = 1.25 \times (4.06 - 0.38) = 4.60 \ \text{kW} \tag{8.2}
+\Phi_{troc} = f_{suj}\,(\Phi - \Phi_{tq}) = 1.25 \times (4.06 - 0.38) = 4.60 \ \text{kW} \qquad \text{(8.2)}
 $$
 
 
 $$
-P_{01} = \frac{\Phi_{troc}}{\Delta T} = \frac{4.60}{25} = 0.184 \ \text{kW/K} \quad (184 \ \text{W/K}) \tag{8.3}
+P_{01} = \frac{\Phi_{troc}}{\Delta T} = \frac{4.60}{25} = 0.184 \ \text{kW/K} \quad (184 \ \text{W/K}) \qquad \text{(8.3)}
 $$
 
 
 **Passo 8.3 — Temperatura de equilíbrio com trocador comercial de $0{,}195\text{ kW/K}$ e tempo de residência:**
 
 $$
-T_{eq} = T_{ar} + \frac{\Phi}{P_{01,cat} + k\,A_{tq}/1000} = 35 + \frac{4.06}{0.195 + 0.0151} = 54.3 \ ^\circ\text{C} \le 60 \ ^\circ\text{C} \tag{8.4}
+T_{eq} = T_{ar} + \frac{\Phi}{P_{01,cat} + k\,A_{tq}/1000} = 35 + \frac{4.06}{0.195 + 0.0151} = 54.3 \ ^\circ\text{C} \le 60 \ ^\circ\text{C} \qquad \text{(8.4)}
 $$
 
 
 $$
-\tau = \frac{V_{tq}}{Q_P} = \frac{65}{35.35} = 1.84 \ \text{min} \tag{8.5}
+\tau = \frac{V_{tq}}{Q_P} = \frac{65}{35.35} = 1.84 \ \text{min} \qquad \text{(8.5)}
 $$
 
 - **Filtragem (ISO 4406 ≤ 18/16/13):** strainer de sucção $125\ \mu\text{m}$ sem by-pass; filtro de retorno $80\text{ L/min}$ ($\ge 2 Q_P$), $10\ \mu\text{m}$ absoluto ($\beta_{10(c)} \ge 200$), by-pass $1{,}7\text{ bar}$ e indicador de saturação $1{,}2\text{ bar}$; respiro anti-poeira $3\text{ a }10\ \mu\text{m}$.

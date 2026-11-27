@@ -86,12 +86,12 @@ Todas as cotas provêm dos desenhos de produção CAD V4 (`[CAD]`), acopladas à
 Para um rotor florestal de $m_r = 56{,}71\text{ kg}$ girando a $n_{rolo} = 2.032\text{ rpm}$ ($\omega = 212{,}8\text{ rad/s}$):
 
 $$
-U_{per} = \frac{9549\,G\,m_r}{n_{rolo}} = \frac{9549 \times 16 \times 56.71}{2032.3} = 4263 \ \text{g}\cdot\text{mm} \tag{1.1}
+U_{per} = \frac{9549\,G\,m_r}{n_{rolo}} = \frac{9549 \times 16 \times 56.71}{2032.3} = 4263 \ \text{g}\cdot\text{mm} \qquad \text{(1.1)}
 $$
 
 
 $$
-F_{desb} = U_{per}\times 10^{-6}\,\omega^2 = 4263 \times 10^{-6} \times 212.8^2 = 193 \ \text{N} \tag{1.2}
+F_{desb} = U_{per}\times 10^{-6}\,\omega^2 = 4263 \times 10^{-6} \times 212.8^2 = 193 \ \text{N} \qquad \text{(1.2)}
 $$
 
 
@@ -99,12 +99,12 @@ $$
 Enquanto o motor hidráulico entrega $36{,}6\text{ N}\cdot\text{m}$ contínuos ($F_{corte} = 188\text{ N}$), frear toda a energia cinética do tambor ($13{,}76\text{ kJ}$) em $\Delta t_{imp} = 0{,}040\text{ s}$ sobre um único dente ($R_{corte} = 0{,}195\text{ m}$) gera:
 
 $$
-T_{imp} = \frac{J_r\,\omega}{\Delta t_{imp}} = \frac{0.6075 \times 212.8}{0.040} = 3232 \ \text{N}\cdot\text{m} \tag{1.3}
+T_{imp} = \frac{J_r\,\omega}{\Delta t_{imp}} = \frac{0.6075 \times 212.8}{0.040} = 3232 \ \text{N}\cdot\text{m} \qquad \text{(1.3)}
 $$
 
 
 $$
-F_{imp} = \frac{T_{imp}}{R_{corte}} = \frac{3232}{0.195} = 16575 \ \text{N} \quad (16.58 \ \text{kN}) \tag{1.4}
+F_{imp} = \frac{T_{imp}}{R_{corte}} = \frac{3232}{0.195} = 16575 \ \text{N} \quad (16.58 \ \text{kN}) \qquad \text{(1.4)}
 $$
 
 *Nota física:* a correia em V patina muito antes de $3.232\text{ N}\cdot\text{m}$, agindo como fusível mecânico para o motor hidráulico; porém o coquinho, o tubo central e os mancais absorvem integralmente o choque.
@@ -129,7 +129,7 @@ $$
 Para eixo usinado/trefilado ($k_a = 4{,}51 \cdot 630^{-0{,}265} = 0{,}818$), tamanho em flexão ($k_b = 1{,}24 \cdot d^{-0{,}107} \approx 0{,}836$ para $d = 40\text{ mm}$), carga combinada ($k_c = 1$), temperatura ambiente ($k_d = 1$) e confiabilidade de $99\%$ ($k_e = 0{,}814$):
 
 $$
-S_e' = 0.5\,S_{ut} = 315 \ \text{MPa}, \qquad S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e' = 175 \ \text{MPa} \tag{2.1}
+S_e' = 0.5\,S_{ut} = 315 \ \text{MPa}, \qquad S_e = k_a\,k_b\,k_c\,k_d\,k_e\,S_e' = 175 \ \text{MPa} \qquad \text{(2.1)}
 $$
 
 
@@ -137,12 +137,12 @@ $$
 Em um eixo girante sob carga radial estacionária, a flexão é totalmente alternada ($M_a = M$) e a torção é constante ($T_m = T_{pico} = 41{,}0\text{ N}\cdot\text{m}$). Aplicando a sensibilidade ao entalhe de Neuber ($q$):
 
 $$
-K_f = 1 + q\,(K_t - 1), \qquad \sigma_a' = K_f\,\frac{32\,M_a}{\pi\,d^3}, \qquad \sigma_m' = \sqrt{3}\,K_{fs}\,\frac{16\,T_m}{\pi\,d^3} \tag{2.2}
+K_f = 1 + q\,(K_t - 1), \qquad \sigma_a' = K_f\,\frac{32\,M_a}{\pi\,d^3}, \qquad \sigma_m' = \sqrt{3}\,K_{fs}\,\frac{16\,T_m}{\pi\,d^3} \qquad \text{(2.2)}
 $$
 
 
 $$
-\frac{1}{n_f} = \frac{\sigma_a'}{S_e} + \frac{\sigma_m'}{S_{ut}} \tag{2.3}
+\frac{1}{n_f} = \frac{\sigma_a'}{S_e} + \frac{\sigma_m'}{S_{ut}} \qquad \text{(2.3)}
 $$
 
 
@@ -168,12 +168,12 @@ $$
 Cada cubo possui 2 rolamentos SKF 32008 X em arranjo "O". Atribuindo conservadoramente $65\%$ de $R_E$ ao rolamento crítico ($F_{r,E} = 814\text{ N}$), empuxo axial de $20\%$ ($F_a/F_r = 0{,}20 < e = 0{,}37 \Rightarrow P = F_r$) e fator de impacto florestal $f_d = 1{,}8$:
 
 $$
-P = f_d\,F_{r,E} = 1.8 \times 0.814 = 1.47 \ \text{kN} \tag{4.1}
+P = f_d\,F_{r,E} = 1.8 \times 0.814 = 1.47 \ \text{kN} \qquad \text{(4.1)}
 $$
 
 
 $$
-L_{10h} = \frac{10^6}{60\,n_{rolo}}\left(\frac{C}{P}\right)^{10/3} = \frac{10^6}{60 \times 2032.3}\left(\frac{52.8}{1.47}\right)^{10/3} = 1.27 \times 10^6 \ \text{h} \tag{4.2}
+L_{10h} = \frac{10^6}{60\,n_{rolo}}\left(\frac{C}{P}\right)^{10/3} = \frac{10^6}{60 \times 2032.3}\left(\frac{52.8}{1.47}\right)^{10/3} = 1.27 \times 10^6 \ \text{h} \qquad \text{(4.2)}
 $$
 
 Com a classificação atual *SKF Explorer* ($C = 64{,}7\text{ kN}$), a vida nominal sobe para $2{,}50 \times 10^6\text{ h}$ (e a rotação de $2.032\text{ rpm}$ fica bem abaixo da rotação de referência de $7.500\text{ rpm}$).
@@ -181,12 +181,12 @@ Com a classificação atual *SKF Explorer* ($C = 64{,}7\text{ kN}$), a vida nomi
 **Passo 4.2 — Segurança estática no impacto ($s_0$) e dilatação térmica axial ($\Delta L$):**
 
 $$
-s_0 = \frac{C_0}{P_0} = \frac{71.0}{7.89} = 9.00 \ge 2.0 \tag{4.3}
+s_0 = \frac{C_0}{P_0} = \frac{71.0}{7.89} = 9.00 \ge 2.0 \qquad \text{(4.3)}
 $$
 
 
 $$
-\Delta L = \alpha\,L_{tubo}\,\Delta T = 11.7 \times 10^{-6} \times 717 \times 40 = 0.34 \ \text{mm} \tag{4.4}
+\Delta L = \alpha\,L_{tubo}\,\Delta T = 11.7 \times 10^{-6} \times 717 \times 40 = 0.34 \ \text{mm} \qquad \text{(4.4)}
 $$
 
 **Alerta construtivo:** com 4 rolamentos cônicos ao todo, travar axialmente os dois cubos cria um sistema hiperestático que gera pré-carga parasita sob aquecimento. **O cubo esquerdo deve ser fixo e o cubo direito flutuante** (folga axial $\ge \pm 1{,}0\text{ mm}$).
@@ -200,12 +200,12 @@ $$
 **Passo 5.1 — Flexo-torção sob impacto (Caso 3: $M = 3.333\text{ N}\cdot\text{m}$, $T = 3.232\text{ N}\cdot\text{m}$, $W = 91.615\text{ mm}^3$, $W_t = 183.231\text{ mm}^3$):**
 
 $$
-\sigma = \frac{M}{W} = 36.4 \ \text{MPa}, \qquad \tau = \frac{T}{W_t} = 17.6 \ \text{MPa} \tag{5.1}
+\sigma = \frac{M}{W} = 36.4 \ \text{MPa}, \qquad \tau = \frac{T}{W_t} = 17.6 \ \text{MPa} \qquad \text{(5.1)}
 $$
 
 
 $$
-\sigma' = \sqrt{\sigma^2 + 3\,\tau^2} = \sqrt{36.4^2 + 3 \times 17.6^2} = 46.8 \ \text{MPa} \implies n_y = \frac{210}{46.8} = 4.49 \tag{5.2}
+\sigma' = \sqrt{\sigma^2 + 3\,\tau^2} = \sqrt{36.4^2 + 3 \times 17.6^2} = 46.8 \ \text{MPa} \implies n_y = \frac{210}{46.8} = 4.49 \qquad \text{(5.2)}
 $$
 
 
@@ -213,7 +213,7 @@ $$
 Com raio médio $r_m = 100{,}1\text{ mm}$, parede $t = 3{,}0\text{ mm}$ e comprimento $L = 717\text{ mm}$:
 
 $$
-\tau_{cr} = \frac{0.747\,E}{(1 - \nu^2)^{3/4}\,(r_m/t)^{5/4}\,\sqrt{L/r_m}} = 785 \ \text{MPa} \implies n_{flamb} = \frac{785}{17.6} = 44.5 \tag{5.3}
+\tau_{cr} = \frac{0.747\,E}{(1 - \nu^2)^{3/4}\,(r_m/t)^{5/4}\,\sqrt{L/r_m}} = 785 \ \text{MPa} \implies n_{flamb} = \frac{785}{17.6} = 44.5 \qquad \text{(5.3)}
 $$
 
 A tensão centrífuga circunferencial na borda dos anéis ($\varnothing 257{,}2\text{ mm}$) é de apenas $\sigma_\theta = \rho v^2 = 5{,}9\text{ MPa}$.
@@ -228,19 +228,19 @@ A tensão centrífuga circunferencial na borda dos anéis ($\varnothing 257{,}2\
 Garganta $a = 0{,}707 \times 6 = 4{,}24\text{ mm}$, comprimento $L_w = 4 \times 50 = 200\text{ mm}$, área $A_w = 849\text{ mm}^2$ e momento de inércia da garganta $I_w = a \cdot (2b^3/3) = 353.550\text{ mm}^4$ (*Shigley* Tab. 9-2). Com $F_{imp} = 16{,}58\text{ kN}$ atuando com braço de $70\text{ mm}$ ($M = 1.160\text{ N}\cdot\text{m}$):
 
 $$
-\tau_{dir} = \frac{F_{imp}}{A_w} = 19.5 \ \text{MPa}, \qquad \tau_{flex} = \frac{M\,(b/2)}{I_w} = 82.0 \ \text{MPa} \tag{6.1}
+\tau_{dir} = \frac{F_{imp}}{A_w} = 19.5 \ \text{MPa}, \qquad \tau_{flex} = \frac{M\,(b/2)}{I_w} = 82.0 \ \text{MPa} \qquad \text{(6.1)}
 $$
 
 
 $$
-\tau = \sqrt{\tau_{dir}^2 + \tau_{flex}^2} = \sqrt{19.5^2 + 82.0^2} = 84.3 \ \text{MPa} \le 145 \ \text{MPa} \implies n_{AWS} = 1.71 \tag{6.2}
+\tau = \sqrt{\tau_{dir}^2 + \tau_{flex}^2} = \sqrt{19.5^2 + 82.0^2} = 84.3 \ \text{MPa} \le 145 \ \text{MPa} \implies n_{AWS} = 1.71 \qquad \text{(6.2)}
 $$
 
 
 **Passo 6.2 — Fadiga da solda do coquinho (IIW classe FAT 36 na raiz a $10^7$ ciclos):**
 
 $$
-\Delta\tau_{adm} = \text{FAT}_{36}\left(\frac{2 \times 10^6}{10^7}\right)^{1/3} = 21.1 \ \text{MPa} \tag{6.3}
+\Delta\tau_{adm} = \text{FAT}_{36}\left(\frac{2 \times 10^6}{10^7}\right)^{1/3} = 21.1 \ \text{MPa} \qquad \text{(6.3)}
 $$
 
 Sob o corte cíclico contínuo ($2\times F_{corte} = 376\text{ N}$), a variação nominal é $\Delta\tau = 1{,}91\text{ MPa} \ll 21{,}1\text{ MPa}$ ($n_{IIW} = 11{,}0$).
@@ -258,14 +258,14 @@ Recebe o momento de impacto $M_{imp} = 546\text{ N}\cdot\text{m}$, o cortante $R
 Força tangencial no pico hidráulico: $F_{ch} = 2000 \times 41{,}03 / 38{,}10 = 2.154\text{ N}$:
 
 $$
-\tau = \frac{F_{ch}}{b\,L} = 5.43 \ \text{MPa} \ (n_{cis} = 56.3), \qquad p_{esm} = \frac{2\,F_{ch}}{h\,L} = 10.87 \ \text{MPa} \ (n_{esm} = 13.8) \tag{7.1}
+\tau = \frac{F_{ch}}{b\,L} = 5.43 \ \text{MPa} \ (n_{cis} = 56.3), \qquad p_{esm} = \frac{2\,F_{ch}}{h\,L} = 10.87 \ \text{MPa} \ (n_{esm} = 13.8) \qquad \text{(7.1)}
 $$
 
 
 **Passo 7.2 — Parafusos dos flanges ($8\times\text{M12}$ cl. 8.8) e dos cubos ($7\times\text{M16}$ cl. 8.8, ISO 898-1):**
 
 $$
-F_i = 0.75\,A_t\,S_p, \qquad T_{aperto} = K\,F_i\,d, \qquad T_{atrito} = n_p\,\mu\,F_i\,R_{pcf} \tag{7.2}
+F_i = 0.75\,A_t\,S_p, \qquad T_{aperto} = K\,F_i\,d, \qquad T_{atrito} = n_p\,\mu\,F_i\,R_{pcf} \qquad \text{(7.2)}
 $$
 
 - **Flanges ($8\times\text{M12}$ cl. 8.8, $A_t = 84{,}3\text{ mm}^2$, $S_p = 580\text{ MPa}$):** $F_i = 36{,}7\text{ kN}$, torque de aperto $88\text{ N}\cdot\text{m}$, capacidade por atrito $T_{atrito} = 4.107\text{ N}\cdot\text{m}$ ($n = 100{,}1$ no pico e $1{,}27$ sem escorregar nem no impacto!).
@@ -287,12 +287,12 @@ $$
 **Passo 8.2 — 1ª velocidade crítica (Rayleigh e limite inferior de Dunkerley):**
 
 $$
-\omega_{Ray} = \sqrt{\frac{g}{\delta_{tot}}} = \sqrt{\frac{9806.65}{0.0039}} = 1576 \ \text{rad/s} \implies n_{cr} = 15048 \ \text{rpm} \tag{8.1}
+\omega_{Ray} = \sqrt{\frac{g}{\delta_{tot}}} = \sqrt{\frac{9806.65}{0.0039}} = 1576 \ \text{rad/s} \implies n_{cr} = 15048 \ \text{rpm} \qquad \text{(8.1)}
 $$
 
 
 $$
-\frac{1}{\omega_{Dunk}^2} = \frac{1}{\omega_{tubo}^2} + \frac{1}{\omega_{pont}^2} + \frac{1}{\omega_{rol}^2} \implies n_{cr,Dunk} = 15048 \ \text{rpm} \quad (7.4 \times n_{rolo}) \tag{8.2}
+\frac{1}{\omega_{Dunk}^2} = \frac{1}{\omega_{tubo}^2} + \frac{1}{\omega_{pont}^2} + \frac{1}{\omega_{rol}^2} \implies n_{cr,Dunk} = 15048 \ \text{rpm} \quad (7.4 \times n_{rolo}) \qquad \text{(8.2)}
 $$
 
 Com $f_{cr} = 250{,}8\text{ Hz}$, o rotor opera em regime fortemente subcrítico, muito acima de $1\times$ ($33{,}9\text{ Hz}$), $2\times$ ($67{,}7\text{ Hz}$) e do motor térmico ($56{,}7\text{ Hz}$).
