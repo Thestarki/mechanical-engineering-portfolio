@@ -1,0 +1,104 @@
+{
+  "revisao": "rev. 1 · 27/11/2026",
+  "baseline": {
+    "t_mm": 7.93,
+    "massa_kg": 75.72,
+    "w_max_mm": 0.0313,
+    "compliance_Nmm": 5.878
+  },
+  "roark": {
+    "D_Nmm": 9589947.0,
+    "w_placa_mm": 0.0372,
+    "sigma_engaste_MPa": 8.15,
+    "FS_1g": 30.7,
+    "FS_3g": 10.2
+  },
+  "topologia": {
+    "t_mm": 4.76,
+    "massa_cheia_kg": 45.48,
+    "c60_massa_kg": 27.4,
+    "c40_massa_kg": 18.36,
+    "c60_C_Nmm": 157.74,
+    "c40_C_Nmm": 161.98,
+    "pareto_dm_pct": -33.0,
+    "pareto_dC_pct": 2.69
+  },
+  "verificacoes": [
+    {
+      "nome": "Deflexão baseline V2 ≤ L_2/500",
+      "obtido": 0.0313,
+      "referencia": "≤ 0.753",
+      "unidade": "mm",
+      "ok": true
+    },
+    {
+      "nome": "FS estático 1g baseline ≥ 2,0",
+      "obtido": 30.7,
+      "referencia": "≥ 2.0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Deflexão alvo 3 mm + nervuras ≤ L_2/500",
+      "obtido": 0.165,
+      "referencia": "≤ 0.753",
+      "unidade": "mm",
+      "ok": true
+    },
+    {
+      "nome": "FS dinâmico 3g alvo 3 mm + nervuras ≥ 1,5",
+      "obtido": 2.7,
+      "referencia": "≥ 1.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Qualidade da malha SIMP (CHECKEL) ≥ 99 %",
+      "obtido": 99.91,
+      "referencia": "≥ 99,0",
+      "unidade": "%",
+      "ok": true
+    },
+    {
+      "nome": "Violação de restrição SIMP 60 % ≤ 0,5 %",
+      "obtido": 0.00044,
+      "referencia": "≤ 0,50",
+      "unidade": "%",
+      "ok": true
+    },
+    {
+      "nome": "Violação de restrição SIMP 40 % ≤ 0,5 %",
+      "obtido": 0.0,
+      "referencia": "≤ 0,50",
+      "unidade": "%",
+      "ok": true
+    },
+    {
+      "nome": "Discreteness 0/1 SIMP 60 % ≥ 0,85",
+      "obtido": 0.9,
+      "referencia": "≥ 0.85",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Discreteness 0/1 SIMP 40 % ≥ 0,85",
+      "obtido": 0.92,
+      "referencia": "≥ 0.85",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Resíduo numérico MUMPS (Epsilon) < 1e-9",
+      "obtido": "1,22·10⁻¹²",
+      "referencia": "< 1e-9",
+      "unidade": "–",
+      "ok": true
+    }
+  ],
+  "pendencias": [
+    "Reconstruir a geometria V3 no SolidWorks a partir do OSSmooth (ρ ≥ 0,30) com raios R ≥ 15–20 mm nos recortes e abas dobradas nas bordas livres.",
+    "Migrar o modelo de validação V3 de CTETRA4 para casca 2D CQUAD4 (PSHELL) e substituir forças nodais pontuais por RBE3 / PLOAD4.",
+    "Incluir peso próprio (GRAV), subcasos dinâmicos (impacto vertical 2,5g–3g, frenagem 1g e torção do chassi) e análise modal (EIGRL).",
+    "Inspecionar o campo completo de tensão equivalente de von Mises no H3D da versão V3 (não salvo no .mvw baseline)."
+  ]
+}

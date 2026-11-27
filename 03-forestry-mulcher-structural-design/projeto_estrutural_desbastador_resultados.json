@@ -1,0 +1,265 @@
+{
+  "revisao": "rev. 1 · 27/11/2026",
+  "entradas": {
+    "n_rolo_rpm": 2032.3,
+    "T_rolo_cont_Nm": 36.63,
+    "T_rolo_pico_Nm": 41.03,
+    "F_corr_cont_N": 715.2,
+    "F_corr_pico_N": 801.1,
+    "D_polia_mov_mm": 160.0,
+    "massa_rotor_kg": 56.71,
+    "J_rotor_kgm2": 0.60748,
+    "E_kin_kJ": 13.76,
+    "D_corte_mm": 390.0
+  },
+  "cargas": {
+    "W_rotor_N": 556.1,
+    "F_desb_G16_N": 193.1,
+    "F_corte_cont_N": 187.8,
+    "F_corr_cont": 715.2,
+    "F_corr_pico": 801.1,
+    "T_imp_Nm": 3232.1,
+    "F_imp_N": 16575.0
+  },
+  "casos": {
+    "continuo": {
+      "F_corr": 715.2,
+      "F_tambor": 937.08,
+      "T_eixo": 36.63,
+      "R_E_N": 1252.26,
+      "R_D_N": 537.06,
+      "M_eixo_E_Nm": 57.22,
+      "M_centro_Nm": 224.22,
+      "soma_check": 0.0
+    },
+    "pico": {
+      "F_corr": 801.1,
+      "F_tambor": 1064.85,
+      "T_eixo": 41.03,
+      "R_E_N": 1410.28,
+      "R_D_N": 609.18,
+      "M_eixo_E_Nm": 64.09,
+      "M_centro_Nm": 254.33,
+      "soma_check": 0.0
+    },
+    "impacto": {
+      "F_corr": 801.1,
+      "F_tambor": 17324.25,
+      "T_eixo": 41.03,
+      "R_E_N": 12138.61,
+      "R_D_N": 6140.24,
+      "M_eixo_E_Nm": 64.09,
+      "M_centro_Nm": 3332.61,
+      "soma_check": 0.0
+    }
+  },
+  "eixo_E": {
+    "n_f_min": 8.181,
+    "n_y_min": 6.084,
+    "theta_mrad": 0.109,
+    "ny_imp": 6.084,
+    "sig_imp_MPa": 87.12
+  },
+  "eixo_D": {
+    "n_f": 24.01,
+    "n_y": 121.48,
+    "theta_mrad": 0.021
+  },
+  "rolamentos": {
+    "Fr_E_cont": 813.97,
+    "P_eq_E_kN": 1.47,
+    "L10h_cont_E": 1267757.34,
+    "L10h_explorer_E": 2496149.89,
+    "L10h_cont_D": 37191151.33,
+    "P0_imp_kN": 7.89,
+    "s0_impacto": 9.0,
+    "dL_term_mm": 0.34
+  },
+  "tubo": {
+    "I_mm4": 9455203.27,
+    "W_mm3": 93063.02,
+    "Wt_mm3": 186126.05,
+    "D_sobre_t": 67.73,
+    "vm_cont_MPa": 2.43,
+    "sig_imp_MPa": 35.81,
+    "tau_imp_MPa": 17.37,
+    "vm_imp_MPa": 46.77,
+    "n_y_impacto": 4.49,
+    "tau_cr_flamb_MPa": 773.26,
+    "n_flamb_torc": 44.53,
+    "sig_cent_MPa": 5.88
+  },
+  "soldas": {
+    "a_coq_mm": 4.24,
+    "A_w_coq_mm2": 848.52,
+    "tau_coq_imp_MPa": 84.34,
+    "n_coq_imp": 1.71,
+    "d_tau_coq_cic_MPa": 1.91,
+    "FAT_1e7_MPa": 21.05,
+    "n_coq_fad": 11.01,
+    "tau_flange_imp_MPa": 60.86,
+    "n_flange_imp": 2.38
+  },
+  "unioes": {
+    "F_chav_pico_N": 2153.81,
+    "tau_chav_MPa": 5.43,
+    "p_esm_chav_MPa": 10.86,
+    "n_chav_cis": 56.3,
+    "n_chav_esm": 13.81,
+    "Fi_M12_kN": 36.67,
+    "T_aperto_M12": 88.01,
+    "T_atrito_flange_Nm": 4107.1,
+    "n_flange_atrito": 100.1,
+    "n_flange_atrito_imp": 1.27,
+    "Fi_M16_kN": 68.3,
+    "T_aperto_M16": 218.54,
+    "tau_M16_imp_MPa": 11.05,
+    "n_cubo_imp": 33.43,
+    "F_pino_3g_N": 2647.8,
+    "tau_pino_MPa": 1.87,
+    "n_pino_cis": 64.7,
+    "p_bucha_MPa": 2.94
+  },
+  "dinamica": {
+    "delta_tubo_mm": 0.0,
+    "delta_pontas_mm": 0.0,
+    "delta_rol_mm": 0.0,
+    "delta_tot_mm": 0.0,
+    "n_cr_rpm": 15047.65,
+    "n_cr_dunk_rpm": 15047.65,
+    "razao_ncr": 7.4,
+    "f_1x_Hz": 33.87,
+    "f_dentes_Hz": 440.33,
+    "f_cr_Hz": 250.79,
+    "U_per_gmm": 4263.34,
+    "F_desb_G16_N": 193.1
+  },
+  "verificacoes": [
+    {
+      "nome": "Eixo esquerdo — fadiga DE-Goodman (mín. A/B/C)",
+      "obtido": 8.18,
+      "referencia": "≥ 1.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Eixo esquerdo — escoamento sob impacto (Caso 3)",
+      "obtido": 6.08,
+      "referencia": "≥ 1.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Eixo direito — fadiga DE-Goodman",
+      "obtido": 24.01,
+      "referencia": "≥ 1.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Inclinação angular no mancal esquerdo (SKF 32008 X)",
+      "obtido": 0.109,
+      "referencia": "≤ 1.20",
+      "unidade": "mrad",
+      "ok": true
+    },
+    {
+      "nome": "Vida L_10h rolamentos cubo E (C = 52,8 kN cons.)",
+      "obtido": 1267757.0,
+      "referencia": "≥ 4000",
+      "unidade": "h",
+      "ok": true
+    },
+    {
+      "nome": "Segurança estática rolamento no impacto (s_0)",
+      "obtido": 9.0,
+      "referencia": "≥ 2.0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Rotação operacional vs. referência SKF 32008 X",
+      "obtido": 2032.0,
+      "referencia": "≤ 7500",
+      "unidade": "rpm",
+      "ok": true
+    },
+    {
+      "nome": "Tubo central Ø203,2×3 — escoamento no impacto",
+      "obtido": 4.49,
+      "referencia": "≥ 1.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Tubo central — flambagem local sob torção (impacto)",
+      "obtido": 44.5,
+      "referencia": "≥ 2.5",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Solda coquinho (h = 6 mm) — estática no impacto (AWS)",
+      "obtido": 84.3,
+      "referencia": "≤ 145",
+      "unidade": "MPa",
+      "ok": true
+    },
+    {
+      "nome": "Solda coquinho — fadiga IIW (FAT 36, 10^7 ciclos)",
+      "obtido": 1.9,
+      "referencia": "≤ 21.1",
+      "unidade": "MPa",
+      "ok": true
+    },
+    {
+      "nome": "Solda eixo–flange Ø53,98 — estática no impacto (AWS)",
+      "obtido": 60.9,
+      "referencia": "≤ 145",
+      "unidade": "MPa",
+      "ok": true
+    },
+    {
+      "nome": "Chaveta 7,93×7,93×50 — cisalhamento e esmagamento",
+      "obtido": 13.8,
+      "referencia": "≥ 2,0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Flanges 8× M12 cl. 8.8 — atrito sem escorregar (pico)",
+      "obtido": 100.1,
+      "referencia": "≥ 2,0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Cubos 7× M16 cl. 8.8 — cisalhamento no impacto",
+      "obtido": 33.4,
+      "referencia": "≥ 2,0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Pino conexão Ø30 mm — cisalhamento duplo (3g)",
+      "obtido": 64.7,
+      "referencia": "≥ 2,0",
+      "unidade": "–",
+      "ok": true
+    },
+    {
+      "nome": "Velocidade crítica (Dunkerley) ≥ 2× n_rolo",
+      "obtido": 7.4,
+      "referencia": "≥ 2.0",
+      "unidade": "×",
+      "ok": true
+    }
+  ],
+  "pendencias": [
+    "Atualizar os desenhos de torneamento dos eixos esquerdo e direito incluindo raio de concordância r = 1,5 a 2,0 mm (compatível com o chanfro do SKF 32008 X) e tolerância k6 no assento Ø40 mm.",
+    "Revisar a tampa/calço do cubo direito para permitir deslocamento axial livre (lado flutuante) de pelo menos ±1,0 mm, evitando pré-carga térmica excessiva nos 4 rolamentos cônicos.",
+    "Emitir especificação de soldagem (WPS) para filete contínuo h = 6 mm (ER70S-6, sem mordedura no pé da solda) nos 13 coquinhos e na ligação eixo–flange Ø53,98 mm.",
+    "Executar balanceamento dinâmico do tambor montado com dentes na classe ISO 21940-11 G 16 (desbalanceamento residual ≤ 4.260 g·mm) antes do comissionamento a 2.032 rpm.",
+    "Confirmar torque de aperto controlado (torquímetro + trava química) nos 8× M12 cl. 8.8 dos flanges (85 N·m) e 7× M16 cl. 8.8 dos cubos (210 N·m)."
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "revisao": "rev. 1 · 27/11/2026",
+  "rotor": {
+    "massa_kg": 56.71,
+    "J_kgm2": 0.60748,
+    "D_corte_mm": 390.0,
+    "n_rolo": 2032.4,
+    "v_ponta_ms": 41.5,
+    "E_kin_kJ": 13.76
+  },
+  "motor_comb": {
+    "P_bruta_hp": 23.0,
+    "P_bruta_kW": 17.15,
+    "P_cont_kW": 14.58,
+    "fator_cont": 0.85,
+    "n_rpm": 3400.0
+  },
+  "bomba": {
+    "VD": 11.3,
+    "n_rpm": 3400.0,
+    "Q": 35.35,
+    "p_trab": 175.0
+  },
+  "motor_hid": {
+    "VD": 14.0,
+    "n_motor": 2322.8,
+    "dp_util": 166.48
+  },
+  "transmissao": {
+    "D_motora": 140.0,
+    "D_movida": 160.0,
+    "i_red": 1.143,
+    "F_radial_cont": 715.4
+  },
+  "dinamica": {
+    "t_partida": 3.15,
+    "t_rampa_cmd": 4.0,
+    "t_parada_livre": 19.9
+  },
+  "ajustes": {
+    "alivio_principal": 195.0,
+    "choque_cross": 205.0,
+    "anticavitacao": 0.5,
+    "bypass_cooler": 3.0,
+    "dreno_max": 2.0
+  },
+  "linhas": [
+    {
+      "linha": "Sucção (tanque → bomba)",
+      "curto": "Sucção 1-1/4''",
+      "Q": 35.35,
+      "d_mm": 31.8,
+      "L_m": 1.2,
+      "K_loc": 1.5,
+      "v_ms": 0.742,
+      "v_lim": 1.2,
+      "Re": 907.0,
+      "dp_bar": 0.01,
+      "traco": "-20",
+      "espec": "SAE 100R4"
+    },
+    {
+      "linha": "Pressão (bomba → motor)",
+      "curto": "Pressão 5/8''",
+      "Q": 35.35,
+      "d_mm": 15.9,
+      "L_m": 4.5,
+      "K_loc": 4.0,
+      "v_ms": 2.967,
+      "v_lim": 5.0,
+      "Re": 1814.0,
+      "dp_bar": 0.534,
+      "traco": "-10",
+      "espec": "EN 853 2SN"
+    },
+    {
+      "linha": "Retorno (motor → tanque)",
+      "curto": "Retorno 3/4''",
+      "Q": 32.52,
+      "d_mm": 19.0,
+      "L_m": 5.5,
+      "K_loc": 4.5,
+      "v_ms": 1.912,
+      "v_lim": 2.5,
+      "Re": 1397.0,
+      "dp_bar": 0.282,
+      "traco": "-12",
+      "espec": "EN 853 2SN"
+    },
+    {
+      "linha": "Dreno carcaça (porta L → tanque)",
+      "curto": "Dreno L 3/8''",
+      "Q": 2.83,
+      "d_mm": 9.5,
+      "L_m": 3.5,
+      "K_loc": 2.5,
+      "v_ms": 0.665,
+      "v_lim": 1.0,
+      "Re": 243.0,
+      "dp_bar": 0.191,
+      "traco": "-6",
+      "espec": "EN 853 1SN"
+    }
+  ],
+  "casos": {
+    "vazio": {
+      "p_P": 28.0,
+      "dp_m": 19.48,
+      "Q": 35.35,
+      "n_rolo": 2032.42,
+      "T_rolo": 4.29,
+      "P_eixo": 1.95,
+      "P_motor": 1.99,
+      "P_m_eixo": 0.95,
+      "P_rolo": 0.91,
+      "calor": 1.0,
+      "Phi_bomba": 0.3,
+      "Phi_linhas": 0.05,
+      "Phi_valvulas": 0.27,
+      "Phi_motor": 0.2,
+      "Phi_retorno": 0.19
+    },
+    "corte medio": {
+      "p_P": 120.0,
+      "dp_m": 111.48,
+      "Q": 35.35,
+      "n_rolo": 2032.42,
+      "T_rolo": 24.53,
+      "P_eixo": 8.35,
+      "P_motor": 8.52,
+      "P_m_eixo": 5.44,
+      "P_rolo": 5.22,
+      "calor": 2.91,
+      "Phi_bomba": 1.28,
+      "Phi_linhas": 0.05,
+      "Phi_valvulas": 0.27,
+      "Phi_motor": 1.13,
+      "Phi_retorno": 0.19
+    },
+    "corte continuo": {
+      "p_P": 175.0,
+      "dp_m": 166.48,
+      "Q": 35.35,
+      "n_rolo": 2032.42,
+      "T_rolo": 36.63,
+      "P_eixo": 12.18,
+      "P_motor": 12.43,
+      "P_m_eixo": 8.12,
+      "P_rolo": 7.8,
+      "calor": 4.06,
+      "Phi_bomba": 1.87,
+      "Phi_linhas": 0.05,
+      "Phi_valvulas": 0.27,
+      "Phi_motor": 1.69,
+      "Phi_retorno": 0.19
+    },
+    "pico alivio": {
+      "p_P": 195.0,
+      "dp_m": 186.48,
+      "Q": 35.35,
+      "n_rolo": 2032.42,
+      "T_rolo": 41.03,
+      "P_eixo": 13.57,
+      "P_motor": 13.85,
+      "P_m_eixo": 9.1,
+      "P_rolo": 8.73,
+      "calor": 4.48,
+      "Phi_bomba": 2.08,
+      "Phi_linhas": 0.05,
+      "Phi_valvulas": 0.27,
+      "Phi_motor": 1.89,
+      "Phi_retorno": 0.19
+    },
+    "partida inercial": {
+      "p_P": 195.0,
+      "dp_m": 186.48,
+      "Q": 35.35,
+      "n_rolo": 1016.21,
+      "T_rolo": 41.03,
+      "P_eixo": 13.57,
+      "P_motor": 13.85,
+      "P_m_eixo": 4.55,
+      "P_rolo": 4.37,
+      "calor": 9.02,
+      "Phi_bomba": 2.08,
+      "Phi_linhas": 0.05,
+      "Phi_valvulas": 0.27,
+      "Phi_motor": 6.44,
+      "Phi_retorno": 0.19
+    }
+  },
+  "termico": {
+    "T_amb": 35.0,
+    "T_oil_max": 60.0,
+    "dT_proj": 25.0,
+    "Q_cooler_spec": 4.6,
+    "P01_spec": 0.1841,
+    "fator_poeira": 1.25,
+    "V_tanque_util": 65.0,
+    "V_tanque_total": 75.0,
+    "tau_min": 1.84,
+    "V_oleo_carga": 70.0
+  },
+  "filtro": {
+    "Q_nom": 80.0,
+    "beta": "β10(c) ≥ 200 (10 µm absoluto)",
+    "bypass": 1.7,
+    "indicador": 1.2,
+    "iso_4406": "18/16/13"
+  },
+  "pendencias": [
+    "Confirmar a curva de potência líquida contínua do motor a combustão de 23 hp a 3.400 rpm (catálogo do fornecedor escolhido).",
+    "Confirmar mancal frontal reforçado (outboard bearing) no motor de engrenagens 14 cm³ para F_r = 715 N contínuos, ou prever mancal de apoio no eixo extensor.",
+    "Confirmar no catálogo do trocador ar-óleo 12/24 V escolhido a dissipação específica real P_01 ≥ 0,185 kW/K e a corrente elétrica do ventilador.",
+    "Conferir massa e inércia polar exatas do tambor diretamente nas propriedades de massa da montagem CAD final (J = 0,607 kg·m² estimado pelas cotas V4).",
+    "Medir em bancada: pressão de giro em vazio, tempo real de parada em roda-livre, contrapressão no dreno L (< 1,5 bar) e temperatura de equilíbrio após 30 min."
+  ],
+  "verificacoes": [
+    {
+      "nome": "Vazão na faixa da classe (25–40 L/min)",
+      "obtido": 35.35,
+      "referencia": "25 a 40",
+      "unidade": "L/min",
+      "ok": true
+    },
+    {
+      "nome": "Potência no motor térmico contínuo (175 bar)",
+      "obtido": 12.43,
+      "referencia": "≤ 14.58",
+      "unidade": "kW",
+      "ok": true
+    },
+    {
+      "nome": "Potência no motor térmico no alívio (195 bar)",
+      "obtido": 13.85,
+      "referencia": "≤ 14.58",
+      "unidade": "kW",
+      "ok": true
+    },
+    {
+      "nome": "Velocidade na ponta do dente (35–45 m/s)",
+      "obtido": 41.5,
+      "referencia": "35 a 45",
+      "unidade": "m/s",
+      "ok": true
+    },
+    {
+      "nome": "Rotação do motor 7.0 dentro do catálogo",
+      "obtido": 2323.0,
+      "referencia": "≤ 3500",
+      "unidade": "rpm",
+      "ok": true
+    },
+    {
+      "nome": "Polia motora ≥ diâmetro mínimo perfil B",
+      "obtido": 140.0,
+      "referencia": "≥ 125",
+      "unidade": "mm",
+      "ok": true
+    },
+    {
+      "nome": "Alívio de choque ≤ pressão de pico do motor",
+      "obtido": 205.0,
+      "referencia": "≤ 250",
+      "unidade": "bar",
+      "ok": true
+    },
+    {
+      "nome": "Velocidade na sucção ≤ 1,2 m/s",
+      "obtido": 0.742,
+      "referencia": "≤ 1,20",
+      "unidade": "m/s",
+      "ok": true
+    },
+    {
+      "nome": "Velocidade na pressão ≤ 5,0 m/s",
+      "obtido": 2.967,
+      "referencia": "≤ 5,00",
+      "unidade": "m/s",
+      "ok": true
+    },
+    {
+      "nome": "Velocidade no retorno ≤ 2,5 m/s",
+      "obtido": 1.912,
+      "referencia": "≤ 2,50",
+      "unidade": "m/s",
+      "ok": true
+    },
+    {
+      "nome": "Contrapressão no dreno L ≤ 2,0 bar",
+      "obtido": 0.19,
+      "referencia": "≤ 2.0",
+      "unidade": "bar",
+      "ok": true
+    },
+    {
+      "nome": "Temperatura de equilíbrio ≤ 60 °C (@ 35 °C)",
+      "obtido": 54.3,
+      "referencia": "≤ 60",
+      "unidade": "°C",
+      "ok": true
+    },
+    {
+      "nome": "Filtro de retorno ≥ 2 × vazão da bomba",
+      "obtido": 80.0,
+      "referencia": "≥ 70.7",
+      "unidade": "L/min",
+      "ok": true
+    }
+  ]
+}
