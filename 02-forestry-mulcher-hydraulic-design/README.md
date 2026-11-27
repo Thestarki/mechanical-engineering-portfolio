@@ -7,22 +7,22 @@
 
 ## Executive Summary
 
-Complete hydraulic design and component specification for a **70 cm horizontal-drum forestry mulcher** (`13` fixed teeth, `Ø390 mm` cutting diameter, rotating mass `56.7 kg`, polar inertia `J = 0.607 kg·m²`), sized around a **23 HP** industrial power unit (`35.35 L/min @ 175 bar` continuous) and built as a fully reproducible single-source-of-truth study:
+Complete hydraulic design and component specification for a **70 cm horizontal-drum forestry mulcher** (`13` fixed teeth, `Ø390 mm` cutting diameter, rotating mass `56.7 kg`, polar inertia `J = 0.607 kg·m²`), sized around a **24.0 HP B&S** industrial power unit (`35.35 L/min @ 170 bar` continuous) and built as a fully reproducible single-source-of-truth study:
 
-- **Critical Architecture Upgrade:** Replaced the legacy low-speed orbital motor (`OMS 80` with `2:1` step-up pulleys `Ø160 → Ø80 mm`, delivering only `808 rpm / 16.5 m/s` and violating V-belt minimum pulley diameter) with a **14 cm³/rev high-speed gear motor** (external case drain `L`) driving **reduction pulleys `Ø140 → Ø160 mm` (`i = 1.143`)**. This raises drum speed to **`2,032 rpm` (`41.5 m/s` tip speed)** — squarely in the `35–45 m/s` forestry cutting window — and increases rotational kinetic energy by **> 6× (`13.76 kJ`)**.
-- **Inertial Protection Circuit:** Incorporates a proportional `4/3` motor-center directional valve (*Danfoss PVG 32*, 4 s soft-start ramp), a dedicated motor-mounted manifold with **anti-cavitation freewheel check (`B → A`, 0.5 bar)** and **cross-port shock relief (`A → B`, 205 bar)**, plus a dedicated **3/8" case drain line (`L`)** routed directly to tank (`0.19 bar` backpressure `≪ 2.0 bar` seal limit).
-- **Hydraulics & Thermal Balance:** Hose velocities and Darcy-Weisbach pressure drops verified across all 4 lines (`ISO VG 46` at `55 °C`, `Δp_motor = 166.5 bar`). Under continuous heavy cutting (`4.06 kW` heat load), an air-oil cooler rated **≥ 4.60 kW (`0.184 kW/K` @ `ΔT = 25 K`, `1.25×` forestry dust margin)** maintains oil equilibrium at **`54.3 °C`** in `35 °C` ambient air, paired with a **65 L useful tank** (`75 L` total) and **10 µm absolute return filtration (`β₁₀(c) ≥ 200`, ISO 4406 `≤ 18/16/13`)**.
+- **Critical Architecture Upgrade:** Replaced the legacy low-speed orbital motor (`OMS 80` with `2:1` step-up pulleys `Ø160 → Ø80 mm`, delivering only `808 rpm / 16.5 m/s` and violating V-belt minimum pulley diameter) with a **14 cm³/rev high-speed gear motor** (external case drain `L`) driving **reduction pulleys `Ø140 → Ø160 mm` (`i = 1.143`)**. This raises drum speed to **`1,935 rpm` (`39.5 m/s` tip speed)** — squarely in the `35–45 m/s` forestry cutting window — and increases rotational kinetic energy by **> 6× (`12.47 kJ`)**.
+- **Inertial Protection Circuit:** Incorporates a proportional `4/3` motor-center directional valve (*Danfoss PVG 32*, 5.0 s soft-start ramp), a dedicated motor-mounted manifold with **anti-cavitation freewheel check (`B → A`, 0.07 bar (Sun CXFA-XBN))** and **cross-port shock relief (`A → B`, 215 bar)**, plus a dedicated **3/8" case drain line (`L`)** routed directly to tank (`0.18 bar` backpressure `≪ 2.0 bar` seal limit).
+- **Hydraulics & Thermal Balance:** Hose velocities and Darcy-Weisbach pressure drops verified across all 4 lines (`ISO VG 46` at `55 °C`, `Δp_motor = 152.8 bar`). Under continuous heavy cutting (`4.74 kW` heat load), an air-oil cooler rated **≥ 5.45 kW (`0.218 kW/K (selected ASA0177AD01: 0.280 kW/K)` @ `ΔT = 25 K`, `1.25×` forestry dust margin)** maintains oil equilibrium at **`51.1 °C clean / 54.8 °C fouled`** in `35 °C` ambient air, paired with a **65 L useful tank** (`75 L` total) and **10 µm absolute return filtration (`β₁₀(c) ≥ 200`, ISO 4406 `≤ 18/16/13`)**.
 
 ### Key System Metrics
 
 | Parameter | Specified Value | Engineering Target / Check |
 |---|---:|---|
-| **Power Unit** | `23 HP` (`14.58 kW` cont.) · `11.3 cc` pump @ `3,400 rpm` | `35.35 L/min` (`14.7%` continuous engine reserve @ `175 bar`) |
-| **Cutting Drum** | `2,032 rpm` · `v_tip = 41.5 m/s` · `E_k = 13.76 kJ` | Target `35–45 m/s` — **OK** |
-| **Belt Drive & Motor Side Load** | `Ø140 → Ø160 mm` (`2× BX` / `3× 3VX`) · `F_r = 715 N` | `Ø140 ≥ 125 mm` norm; outboard bearing specified |
-| **Pressure Ladder** | `175 bar` cont. / `195 bar` relief / `205 bar` shock | Below `250 bar` motor peak — **OK** |
-| **Thermal Management** | `Φ = 4.06 kW` · Cooler `≥ 0.184 kW/K` · Tank `65 L` | `T_eq = 54.3 °C ≤ 60 °C` @ `T_amb = 35 °C` — **OK** |
-| **Automated Verification (Sheet 10)** | **13/13** design + **7/7** physics + **11/11** JSON checks | Energy balance (`< 1e-4 kW`), Hagen-Poiseuille, work-energy — **31/31 OK** |
+| **Power Unit** | `24.0 HP B&S` (`14.79 kW` cont.) · `11.3 cc` pump @ `3,400 rpm` | `35.35 L/min` (`18.4%` continuous engine reserve @ `170 bar`) |
+| **Cutting Drum** | `1,935 rpm` · `v_tip = 39.5 m/s` · `E_k = 12.47 kJ` | Target `35–45 m/s` — **OK** |
+| **Belt Drive & Motor Side Load** | `Ø140 → Ø160 mm` (`2× BX` / `3× 3VX`) · `F_r = 657 N (743 N peak)` | `Ø140 ≥ 125 mm` norm; outboard bearing specified |
+| **Pressure Ladder** | `170 bar` cont. / `190 bar` relief / `215 bar` shock | Below `250 bar` motor peak — **OK** |
+| **Thermal Management** | `Φ = 4.74 kW` · Cooler `≥ 0.218 kW/K (selected ASA0177AD01: 0.280 kW/K)` · Tank `65 L` | `T_eq = 51.1 °C clean / 54.8 °C fouled ≤ 60 °C` @ `T_amb = 35 °C` — **OK** |
+| **Automated Verification (Sheet 10)** | **17/17** design + **9/9** physics + **11/11** JSON checks | Energy balance (`< 1e-4 kW`), Hagen-Poiseuille, work-energy — **37/37 OK** |
 
 ---
 
@@ -35,18 +35,28 @@ Complete hydraulic design and component specification for a **70 cm horizontal-d
 - 📄 [**Calculation Memorial (PDF, 30 pages — Calculation Sheets 0–10, OMML Equations & Annex A BOM)**](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf)
 - 📝 [**Calculation Memorial (Word `.docx` with native Office Math)**](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.docx)
 - 📐 [**ISO 1219-1 Schematic — A3 Vector PDF**](./reports/Esquema_hidraulico_Desbastador_florestal_70cm.pdf) · [**SVG**](./reports/Esquema_hidraulico_Desbastador_florestal_70cm.svg)
-- 📊 [**Commercial Component List & Specifications (Excel `.xlsx`, 6 tabs)**](./reports/Lista_de_componentes_Projeto_hidraulico_Desbastador_florestal.xlsx)
+- 📊 [**Commercial Component List & Specifications (Excel `.xlsx`, 8 tabs)**](./reports/Lista_de_componentes_Projeto_hidraulico_Desbastador_florestal.xlsx)
 - 📓 [**Executed Calculation Notebook (`.ipynb`)**](./projeto_hidraulico_desbastador.ipynb) · [**JSON Data Contract**](./projeto_hidraulico_desbastador_resultados.json)
 
 ---
 
-## Memorial de Cálculo Passo a Passo (Folhas 0 a 10)
+## Memorial de Cálculo Passo a Passo — Rev. 2 (Decisões Justificadas e Seleção Real de Catálogos)
 
-> Versão integral e comentada do memorial [`Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf`](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf), cujos números são gerados diretamente por [`projeto_hidraulico_desbastador.ipynb`](./projeto_hidraulico_desbastador.ipynb).
+> Versão integral comentada do memorial Rev. 2 ([`Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf`](./reports/Memorial_de_calculo_Sistema_hidraulico_Desbastador_florestal.pdf)), desenvolvido pelo fluxo sistemático de engenharia mecânica (`PLANO.md` → `EXECUCAO.md` → `VERIFICACAO.md`) com as curvas e códigos reais dos catálogos **Danfoss PVG 32 (`520L0344`)**, **Danfoss PVE Series 4 (`BC152886484010`)**, **Hybel Motores Orbitais** e **Parker Catalog 4300 Seal-Lok**.
 
-### Folha 0 — Dados de entrada
+### Resumo das Principais Decisões de Projeto (Por que cada escolha foi feita)
 
-Entradas centralizadas na Seção 1 do notebook, distinguindo parâmetros do usuário (`[usuário]`), cotas do CAD (`[CAD]`), dados de catálogo (`[cat]`), hipóteses (`[adotado]`) e requisitos (`[req.]`).
+1. Bomba fixa Gr. 2 (11,3 cm³) + comando Danfoss PVG 32 Open-Centre (Conceito B2): entrega 35,35 L/min com custo 3–4× menor que circuito fechado hidrostático e mantendo controle proporcional independente de carga (Vacca §16.2).
+2. Pressão contínua 170 bar e alívio principal PVP em 190 bar (abertura plena 200 bar @ +10 bar de sobrepressão, Cat. PVG 32 p.36): garante 18,4 % de reserva contínua e impede stall do motor térmico B&S 24,0 HP mesmo na abertura plena (14,20 ≤ 14,79 kW (B&S 24,0 HP)).
+3. Troca do motor orbital Hybel H-OMS 80 (80,5 cm³, Cat. Hybel p.32 → 16,5 m/s) por motor de engrenagens 14 cm³ (Casappa PLM20.14 / Rexroth AZMF-014 c/ outboard bearing) + polias Ø140→Ø160 mm: atinge 39,5 m/s mesmo descontando 1,7 L/min de óleo piloto do PVG 32.
+4. Comando Danfoss PVG 32 completo selecionado pelos catálogos locais: PVP 157B5012 (open-centre + piloto + PVPX) + PVPX 157B4236 (12 VDC NO) (emergência fail-safe) + PVB 157B6238 (compensado amortecido + LSA/B) + Carretel D 157B7123 (reduz Δp B→T de 4,5 para 2,2 bar vs Carretel C) + PVEH 157B4092 (Deutsch IP67, erro ativo 500 ms, rampa 5,0 s — superior ao PVEO-R de 0,35 s) + 2× PVLP 157B2230 (230 bar backup).
+5. Manifold externo no motor (Sun CXFA-XBN 0,07 bar + Sun RPEC 215 bar) mantido como obrigatório: o gráfico 157-203.10 (Cat. PVG 32 p.43) prova que o carretel aberto PVBS é estrangulado (~110 bar @ 35 L/min) e a PVLP interna perde ~3,5 bar a 4,5 m do motor.
+6. Upgrade do trocador ar-óleo para 0,280 kW/K (ASA 0177 / ASA0177AD01 · 12 VDC) para absorver os 4,74 kW reais com o PVG 32 (T_eq = 51,1 °C limpo / 54,8 °C com 25 % de poeira) + filtro MP Filtri 10 µm absoluto β10(c) ≥ 200 (atende ISO 4406 18/16/13 exigido pelo PVE, Cat. p.32).
+7. 100 % das conexões em Parker Seal-Lok ORFS / BSPP-ED (10F42EDMLO, 12-8F42EDMLO, 12F42EDMLO, 6-6F42EDMLO, 4-4F42EDMLO) + tomadas diagnóstico 10-4 LOHL6G5TP + EMA3 (Cat. Parker 4300 p.A15, L5), eliminando roscas cônicas NPT/BSPT sob vibração.
+
+---
+
+### Folha 0 — Dados de entrada (Rev. 2 com parâmetros reais do PVG 32 e partida a frio)
 
 | Nome | Símbolo | Valor | Unidade | Origem |
 |---|:---:|---:|:---:|:---:|
@@ -54,15 +64,20 @@ Entradas centralizadas na Seção 1 do notebook, distinguindo parâmetros do usu
 | Largura útil do tambor | $L_{\text{t}}$ | 717,00 | mm | `[CAD]` |
 | Diâmetro efetivo de corte | $D_{\text{corte}}$ | 390,00 | mm | `[CAD]` |
 | Número de dentes fixos | $z$ | 13 | – | `[CAD]` |
-| Potência bruta do motor térmico | $P_{\text{E,hp}}$ | 23,00 | hp | `[usuário]` |
+| Potência bruta do motor térmico | $P_{\text{E,hp}}$ | 24,00 | hp | `[usuário]` |
 | Fator de regime contínuo | $k_{\text{cont}}$ | 0,85 | – | `[adotado]` |
 | Rotação nominal de trabalho | $n_{\text{E}}$ | 3400,00 | rpm | `[cat]` |
 | Rendimento do acoplamento elástico | $\eta_{\text{ac}}$ | 0,98 | – | `[adotado]` |
-| Deslocamento da bomba | $V_{\text{D,P}}$ | 11,30 | cm³/rev | `[cat]` |
+| Deslocamento da bomba Gr. 2 | $V_{\text{D,P}}$ | 11,30 | cm³/rev | `[cat]` |
 | Rendimento volumétrico da bomba | $\eta_{\text{v,P}}$ | 0,92 | – | `[cat]` |
 | Rendimento hidromecânico da bomba | $\eta_{\text{hm,P}}$ | 0,92 | – | `[cat]` |
-| Pressão nominal de corte contínuo | $p_{\text{P}}$ | 175,00 | bar | `[usuário]` |
-| Ajuste do alívio principal | $p_{\text{aliv}}$ | 195,00 | bar | `[adotado]` |
+| Pressão nominal de corte contínuo | $p_{\text{P}}$ | 170,00 | bar | `[adotado]` |
+| Ajuste do alívio principal (PVP 157B5012) | $p_{\text{aliv}}$ | 190,00 | bar | `[cat]` |
+| Vazão piloto redutora PVP (Cat. p.14) | $Q_{\text{pil,PVP}}$ | 1,00 | L/min | `[cat]` |
+| Vazão piloto atuador PVEH (Cat. PVE p.32) | $Q_{\text{pil,PVE}}$ | 0,70 | L/min | `[cat]` |
+| Pressão neutro PVP @ 35 L/min (Cat. p.36) | $\Delta p_{\text{neut}}$ | 15,00 | bar | `[cat]` |
+| Queda PVB compensado P→A (Cat. p.7/36) | $\Delta p_{\text{PA}}$ | 10,00 | bar | `[cat]` |
+| Queda PVBS Carretel D B→T (Cat. p.43) | $\Delta p_{\text{BT}}$ | 2,20 | bar | `[cat]` |
 | Deslocamento do motor de corte | $V_{\text{D,m}}$ | 14,00 | cm³/rev | `[cat]` |
 | Rendimento volumétrico do motor | $\eta_{\text{v,m}}$ | 0,92 | – | `[cat]` |
 | Rendimento hidromecânico do motor | $\eta_{\text{hm,m}}$ | 0,90 | – | `[cat]` |
@@ -75,40 +90,31 @@ Entradas centralizadas na Seção 1 do notebook, distinguindo parâmetros do usu
 | Temperatura de referência do óleo | $T_{\text{ref}}$ | 55,00 | °C | `[adotado]` |
 | Massa específica do óleo (55 °C) | $\rho_{\text{ol}}$ | 868,00 | kg/m³ | `[cat]` |
 | Viscosidade cinemática (55 °C) | $\nu$ | 26,00 | cSt | `[cat]` |
-| Perda comando + manifold (lado P) | $\Delta p_{\text{val}}$ | 4,50 | bar | `[adotado]` |
-| Perda retorno (comando + trocador + filtro) | $\Delta p_{\text{ret}}$ | 3,20 | bar | `[adotado]` |
+| Viscosidade na partida a frio (10 °C) | $\nu_{\text{frio}}$ | 230,00 | cSt | `[cat]` |
+| Perda PVG 32 (P→A) + manifold motor | $\Delta p_{\text{val,P}}$ | 11,00 | bar | `[cat]` |
+| Perda PVG 32 (B→T) + trocador + filtro | $\Delta p_{\text{ret}}$ | 5,40 | bar | `[cat]` |
 | Temperatura ambiente de projeto | $T_{\text{ar}}$ | 35,00 | °C | `[usuário]` |
 | Temperatura máxima contínua do óleo | $T_{\text{oleo}}$ | 60,00 | °C | `[req.]` |
 | Volume útil do reservatório | $V_{\text{tq}}$ | 65,00 | L | `[adotado]` |
 | Fator de margem para poeira florestal | $f_{\text{suj}}$ | 1,25 | – | `[adotado]` |
-| Vazão nominal do filtro de retorno | $Q_{\text{F}}$ | 80,00 | L/min | `[adotado]` |
+| Dissipação específica trocador (ASA 0177 12V) | $P_{\text{01,cat}}$ | 0,28 | kW/K | `[cat]` |
+| Vazão nominal do filtro de retorno | $Q_{\text{F}}$ | 80,00 | L/min | `[cat]` |
 
 ---
 
 ### Folha 1 — Caracterização física e inercial do tambor de corte (CAD V4)
 
-**Objetivo:** calcular a massa rotativa total e o momento de inércia polar $J_{tot}$ do tambor de 70 cm em torno do eixo de giro, parâmetro indispensável para dimensionar o torque de partida e a proteção anti-cavitação na parada.
+**Objetivo:** calcular a massa rotativa ($56{,}71\text{ kg}$) e o momento de inércia polar $J_{tot} = 0{,}60748\text{ kg}\cdot\text{m}^2$ a partir das cotas reais do conjunto CAD V4, base para dimensionar a partida suave e a proteção anti-cavitação.
 
-**Passo 1.1 — Peças axissimétricas (tubo, anéis, discos, flanges, eixos e polia):**
-Para cada cilindro vazado em aço carbono ($\rho = 7.850\text{ kg/m}^3$), com raio externo $r_e$, raio interno $r_i$ e comprimento $L$:
-
-$$
-m = \rho\,\pi\,(r_e^2 - r_i^2)\,L \qquad \text{(1.1)}
-$$
-
+**Passo 1.1 — Peças axissimétricas e massas excêntricas (teorema dos eixos paralelos):**
 
 $$
-J = \frac{1}{2}\,m\,(r_e^2 + r_i^2) \qquad \text{(1.2)}
+m = \rho\,\pi\,(r_e^2 - r_i^2)\,L, \qquad J = \frac{1}{2}\,m\,(r_e^2 + r_i^2) \qquad \text{(1.1)}
 $$
 
-
-**Passo 1.2 — Massas excêntricas (13 coquinhos e 13 dentes fixos):**
-Como o centro de massa de cada conjunto fica a uma distância radial $r_{CG,k}$ do eixo ($125\text{ mm}$ nos coquinhos e $162\text{ mm}$ nos dentes), aplica-se o teorema dos eixos paralelos e soma-se a contribuição de todas as 54 peças girantes:
-
 $$
-J_k = m_k\,r_{CG,k}^2, \qquad J_{tot} = \sum_{k} J_k \qquad \text{(1.3)}
+J_k = m_k\,r_{CG,k}^2, \qquad J_{tot} = \sum_{k} J_k = 0.60748 \ \text{kg}\cdot\text{m}^2 \qquad \text{(1.2)}
 $$
-
 
 | Subconjunto rotativo | Geometria principal | Qtd | Massa [kg] | Inércia J [kg·m²] |
 |---|---|:---:|---:|---:|
@@ -119,308 +125,237 @@ $$
 | Eixos SAE 1045 + tubo interno | Ø40–45 mm (mancais SKF 32008 X) | 3 | 6,50 | 0,00142 |
 | Coquinhos (suportes soldados) | CG em r ≈ 125 mm sobre tubo 8 pol | 13 | 7,46 | 0,11660 |
 | Dentes fixos de corte florestal | CG em r ≈ 162 mm · ponta Ø390 mm | 13 | 6,89 | 0,18078 |
-| Polia movida (eixo esquerdo) | Ø160 mm ferro fundido (2B / 3VX) | 1 | 6,01 | 0,02016 |
+| Polia movida (eixo esquerdo) | Ø160 mm ferro fundido (2BX / 3VX) | 1 | 6,01 | 0,02016 |
 | **TOTAL DO CONJUNTO ROTATIVO** | L = 717 mm · Ø corte = 390 mm | 54 | **56,71** | **0,60748** |
 
-**Leitura física:** os 13 coquinhos, os 13 dentes e os 14 anéis concentram mais de $71\%$ de toda a inércia ($0{,}434\text{ kg}\cdot\text{m}^2$ de $0{,}6075\text{ kg}\cdot\text{m}^2$) por estarem no maior raio do tambor.
+---
+
+### Folha 2 — Unidade de potência: motor térmico, bomba e vazão piloto real do PVG 32
+
+**Decisão de projeto:** adotou-se **bomba fixa de engrenagens externas Gr. 2** ($11{,}3\text{ cm}^3/\text{rev}$ — `Casappa PLP20.11,2` / `Rexroth AZPF-1X-011`) em vez de circuito fechado hidrostático (custo 3–4× maior e superdimensionado para 24,0 HP B&S). Na Rev. 2, reduziu-se o trabalho contínuo para $170\text{ bar}$ e o alívio principal do `PVP` para $190\text{ bar}$ ($+11{,}8\%$) porque a curva real `157-83.10` (Cat. Danfoss PVG 32 p. 36) impõe $+10\text{ bar}$ de sobrepressão na abertura plena a $35\text{ L/min}$ ($200\text{ bar}$) — mantendo a demanda máxima abaixo da potência contínua sem apagar o motor térmico.
+
+**Passo 2.1 — Potência contínua disponível e vazão real descontando o consumo piloto do PVG 32:**
+Pelo catálogo **Danfoss PVG 32 p. 14** ($1{,}0\text{ L/min}$ na redutora piloto do `PVP`) e **Cat. PVE p. 32** ($0{,}7\text{ L/min}$ contínuos no `PVEH`), descontam-se $Q_{pil} = 1{,}70\text{ L/min}$ da vazão da bomba:
+
+$$
+P_{E,cont} = 0.85 \times 17.40 = 14.79 \ \text{kW} \qquad \text{(2.1)}
+$$
+
+$$
+Q_P = \frac{11.3 \times 3400 \times 0.92}{1000} = 35.35 \ \text{L/min}, \qquad Q_{mot} = Q_P - Q_{pil} = 35.35 - 1.70 = 33.65 \ \text{L/min} \qquad \text{(2.2)}
+$$
+
+**Passo 2.2 — Demanda no motor térmico em corte contínuo ($170\text{ bar}$), alívio ($190\text{ bar}$) e abertura plena ($200\text{ bar}$):**
+
+$$
+P_{hid} = \frac{35.35 \times 170}{600} = 10.01 \ \text{kW}, \qquad P_{eixo} = \frac{10.01}{0.92 \times 0.92} = 11.83 \ \text{kW}, \qquad P_E = \frac{11.83}{0.98} = 12.07 \ \text{kW} \qquad \text{(2.3)}
+$$
+
+- **Reserva contínua a 170 bar:** $17{,}2\%$ ($12{,}07 \le 13{,}31\text{ kW} = 90\%$ de $14{,}79\text{ kW}$).
+- **No alívio início (190 bar):** $P_E = 13{,}49\text{ kW}$ ($7{,}5\%$ de folga).
+- **Na abertura plena do PVP (200 bar, Cat. p. 36):** $P_{E,plena} = 14{,}20\text{ kW} \le 14{,}79\text{ kW}$ ($2{,}6\%$ de folga — sem *stall* mesmo no pico máximo!).
 
 ---
 
-### Folha 2 — Unidade de potência: motor térmico e bomba hidráulica
+### Folha 3 — Motor de corte e justificativa de arquitetura (vs. Hybel H-OMS 80)
 
-**Objetivo:** determinar a potência contínua real disponível no motor a combustão, a vazão efetiva da bomba e confirmar se há reserva de torque suficiente sem apagar o motor sob carga máxima.
+**Decisão de projeto:** pelo catálogo real **Hybel Motores Orbitais (p. 32)**, o `H-OMS 80` ($80{,}5\text{ cm}^3/\text{rot}$, máx. $810\text{ rpm}$) entrega apenas $16{,}5\text{ m/s}$ na ponta do dente mesmo com polias multiplicadoras 2:1 (que ainda violam o diâmetro mínimo da correia perfil B). Adota-se o **motor de engrenagens Gr. 2 de $14{,}0\text{ cm}^3/\text{rev}$ (`Casappa PLM20.14` / `Rexroth AZMF-1X-014` com *outboard bearing* e dreno externo L)** acoplado a polias redutoras $\varnothing 140 \to \varnothing 160\text{ mm}$ ($i = 1{,}143$).
 
-**Passo 2.1 — Potência contínua disponível no motor a combustão (Rexroth Vol. 3):**
-Um motor industrial de $23\text{ hp}$ ($17{,}15\text{ kW}$ brutos a $3.400\text{ rpm}$) sofre derating contínuo $k_{cont} = 0{,}85$ por temperatura ambiente, altitude e regime ininterrupto:
-
-$$
-P_{E,cont} = k_{cont}\,P_{E,bruta} = 0.85 \times 17.15 = 14.58 \ \text{kW} \qquad \text{(2.1)}
-$$
-
-
-**Passo 2.2 — Vazão real da bomba de engrenagens Grupo 2 (Vacca Eqs. 6.10a e 6.40):**
-Com deslocamento $V_{D,P} = 11{,}3\text{ cm}^3/\text{rev}$ acoplada direto ($i = 1{,}00$) a $n_P = 3.400\text{ rpm}$ e rendimento volumétrico $\eta_{v,P} = 0{,}92$:
+**Passo 3.1 — Rotação, velocidade de corte, torque e energia cinética (com $Q_{mot} = 33{,}65\text{ L/min}$ e $\Delta p_m = 152{,}78\text{ bar}$):**
 
 $$
-Q_P = \frac{V_{D,P}\,n_P\,\eta_{v,P}}{1000} = \frac{11.3 \times 3400 \times 0.92}{1000} = 35.35 \ \text{L/min} \qquad \text{(2.2)}
+n_m = \frac{1000 \times 33.65 \times 0.92}{14.0} = 2211 \ \text{rpm}, \qquad n_{rolo} = \frac{2211}{1.143} = 1935 \ \text{rpm}, \qquad v_{ponta} = \frac{\pi \times 0.390 \times 1935}{60} = 39.5 \ \text{m/s} \qquad \text{(3.1)}
 $$
 
-
-**Passo 2.3 — Potência hidráulica, no eixo da bomba e demandada do motor térmico (Vacca Eqs. 6.13a e 6.44):**
-Operando em regime contínuo a $p_P = 175\text{ bar}$ ($\eta_{hm,P} = 0{,}92$, acoplamento $\eta_{ac} = 0{,}98$):
-
 $$
-P_{hid} = \frac{Q_P\,p_P}{600} = \frac{35.35 \times 175}{600} = 10.31 \ \text{kW} \qquad \text{(2.3)}
+T_m = \frac{152.78 \times 14.0 \times 0.90}{20\pi} = 30.6 \ \text{N}\cdot\text{m}, \qquad T_{rolo} = 30.6 \times 1.143 \times 0.96 = 33.6 \ \text{N}\cdot\text{m}, \qquad E_k = \frac{0.6075 \times 202.6^2}{2000} = 12.47 \ \text{kJ} \qquad \text{(3.2)}
 $$
 
-
-$$
-P_{eixo} = \frac{P_{hid}}{\eta_{v,P}\,\eta_{hm,P}} = \frac{10.31}{0.92 \times 0.92} = 12.18 \ \text{kW}, \qquad P_E = \frac{P_{eixo}}{\eta_{ac}} = \frac{12.18}{0.98} = 12.43 \ \text{kW} \qquad \text{(2.4)}
-$$
-
-- **Reserva contínua a 175 bar:** $(1 - 12{,}43 / 14{,}58) = \mathbf{14{,}7\%}$.
-- **Verificação no alívio principal (195 bar):** $P_{E,pico} = 13{,}85\text{ kW} \le 14{,}58\text{ kW}$, impedindo o apagamento do motor térmico durante cortes severos e partida inercial.
-
----
-
-### Folha 3 — Motor de corte e comparação de arquiteturas
-
-**Objetivo:** comparar o motor orbital `OMS 80` do projeto antigo com motores de alta rotação de $14\text{ cm}^3/\text{rev}$ para atingir a faixa ótima de corte florestal ($35\text{ a }45\text{ m/s}$ na ponta do dente).
-
-**Passo 3.1 — Rotação do motor, rotação do tambor e velocidade na ponta do dente (Vacca Eqs. 6.10b e 6.41):**
-Com o motor de engrenagens adotado ($V_{D,m} = 14{,}0\text{ cm}^3/\text{rev}$, $\eta_{v,m} = 0{,}92$) e polias redutoras $\varnothing 140 \to \varnothing 160\text{ mm}$ ($i = 160 / 140 = 1{,}143$):
-
-$$
-n_m = \frac{1000\,Q_P\,\eta_{v,m}}{V_{D,m}} = \frac{1000 \times 35.35 \times 0.92}{14.0} = 2323 \ \text{rpm} \qquad \text{(3.1)}
-$$
-
-
-$$
-n_{rolo} = \frac{n_m}{i} = \frac{2323}{1.143} = 2032 \ \text{rpm}, \qquad v_{ponta} = \frac{\pi\,D_{corte}\,n_{rolo}}{60} = \frac{\pi \times 0.390 \times 2032}{60} = 41.5 \ \text{m/s} \qquad \text{(3.2)}
-$$
-
-
-**Passo 3.2 — Torque efetivo, potência útil no tambor e energia cinética armazenada (Vacca Eqs. 6.11b e 6.43):**
-Usando a queda de pressão efetiva no motor $\Delta p_m = 166{,}48\text{ bar}$ (calculada na Folha 6), $\eta_{hm,m} = 0{,}90$, rendimento das correias $\eta_{corr} = 0{,}96$ e $\omega_{rolo} = 2\pi n_{rolo}/60 = 212{,}8\text{ rad/s}$:
-
-$$
-T_m = \frac{\Delta p_m\,V_{D,m}\,\eta_{hm,m}}{20\pi} = \frac{166.48 \times 14.0 \times 0.90}{20\pi} = 33.4 \ \text{N}\cdot\text{m} \qquad \text{(3.3)}
-$$
-
-
-$$
-T_{rolo} = T_m\,i\,\eta_{corr} = 33.4 \times 1.143 \times 0.96 = 36.6 \ \text{N}\cdot\text{m}, \qquad P_{rolo} = \frac{T_{rolo}\,\omega_{rolo}}{1000} = 7.80 \ \text{kW} \qquad \text{(3.4)}
-$$
-
-
-$$
-E_k = \frac{1}{2}\frac{J_{tot}\,\omega_{rolo}^2}{1000} = \frac{0.5 \times 0.6075 \times 212.8^2}{1000} = 13.76 \ \text{kJ} \qquad \text{(3.5)}
-$$
-
-
-| Parâmetro (@ 35,35 L/min, 175 bar) | OMS 80 (CAD antigo) | Engren. 14 cm³ (adot.) | Pistões 14 cm³ (opt.) |
+| Parâmetro (@ 33,65 L/min úteis, 170 bar) | Hybel H-OMS 80 (CAD) | Engren. 14 cm³ (B2) | Pistões 14 cm³ (opt.) |
 |---|---:|---:|---:|
 | Deslocamento [cm³/rev] | 80,5 | 14,0 | 14,0 |
 | Relação de polias (mov./mot.) | 0,500 | 1,143 | 1,143 |
-| Rotação no motor [rpm] | 404 | 2323 | 2399 |
-| Rotação no tambor [rpm] | 808 | 2032 | 2099 |
-| Velocidade na ponta do dente [m/s] | 16,5 | 41,5 | 42,9 |
-| Energia cinética do rotor [kJ] | 2,17 | 13,76 | 14,67 |
-| Torque contínuo no tambor [N·m] | 87,0 | 36,6 | 37,9 |
-| Potência útil no tambor [kW] | 7,36 | 7,80 | 8,32 |
-| Rendimento global [%] | 60,4 | 64,0 | 68,3 |
-| Calor rejeitado ao óleo [kW] | 4,51 | 4,06 | 3,52 |
+| Rotação no motor [rpm] | 404 | 2211 | 2283 |
+| Rotação no tambor [rpm] | 808 | 1935 | 1998 |
+| Velocidade na ponta do dente [m/s] | 16,5 | 39,5 | 40,8 |
+| Energia cinética do rotor [kJ] | 2,17 | 12,47 | 13,29 |
+| Torque contínuo no tambor [N·m] | 82,9 | 33,6 | 34,7 |
+| Potência útil no tambor [kW] | 7,01 | 6,81 | 7,27 |
+| Rendimento global [%] | 59,2 | 57,6 | 61,4 |
+| Calor rejeitado ao óleo [kW] | 4,53 | 4,74 | 4,26 |
 
 ![Comparação de Arquiteturas de Motor](./images/02_arquiteturas_motor.png)
-
-**Decisão:** o orbital `OMS 80` entrega apenas $16{,}5\text{ m/s}$ (insuficiente para trituração florestal) e ainda viola o diâmetro mínimo da correia perfil B. O motor de engrenagens de $14\text{ cm}^3$ coloca o tambor exatamente no centro da faixa ótima ($41{,}5\text{ m/s}$) e eleva a energia cinética de impacto em $6{,}3\times$.
 
 ---
 
 ### Folha 4 — Transmissão por correias e carga radial no eixo do motor (Shigley Cap. 17)
 
-**Objetivo:** verificar a velocidade linear das correias, o diâmetro mínimo de norma e a força radial imposta ao eixo do motor hidráulico.
-
-**Passo 4.1 — Velocidade linear da correia e força tangencial na polia motora ($D_1 = 140\text{ mm}$):**
+**Passo 4.1 — Velocidade da correia, força tangencial e carga radial resultante ($D_1 = 140\text{ mm} \ge 125\text{ mm}$, $k_T = 5$):**
 
 $$
-v_c = \frac{\pi\,D_1\,n_m}{60000} = \frac{\pi \times 140 \times 2323}{60000} = 17.0 \ \text{m/s} \qquad \text{(4.1)}
+v_c = \frac{\pi \times 140 \times 2211}{60000} = 16.2 \ \text{m/s}, \qquad F_t = \frac{2000 \times 30.6}{140} = 437.7 \ \text{N}, \qquad F_r = 1.5\,F_t = 657 \ \text{N} \ (\text{alivio: } 743 \ \text{N}) \qquad \text{(4.1)}
 $$
 
-
-$$
-F_t = \frac{2000\,T_m}{D_1} = \frac{2000 \times 33.4}{140} = 476.8 \ \text{N} \qquad \text{(4.2)}
-$$
-
-
-**Passo 4.2 — Carga radial resultante no eixo do motor (razão de tração $k_T = F_1/F_2 = 5$):**
-
-$$
-F_r = F_t\,\frac{k_T + 1}{k_T - 1} = 476.8 \times \frac{6}{4} = 715 \ \text{N} \quad (\text{pico a 195 bar: } 801 \ \text{N}) \qquad \text{(4.3)}
-$$
-
-- **Verificação normativa:** $D_1 = 140\text{ mm} \ge 125\text{ mm}$ (mínimo de norma para correias perfil B/BX), suportando $> 12\text{ kW}$ com $2\times\text{BX}$ ou $3\times\text{3VX}$.
-- **Recomendação mecânica obrigatória:** especificar o motor `7.0` com **rolamento frontal reforçado (*outboard bearing*)** ou manter mancal de apoio no eixo extensor para isolar os $715\text{ N}$ radiais das engrenagens internas.
+- **Decisão obrigatória:** especificar o motor `7.0` com **mancal frontal reforçado (*outboard bearing*, $F_{r,adm} \approx 2.500\text{ N}$)** ou mancal externo de apoio, isolando os $657\text{ a }743\text{ N}$ radiais das engrenagens internas.
 
 ---
 
-### Folha 5 — Proteção inercial, partida, parada e escada de pressões
+### Folha 5 — Seleção completa do comando Danfoss PVG 32 + PVE, proteção inercial e segurança
 
-**Objetivo:** evitar cavitação e picos destrutivos ao desligar um tambor com $13{,}76\text{ kJ}$ de energia cinética, além de escalonar todas as válvulas de pressão com folga segura.
+**Justificativa de cada decisão no comando Danfoss PVG 32 (Cat. `520L0344` & `BC152886484010`):**
+- **Por que `PVP 157B5012` + `PVPX 157B4236` (12 VDC NO):** bomba fixa exige módulo *open-centre* (Cat. p. 26); a válvula elétrica `PVPX` normalmente aberta (p. 13, 35) descarrega o sinal LS ao tanque em $< 0{,}3\text{ s}$ em parada de emergência ou alarme térmico `TT1`, derrubando a linha P para *standby* ($15\text{ bar}$) sem apagar o motor térmico.
+- **Por que `PVB 157B6238` (compensado amortecido + $LS_{A/B}$) em vez de `157B6130`:** mantém a rampa proporcional de $4\text{ s}$ independente da carga, adiciona amortecimento contra oscilações de alta inércia, preserva modularidade para futuras seções no PVG 32 e oferece limitação individual $LS_{A/B}$ de baixo aquecimento ($\sim 2\text{ L/min}$ piloto, p. 7).
+- **Por que Carretel D `157B7123` (65 L/min) em vez do C `157B7122` (40 L/min):** pelo gráfico `157-97.10` (Cat. p. 43), a $32{,}5\text{ L/min}$, o Carretel D reduz a perda de retorno $B \to T$ de $4{,}5$ para $2{,}2\text{ bar}$, economizando $0{,}13\text{ kW}$ contínuos no óleo.
+- **Por que `PVEH 157B4092` (Deutsch IP 67, erro ativo) em vez de `PVEO-R`:** pelo Cat. PVE p. 16 e 34, o `PVEO-R` só oferece rampa hidráulica de $0{,}35\text{ s}$ (insuficiente frente aos $3{,}91\text{ s}$ mínimos físicos do tambor!) e **não tem monitoramento de falhas**; o `PVEH 157B4092` opera em $11\text{ a }32\text{ VDC}$, tem proteção **IP 67** (p. 33), desliga solenoides em $500\text{ ms}$ em caso de falha e executa rampa eletrônica real de $4{,}0\text{ s}$.
+- **Por que o manifold local no motor (`Sun CXFA` + `Sun RPEC`) continua obrigatório:** o gráfico `157-203.10` (Cat. PVG 32 p. 43) prova que o centro aberto do carretel `PVBS` é **estrangulado ($\Delta p \approx 110\text{ bar}$ @ $35\text{ L/min}$)**, e a `PVLP` interna (p. 44) perde $\approx 3{,}5\text{ bar}$ além de ficar a $4{,}5\text{ m}$ do motor. Assim, `Sun CXFA-XBN` ($0{,}5\text{ bar}$) garante $p_{suc,mot} = 1{,}86\text{ bar abs}$ na parada livre e `2× PVLP 157B2230` ($230\text{ bar}$) atua apenas como redundância secundária no bloco.
 
-**Passo 5.1 — Tempo mínimo físico de partida inercial (com bomba no alívio a 195 bar, $T_{rolo,pico} = 41{,}0\text{ N}\cdot\text{m}$):**
+| Pos. | Módulo Danfoss PVG 32 / PVE | Código | Portas / Interface | Qtd | Catálogo | Justificativa técnica |
+|:---:|---|:---:|---|:---:|---|---|
+| 5.1 | PVP — Entrada open-centre c/ piloto PVE e porta PVPX | `157B5012` | P=G1/2, T=G3/4, LS/M=G1/4 | 1 | Danfoss 520L0344 p.26 | Obrigatório para bomba fixa (11,3 cm³); inclui alívio principal (190 bar), redutora piloto PVE (13,5 bar) e cavidade PVPX. |
+| 5.2 | PVPX — Válvula elétrica de descarga LS (NO — fail-safe) | `157B4236 (12 VDC)` | Montada no PVP | 1 | Danfoss 520L0344 p.13, 35 | Normalmente aberta: corte elétrico/emergência/TT1 alivia LS ao tanque em < 0,3 s e derruba a linha P para standby. |
+| 5.3 | PVB — Módulo básico compensado amortecido + LSA/B + aloj. PVLP | `157B6238` | A/B = G1/2 | 1 | Danfoss 520L0344 p.7, 30 | Compensador amortecido para alta inércia; rampa proporcional independente de carga, modular p/ futuras seções e LSA/B de baixo calor. |
+| 5.4 | PVBS — Carretel FC padrão, tam. D (65 L/min), centro aberto estrang. | `157B7123` | Interno PVB c/ shuttle | 1 | Danfoss 520L0344 p.43, 67 | Tam. D reduz Δp (B→T) de 4,5 para 2,2 bar @ 32,5 L/min vs tam. C (157B7122), economizando 0,13 kW contínuos no óleo. |
+| 5.5 | PVLP — Válvulas de choque e sucção backup (portas A e B — 230 bar) | `157B2230` | Cavidades A e B do PVB | 2 | Danfoss 520L0344 p.33, 44 | Redundância secundária no bloco acima do cross-port do motor (215 bar) e abaixo do pico do motor (250 bar). |
+| 5.6 | PVEH — Atuador proporcional eletro-hidráulico, erro ativo, Deutsch IP67 | `157B4092` | Deutsch 4 pinos · 11–32 VDC | 1 | Danfoss PVE p.16, 33, 47 | Monitoramento ativo (desliga ponte em 500 ms), IP67 florestal, 11–32 VDC; permite rampa de 5,0 s (PVEO-R só dá 0,35 s). |
+| 5.7 | Cabo elétrico Deutsch 4 pinos (4 m, resistente a óleo) | `11007498` | DT06-4S (4 m) | 1 | Danfoss PVE p.49 | Chicote original selado IP67 resistente a óleo mineral e vibração. |
+| 5.8 | PVM — Acionamento mecânico c/ parafusos limitadores individuais A/B | `157B3171` | Alavanca 22,5° | 1 | Danfoss 520L0344 p.31 | Obrigatório no lado oposto ao PVE; permite ajuste fino mecânico da vazão máxima e testes em bancada. |
+| 5.9 | PVS — Placa final sem conexões (até 300 bar contínuos) | `157B2000` | Sem portas | 1 | Danfoss 520L0344 p.34 | Suporta 300 bar contínuos (folga de 100 bar sobre abertura plena do PVP em 200 bar). |
+| 5.10 | PVAS — Kit de montagem (tirantes + vedações para 1 PVB) | `157B8001` | 1 seção PVB | 1 | Danfoss 520L0344 p.34 | Fechamento estrutural do bloco PVP + 1× PVB + PVS (0,15 kg). |
+
+**Passo 5.1 — Dinâmica de partida, parada livre e caso extremo em vazio ($3.600\text{ rpm}$):**
 
 $$
-t_{part} = \frac{J_{tot}\,\omega_{rolo}}{T_{rolo,pico}} = \frac{0.6075 \times 212.8}{41.0} = 3.15 \ \text{s} \qquad \text{(5.1)}
+t_{part,min} = \frac{0.6075 \times 202.6}{31.51} = 3.91 \ \text{s} \implies t_{rampa} = 5.0 \ \text{s} \ (p_{part} = 158.7 \ \text{bar} \le 190 \ \text{bar}) \qquad \text{(5.1)}
 $$
 
-A rampa eletrônica do comando proporcional `Y1` (Danfoss PVG 32) estende a aceleração para $4{,}0\text{ s}$, suavizando o pico na correia e no motor térmico.
-
-**Passo 5.2 — Tempo estimado de parada em roda-livre (retenção anti-cavitação `6.1` a 0,5 bar):**
-Ao retornar o comando ao centro motor ($A, B \to T$), a retenção `6.1` ($B \to A$) recircula o óleo em malha fechada local enquanto o tambor desacelera sob o torque resistivo de arrasto ($T_{res} \approx 6{,}5\text{ N}\cdot\text{m}$ adotado):
-
 $$
-t_{roda} = \frac{J_{tot}\,\omega_{rolo}}{T_{res}} = \frac{0.6075 \times 212.8}{6.5} = 19.9 \ \text{s} \qquad \text{(5.2)}
+t_{roda} = \frac{0.6075 \times 202.6}{6.5} = 18.9 \ \text{s}, \qquad n_{m,vazio}(3600\text{ rpm}) = 2348 \ \text{rpm} \le 3500 \ \text{rpm} \qquad \text{(5.2)}
 $$
 
-- **Escada de pressões coordenada:** Anti-cavitação `0,5 bar` < By-pass filtro `1,7 bar` < Limite dreno L `2,0 bar` < By-pass trocador `3,0 bar` < Corte contínuo `175 bar` < Alívio principal `195 bar` < Choque cross-port `205 bar` < Limite pico motor `250 bar`.
+- **Escada coordenada de pressões (Rev. 2):** Anti-cavitação `Sun CXFA-XBN 0,07 bar` < By-pass filtro `1,7 bar` < Limite dreno L `2,0 bar` < By-pass trocador `3,0 bar` < Trabalho contínuo `170 bar` < Alívio PVP início `190 bar` < Abertura plena PVP `200 bar` < Choque cross-port `Sun RPEC 215 bar` < Backup `PVLP 230 bar` < Pico motor `250 bar` < Limite `PVG 32 (PVS) 300 bar`.
 
 ![Escada de Pressões do Circuito](./images/03_escada_pressoes.png)
 
 ---
 
-### Folha 6 — Linhas hidráulicas e perdas de carga (Darcy-Weisbach)
+### Folha 6 — Linhas hidráulicas (quente 55 °C e partida a frio 10 °C) e conexões Parker Seal-Lok
 
-**Objetivo:** dimensionar as quatro linhas (sucção, pressão, retorno e dreno externo) pelos limites de velocidade da Bosch Rexroth Vol. 3 e calcular as perdas de carga reais para óleo ISO VG 46 a $55\ ^\circ\text{C}$ ($\rho = 868\text{ kg/m}^3$, $\nu = 26\text{ cSt}$).
-
-**Passo 6.1 — Velocidade média e número de Reynolds (Fox Cap. 8):**
+**Passo 6.1 — Darcy-Weisbach a quente ($55\ ^\circ\text{C}$, $26\text{ cSt}$, $\lambda = 64/Re$) e partida a frio ($10\ ^\circ\text{C}$, $230\text{ cSt}$, $\lambda = 75/Re$):**
 
 $$
-v = \frac{4\,Q}{60000\,\pi\,d^2}, \qquad Re = \frac{v\,d}{\nu} \qquad \text{(6.1)}
+v = \frac{4\,Q}{60000\,\pi\,d^2}, \qquad \Delta p = \left(f\,\frac{L}{d} + \sum K\right)\frac{\rho\,v^2}{2 \times 10^5} \quad [\text{bar}] \qquad \text{(6.1)}
 $$
 
-Como todas as linhas resultam em $Re < 2.300$, o escoamento é **laminar**, logo o fator de atrito é exatamente $f = 64 / Re$.
+| Linha | Q [L/min] | L [m] | Mangueira | d [mm] | v [m/s] | v lim | Re (55°C) | Δp 55°C [bar] | Δp 10°C [bar] |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| Sucção (tanque → bomba) | 35,35 | 1,2 | SAE 100R4 (-20) | 31,8 | 0,74 | 1,2 | 907 | 0,010 | 0,071 |
+| Pressão (bomba → PVG → motor) | 35,35 | 4,5 | EN 853 2SN (-10) | 15,9 | 2,97 | 5,0 | 1814 | 0,534 | 4,187 |
+| Retorno (motor → PVG → tanque) | 32,65 | 5,5 | EN 853 2SN (-12) | 19,0 | 1,92 | 2,5 | 1403 | 0,283 | 2,306 |
+| Dreno carcaça (porta L → tanque) | 2,69 | 3,5 | EN 853 1SN (-6) | 9,5 | 0,63 | 1,0 | 231 | 0,182 | 1,878 |
 
-**Passo 6.2 — Perda de carga distribuída + localizada (Darcy-Weisbach, Fialho Cap. 6):**
+- **Balanço de perdas real com PVG 32 Conceito B2:** $\Delta p_P = 0{,}534 + 10{,}0\ \text{(PVG } P \to A\text{)} + 1{,}0\text{ (manifold)} = 11{,}53\text{ bar}$; $\Delta p_T = 2{,}20\ \text{(PVG } B \to T\text{, Carretel D)} + 0{,}283 + 3{,}20\text{ (trocador + filtro)} = 5{,}69\text{ bar}$ → $\Delta p_{tot} = 17{,}22\text{ bar}$ → $\Delta p_m = 152{,}78\text{ bar}$.
+- **Partida a frio ($10\ ^\circ\text{C}$, $230\text{ cSt}$):** pressão absoluta na sucção da bomba $p_{in,frio} = 1{,}013 - 0{,}071 - 0{,}060 = 0{,}882\text{ bar abs} \ge 0{,}80\text{ bar abs}$ (sem cavitação) e dreno L $p_{L,frio} = 1{,}878\text{ bar} \le 2{,}0\text{ bar}$ (retentor protegido).
+- **Decisão de conexões (ISO 8434-3 / Cat. Parker 4300 p. A15, L5):** 100 % em **Parker Seal-Lok ORFS / BSPP-ED** (vedação elastomérica dupla contra vibração florestal, zero rosca cônica NPT/BSPT):
 
-$$
-\Delta p = \left(f\,\frac{L}{d} + \sum K\right)\frac{\rho\,v^2}{2 \times 10^5} \quad [\text{bar}] \qquad \text{(6.2)}
-$$
-
-
-| Linha | Q [L/min] | L [m] | Mangueira | d [mm] | v [m/s] | v lim [m/s] | Re | Δp [bar] |
-|---|---:|---:|---|---:|---:|---:|---:|---:|
-| Sucção (tanque → bomba) | 35,35 | 1,2 | SAE 100R4 (-20) | 31,8 | 0,74 | 1,2 | 907 | 0,010 |
-| Pressão (bomba → motor) | 35,35 | 4,5 | EN 853 2SN (-10) | 15,9 | 2,97 | 5,0 | 1814 | 0,534 |
-| Retorno (motor → tanque) | 32,52 | 5,5 | EN 853 2SN (-12) | 19,0 | 1,91 | 2,5 | 1397 | 0,282 |
-| Dreno carcaça (porta L → tanque) | 2,83 | 3,5 | EN 853 1SN (-6) | 9,5 | 0,67 | 1,0 | 243 | 0,191 |
-
-**Passo 6.3 — Balanço de perdas e queda útil no motor:**
-- **Linha de pressão ($P$):** $\Delta p_P = 0{,}534 + 4{,}50 \text{ (comando + manifold)} = \mathbf{5{,}03\text{ bar}}$.
-- **Linha de retorno ($T$):** $p_B = 0{,}282 + 3{,}20 \text{ (retorno + trocador + filtro)} = \mathbf{3{,}48\text{ bar}}$.
-- **Queda útil disponível no motor a 175 bar:** $\Delta p_m = 175 - (5{,}03 + 3{,}48) = \mathbf{166{,}48\text{ bar}}$ ($95{,}1\%$ de eficiência de transmissão nas linhas).
-- **Linha de dreno externo $L$ ($3/8\text{''}$ direto ao tanque):** $p_L = \mathbf{0{,}191\text{ bar}} \ll 2{,}0\text{ bar}$, protegendo integralmente o retentor do eixo do motor.
+| Aplicação | Código Parker | Tipo (ORFS / BSPP-ED) | p din. [bar] | Qtd | Catálogo |
+|---|:---:|---|---:|:---:|---|
+| PVG 32 porta P (G1/2) → Mangueira -10 | `10F42EDMLO` | ORFS 5/8" × BSPP-ED G1/2 | 414 | 1 | Parker Cat. 4300 p.A15 |
+| PVG 32 porta A (G1/2) → Mangueira pressão -10 | `10F42EDMLO` | ORFS 5/8" × BSPP-ED G1/2 | 414 | 1 | Parker Cat. 4300 p.A15 |
+| PVG 32 porta B (G1/2) → Mangueira retorno -12 | `12-8F42EDMLO` | ORFS 3/4" × BSPP-ED G1/2 | 414 | 1 | Parker Cat. 4300 p.A15 |
+| PVG 32 porta T (G3/4) → Mangueira retorno -12 | `12F42EDMLO` | ORFS 3/4" × BSPP-ED G3/4 | 414 | 1 | Parker Cat. 4300 p.A15 |
+| Motor porta L / Tanque (G3/8) → Dreno -6 | `6-6F42EDMLO` | ORFS 3/8" × BSPP-ED G3/8 | 634 | 2 | Parker Cat. 4300 p.A15 |
+| Tomada M/LS no módulo PVP (G1/4) | `4-4F42EDMLO` | ORFS 1/4" × BSPP-ED G1/4 | 634 | 1 | Parker Cat. 4300 p.A15 |
+| Tomadas de diagnóstico M1 (bomba) e M2 (motor) | `10-4 LOHL6G5TP + EMA3` | Tê ORFS -10 c/ porta SAE-4 + bico EMA3 | 414 | 2 | Parker Cat. 4300 p.L5 |
 
 ---
 
-### Folha 7 — Casos de operação, balanço de potência e decomposição do calor
+### Folha 7 — Casos de operação (7 regimes incluindo Standby PVG 32 e Stall Travado)
 
-**Objetivo:** avaliar potência mecânica e geração de calor em cinco regimes (vazio, corte médio, contínuo, pico no alívio e partida), decompondo exatamente onde o calor nasce (Vacca §4.3).
-
-**Passo 7.1 — Calor total rejeitado ao fluido hidráulico:**
-As perdas mecânicas das correias vão direto para o ar ambiente; tudo o que se perde entre o eixo da bomba e o eixo do motor hidráulico vira calor no óleo:
 
 $$
-P_{m,eixo} = \frac{T_m\,\omega_m}{1000}, \qquad \Phi = P_{eixo} - P_{m,eixo} \qquad \text{(7.1)}
+\Phi = P_{eixo} - P_{m,eixo} = \Phi_{bomba} + \Phi_{lin} + \Phi_{val} + \Phi_{mot} + \Phi_{ret} \qquad \text{(7.1)}
 $$
-
-
-**Passo 7.2 — Decomposição por componente (usada na conferência de conservação de energia):**
-
-$$
-\Phi = \Phi_{bomba} + \Phi_{lin} + \Phi_{val} + \Phi_{mot} + \Phi_{ret} \qquad \text{(7.2)}
-$$
-
-onde cada perda de carga $\Delta p$ converte exatamente $Q_P \cdot \Delta p / 600$ [kW] em calor.
 
 | Caso | p_P [bar] | Δp_m [bar] | Q [L/min] | n_rolo [rpm] | T_rolo [N·m] | P_eixo [kW] | P_E [kW] | P_rolo [kW] | Φ [kW] |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Em vazio | 28 | 19,5 | 35,35 | 2032 | 4,3 | 1,95 | 1,99 | 0,91 | 1,00 |
-| Corte médio | 120 | 111,5 | 35,35 | 2032 | 24,5 | 8,35 | 8,52 | 5,22 | 2,91 |
-| Corte contínuo | 175 | 166,5 | 35,35 | 2032 | 36,6 | 12,18 | 12,43 | 7,80 | 4,06 |
-| Pico alívio | 195 | 186,5 | 35,35 | 2032 | 41,0 | 13,57 | 13,85 | 8,73 | 4,48 |
-| Partida | 195 | 186,5 | 35,35 | 1016 | 41,0 | 13,57 | 13,85 | 4,37 | 9,02 |
+| Standby PVG | 19,0 | 0,0 | 35,35 | 0 | 0,0 | 1,32 | 1,35 | 0,00 | 1,32 |
+| Em vazio | 38,0 | 20,8 | 35,35 | 1935 | 4,6 | 2,64 | 2,70 | 0,93 | 1,68 |
+| Corte médio | 120,0 | 102,8 | 35,35 | 1935 | 22,6 | 8,35 | 8,52 | 4,58 | 3,58 |
+| Corte contínuo | 170,0 | 152,8 | 35,35 | 1935 | 33,6 | 11,83 | 12,07 | 6,81 | 4,74 |
+| Alívio 190 | 190,0 | 172,8 | 35,35 | 1935 | 38,0 | 13,22 | 13,49 | 7,70 | 5,20 |
+| Partida | 190,0 | 172,8 | 35,35 | 967 | 38,0 | 13,22 | 13,49 | 3,85 | 9,21 |
+| Stall 190 | 190,0 | 0,0 | 35,35 | 0 | 0,0 | 13,22 | 13,49 | 0,00 | 13,22 |
 
 ![Decomposição do Calor por Componente](./images/04_calor_por_componente.png)
 
 ---
 
-### Folha 8 — Balanço térmico, trocador ar-óleo, reservatório e filtragem
+### Folha 8 — Balanço térmico, upgrade do trocador ar-óleo, *stall* e filtragem PVE
 
-**Objetivo:** garantir que o óleo ISO VG 46 opere abaixo de $60\ ^\circ\text{C}$ em ambiente florestal de $35\ ^\circ\text{C}$ ($\Delta T = 25\text{ K}$).
-
-**Passo 8.1 — Dissipação natural do tanque de 65 L úteis ($A_{tq} = 1{,}08\text{ m}^2$, $k = 14\text{ W/m}^2\text{K}$):**
+**Decisão de projeto (Rev. 2):** com as perdas reais do Danfoss PVG 32, o calor contínuo sobe de $4{,}06$ para $4{,}74\text{ kW}$ (reprovando o trocador de $0{,}195\text{ kW/K}$ da Rev. 1 sob fator de poeira $1{,}25\times$). Seleciona-se o trocador **`ASA Hydraulik ASA 0177` (`ASA0177AD01`, 12 VDC, 18,6 A` ($P_{01} = 0{,}280\text{ kW/K}$)**:
 
 $$
-\Phi_{tq} = \frac{k\,A_{tq}\,\Delta T}{1000} = \frac{14 \times 1.08 \times 25}{1000} = 0.38 \ \text{kW} \qquad \text{(8.1)}
+\Phi_{troc} = 1.25 \times (4.74 - 0.38) = 5.45 \ \text{kW} \implies P_{01,req} = \frac{5.45}{25} = 0.218 \ \text{kW/K} \qquad \text{(8.1)}
 $$
 
-Como o reservatório dissipa menos de $10\%$ dos $4{,}06\text{ kW}$ gerados em corte contínuo, o trocador ar-óleo é obrigatório.
-
-**Passo 8.2 — Capacidade mínima especificada do trocador (fator de poeira florestal $f_{suj} = 1{,}25$):**
-
 $$
-\Phi_{troc} = f_{suj}\,(\Phi - \Phi_{tq}) = 1.25 \times (4.06 - 0.38) = 4.60 \ \text{kW} \qquad \text{(8.2)}
+T_{eq,limpo} = 35 + \frac{4.74}{0.280 + 0.0151} = 51.1 \ ^\circ\text{C}, \qquad T_{eq,sujo} = 35 + \frac{4.74}{0.224 + 0.0151} = 54.8 \ ^\circ\text{C} \le 60 \ ^\circ\text{C} \qquad \text{(8.2)}
 $$
 
-
-$$
-P_{01} = \frac{\Phi_{troc}}{\Delta T} = \frac{4.60}{25} = 0.184 \ \text{kW/K} \quad (184 \ \text{W/K}) \qquad \text{(8.3)}
-$$
-
-
-**Passo 8.3 — Temperatura de equilíbrio com trocador comercial de $0{,}195\text{ kW/K}$ e tempo de residência:**
-
-$$
-T_{eq} = T_{ar} + \frac{\Phi}{P_{01,cat} + k\,A_{tq}/1000} = 35 + \frac{4.06}{0.195 + 0.0151} = 54.3 \ ^\circ\text{C} \le 60 \ ^\circ\text{C} \qquad \text{(8.4)}
-$$
-
-
-$$
-\tau = \frac{V_{tq}}{Q_P} = \frac{65}{35.35} = 1.84 \ \text{min} \qquad \text{(8.5)}
-$$
-
-- **Filtragem (ISO 4406 ≤ 18/16/13):** strainer de sucção $125\ \mu\text{m}$ sem by-pass; filtro de retorno $80\text{ L/min}$ ($\ge 2 Q_P$), $10\ \mu\text{m}$ absoluto ($\beta_{10(c)} \ge 200$), by-pass $1{,}7\text{ bar}$ e indicador de saturação $1{,}2\text{ bar}$; respiro anti-poeira $3\text{ a }10\ \mu\text{m}$.
+- **Caso extremo *stall* travado ($190\text{ bar}$, $13{,}22\text{ kW}$ no alívio):** o óleo aquece de $55$ a $65\ ^\circ\text{C}$ em $169\text{ s}$ ($2{,}8\text{ min}$), ponto em que o sensor **`TT1` (`Hydac ETS 386`)** desenergiza a `PVPX` e protege o sistema.
+- **Filtragem obrigatória pelo atuador PVE (Cat. PVE p. 32 — ISO 4406 $\le 18/16/13$):** filtro de retorno **`MP Filtri MPF 100 2 A G2 A10 H B P01`** ($80\text{ L/min} \ge 2 Q_P$, $10\ \mu\text{m}$ absoluto $\beta_{10(c)} \ge 200$, by-pass $1{,}7\text{ bar}$, indicador $1{,}2\text{ bar}$) + tela sucção `90 µm` (`MP Filtri STR 100 3 S G1 M90`) + respiro `3–10 µm`.
 
 ![Velocidades nas Mangueiras e Equilíbrio Térmico](./images/05_mangueiras_equilibrio_termico.png)
 
 ---
 
-### Folha 9 — Sensibilidade paramétrica (deslocamento do motor e pressão)
-
-Avalia como a velocidade na ponta do dente, o torque no tambor e a demanda no motor térmico respondem à troca do deslocamento comercial do motor ($10\text{ a }22\text{ cm}^3$) ou à pressão de trabalho ($120\text{ a }195\text{ bar}$):
+### Folha 9 — Sensibilidade paramétrica (motor e pressão)
 
 ![Sensibilidade ao Motor e à Pressão](./images/06_sensibilidade_motor_pressao.png)
 
 ---
 
-### Folha 10 — Verificações e conferência do modelo (**31/31 OK**)
+### Folha 10 — Verificações (CA-01 a CA-14) e conferência do modelo (**37/37 OK**)
 
-Além dos 13 critérios de projeto, o modelo é conferido por três caminhos físicos independentes: conservação de energia nos 5 casos ($\Sigma\Phi = \Phi$), fórmula exata de Hagen-Poiseuille contra Darcy-Weisbach e teorema trabalho-energia na partida ($T\cdot\theta = E_k$).
-
-| Verificação de projeto (CHK_DET) | Obtido | Referência | Unidade | Situação |
+| Verificação de projeto (CHK_DET — CA-01 a CA-13) | Obtido | Referência | Unidade | Situação |
 |---|---:|:---:|:---:|:---:|
-| Vazão na faixa da classe (25–40 L/min) | 35,35 | 25 a 40 | L/min | **OK** |
-| Potência no motor térmico contínuo (175 bar) | 12,43 | ≤ 14,58 | kW | **OK** |
-| Potência no motor térmico no alívio (195 bar) | 13,85 | ≤ 14,58 | kW | **OK** |
-| Velocidade na ponta do dente (35–45 m/s) | 41,5 | 35 a 45 | m/s | **OK** |
-| Rotação do motor 7.0 dentro do catálogo | 2323,0 | ≤ 3500 | rpm | **OK** |
-| Polia motora ≥ diâmetro mínimo perfil B | 140,0 | ≥ 125 | mm | **OK** |
-| Alívio de choque ≤ pressão de pico do motor | 205,0 | ≤ 250 | bar | **OK** |
-| Velocidade na sucção ≤ 1,2 m/s | 0,742 | ≤ 1,20 | m/s | **OK** |
-| Velocidade na pressão ≤ 5,0 m/s | 2,967 | ≤ 5,00 | m/s | **OK** |
-| Velocidade no retorno ≤ 2,5 m/s | 1,912 | ≤ 2,50 | m/s | **OK** |
-| Contrapressão no dreno L ≤ 2,0 bar | 0,19 | ≤ 2,0 | bar | **OK** |
-| Temperatura de equilíbrio ≤ 60 °C (@ 35 °C) | 54,3 | ≤ 60 | °C | **OK** |
-| Filtro de retorno ≥ 2 × vazão da bomba | 80,0 | ≥ 70,7 | L/min | **OK** |
+| CA-01 · Velocidade na ponta do dente (35–45 m/s) | 39,51 | 35 a 45 | m/s | **OK** |
+| CA-02 · Vazão real da bomba na classe (25–40 L/min) | 35,35 | 25 a 40 | L/min | **OK** |
+| CA-03a · Potência motor térmico contínuo (170 bar ≤ 90%) | 12,07 | ≤ 13,31 | kW | **OK** |
+| CA-03b · Potência motor térmico abertura plena PVP (200 bar) | 14,2 | ≤ 14,79 | kW | **OK** |
+| CA-04 · PVG 32 + PVE: porta T ≤ 25 bar e piloto 10–15 bar | 3,48 | ≤ 25,0 | bar | **OK** |
+| CA-05 · Rampa de partida ≥ 1,2× t_part,mín e p ≤ alívio | 5,0 | ≥ 4,69 | s | **OK** |
+| CA-06 · Anti-cavitação parada ≥ 0,80 bar abs e escada coerente | 0,89 | ≥ 0,80 | bar abs | **OK** |
+| CA-07 · Temperatura de equilíbrio c/ poeira 1,25× ≤ 60 °C | 54,8 | ≤ 60 | °C | **OK** |
+| CA-08a · Velocidade na sucção ≤ 1,20 m/s | 0,742 | ≤ 1,20 | m/s | **OK** |
+| CA-08b · Velocidade na pressão ≤ 5,00 m/s | 2,967 | ≤ 5,00 | m/s | **OK** |
+| CA-08c · Velocidade no retorno ≤ 2,50 m/s | 1,92 | ≤ 2,50 | m/s | **OK** |
+| CA-08d · Velocidade no dreno L ≤ 1,00 m/s | 0,633 | ≤ 1,00 | m/s | **OK** |
+| CA-09 · Sucção bomba partida a frio (10 °C, 230 cSt) ≥ 0,80 | 0,882 | ≥ 0,800 | bar abs | **OK** |
+| CA-10 · Contrapressão dreno L (quente e frio 10 °C) ≤ 2,0 bar | 1,878 | ≤ 2,0 | bar | **OK** |
+| CA-11 · Filtro retorno ≥ 2×Q_P (ISO 4406 18/16/13 p/ PVE) | 80,0 | ≥ 70,7 | L/min | **OK** |
+| CA-12 · Rotação motor em vazio (3.600 rpm) ≤ limite catálogo | 2348,0 | ≤ 3500 | rpm | **OK** |
+| CA-13 · Polia motora ≥ 125 mm e F_r pico ≤ mancal outboard | 742,0 | ≤ 2500 | N | **OK** |
 
 | Conferência independente (CONF) | Obtido | Referência | Unidade | Situação |
 |---|---:|:---:|:---:|:---:|
+| Balanço de energia (standby neutro): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Balanço de energia (vazio): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Balanço de energia (corte medio): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Balanço de energia (corte continuo): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Balanço de energia (pico alivio): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Balanço de energia (partida inercial): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
+| Balanço de energia (stall continuo): ΣΦ − Φ | 0,0 | < 1e-4 | kW | **OK** |
 | Hagen-Poiseuille × Darcy-Weisbach (pressão) | 0,0 | < 0,005 | bar | **OK** |
 | Trabalho-energia na partida (T·θ × E_k) | 0,0 | < 1e-4 | kJ | **OK** |
 
 ### Pendências e valores a confirmar
 
-- Confirmar a curva de potência líquida contínua do motor a combustão de 23 hp a 3.400 rpm (catálogo do fornecedor escolhido).
-- Confirmar mancal frontal reforçado (outboard bearing) no motor de engrenagens 14 cm³ para F_r = 715 N contínuos, ou prever mancal de apoio no eixo extensor.
-- Confirmar no catálogo do trocador ar-óleo 12/24 V escolhido a dissipação específica real P_01 ≥ 0,185 kW/K e a corrente elétrica do ventilador.
-- Conferir massa e inércia polar exatas do tambor diretamente nas propriedades de massa da montagem CAD final (J = 0,607 kg·m² estimado pelas cotas V4).
-- Medir em bancada: pressão de giro em vazio, tempo real de parada em roda-livre, contrapressão no dreno L (< 1,5 bar) e temperatura de equilíbrio após 30 min.
+- Tensão de bordo confirmada em 12 VDC (PVPX 157B4236 e ventilador ASA0177AD01 18,6 A): confirmar capacidade do estator/alternador do motor B&S 24,0 HP frente aos 18,6 A contínuos do trocador.
+- Curva Briggs & Stratton 24,0 HP confirmada (17,40 kW brutos @ 3.400 rpm → 14,79 kW contínuos); confirmar curva líquida SAE J1349 após instalação de filtro de ar e escapamento.
+- Confirmar datasheet final do motor de engrenagens 14 cm³ (Casappa PLM20.14 / Rexroth AZMF-1X-014) com mancal frontal reforçado (outboard bearing) para F_r = 657 N contínuos / 743 N pico.
+- Confirmar curva exata P_01(Q) do trocador ASA0177AD01 (12 VDC) em 35 L/min com o representante ASA Hydraulik.
+- Validar em bancada: pressão de giro em vazio, pressão piloto no PVP (10–15 bar), tempo real de roda-livre, contrapressão do dreno L (< 1,5 bar) e temperatura de equilíbrio após 30 min.
 
 ---
 

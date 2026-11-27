@@ -66,12 +66,12 @@ ln((XP, 17.0), (XP, 28.0))
 filtro_simb(XP, 32.0, s=4.0, vert=True)
 ln((XP, 36.0), (XP, YPB - 7.5))
 item(XP - 7.5, 32.0, "1.4", ha="right")
-txt(XP - 7.5, 28.5, "tela 125 µm", fontsize=4.4, ha="right")
+txt(XP - 7.5, 28.5, "tela 90 µm (M90)", fontsize=4.4, ha="right")
 
 # motor a combustão 2.0 + acoplamento 2.1
 caixa(16, YPB - 7.5, 26, 15, lw=LW * 0.8)
 txt(29, YPB + 2.5, "M", fontsize=9.5, fontweight="bold")
-txt(29, YPB - 3.3, "motor %s hp · %s rpm" % (_f(mc["P_bruta_hp"]), _f(mc["n_rpm"])), fontsize=4.3)
+txt(29, YPB - 3.3, "B&S %s hp · %s rpm" % (_f(mc["P_bruta_hp"]), _f(mc["n_rpm"])), fontsize=4.3)
 item(29, YPB + 10.5, "2.0")
 ln((42, YPB), (XP - 7.5, YPB), lw=LW * 1.6)
 ax.add_patch(Circle((54, YPB), 1.6, fc="white", ec=K, lw=LS_, zorder=5))
@@ -92,7 +92,7 @@ ln((XP, YP0), (104.0, YP0))
 alivio(104.0, YP0, 104.0, 58.0, ajuste="", lado=1)
 ln((104.0, 58.0), (104.0, 18.0))
 item(97.5, 71.0, "4.0", ha="right")
-txt(114.0, 68.0, "%s bar" % _f(aj["alivio_principal"]), fontsize=4.8, ha="left")
+txt(114.0, 68.0, "%s bar (PVP 157B5012)\nabert. plena 200 bar" % _f(aj["alivio_principal"]), fontsize=4.1, ha="left")
 tomada(XP, 96.0, "M1", lado=-1)
 txt(XP - 13.0, 96.0, "0–250 bar", fontsize=4.3, ha="right")
 
@@ -105,10 +105,22 @@ XC_V = 114.0
 YV = 138.0
 DXP = 4.6
 
-# envoltória do comando 5.0
-caixa(60.0, 118.0, 114.0, 56.0, lw=0.7, ls=ENV, fc=None, z=1)
-item(63.0, 170.5, "5.0", ha="left")
-txt(63.0, 165.5, "comando 4/3 centro motor\nproporcional (Danfoss PVG 32)", fontsize=4.7, ha="left", va="top", style="italic")
+# envoltória do comando 5.0 (Danfoss PVG 32: PVP + PVPX 5.2 + PVB + 2×PVLP 5.5 + PVEH)
+caixa(58.0, 114.0, 128.0, 62.0, lw=0.7, ls=ENV, fc=None, z=1)
+item(60.5, 172.5, "5.0", ha="left")
+txt(60.5, 168.0, "Danfoss PVG 32 (Conceito B2 · 12 VDC)\nPVP 157B5012 · PVB 157B6238\nPVBS 157B7123 · PVS 157B2000", fontsize=4.1, ha="left", va="top", style="italic")
+# 5.2 PVPX (solenoide NO descarga LS -> T dentro do PVP)
+caixa(154.0, 120.0, 26.0, 11.0, lw=LS_, fc="white", z=4)
+txt(167.0, 127.2, "PVPX (NO 12V)", fontsize=3.9, fontweight="bold")
+txt(167.0, 122.8, "157B4236 · LS→T", fontsize=3.7)
+item(154.0, 134.0, "5.2", ha="left")
+pil((154.0, 125.5), (144.0, 125.5))
+# 5.5 PVLP (2x choque/sucção backup 230 bar nas portas A/B do PVB)
+caixa(154.0, 156.0, 26.0, 11.0, lw=LS_, fc="white", z=4)
+txt(167.0, 163.2, "2× PVLP 230 bar", fontsize=3.9, fontweight="bold")
+txt(167.0, 158.8, "157B2230 (A/B)", fontsize=3.7)
+item(154.0, 170.0, "5.5", ha="left")
+pil((154.0, 161.5), (144.0, 161.5))
 
 # 3 quadrados da 4/3 (esquerda = avanço P→A, B→T; centro = neutro P bloq., A,B→T; direita = reverso P→B, A→T)
 x0 = XC_V - 1.5 * S
@@ -139,7 +151,7 @@ seta(*pr["A"], *pr["T"], cab=1.5)
 mola(x0, YV + S * 0.72, x0 - 5.0, YV + S * 0.72, n=3, amp=0.9)
 solenoide(x0 - 11.5, YV + 2.2, 6.5, 5.2, prop=True)
 ln((x0, YV + 4.8), (x0 - 5.0, YV + 4.8), lw=LS_)
-txt(x0 - 8.2, YV - 2.6, "Y1 (prop.)", fontsize=4.6)
+txt(x0 - 8.2, YV - 2.6, "PVEH 157B4092", fontsize=4.3)
 mola(x0 + 3 * S, YV + S * 0.50, x0 + 3 * S + 5.5, YV + S * 0.50, n=3, amp=0.9)
 # barras paralelas de proporcionalidade (ISO 1219-1)
 ln((x0, YV + S + 1.5), (x0 + 3 * S, YV + S + 1.5), lw=LS_)
@@ -181,7 +193,7 @@ ln((106.0, YAC), (XA, YAC))
 ponto(XA, YAC)
 ponto(XB, YAC)
 item(116.0, YAC - 4.8, "6.1")
-txt(116.0, YAC - 8.2, "anti-cavitação B→A · %s bar" % _f(aj["anticavitacao"], 1), fontsize=4.5)
+txt(116.0, YAC - 8.2, "anti-cavitação B→A · %s bar (CXFA-XBN)" % _f(aj["anticavitacao"], 2), fontsize=4.5)
 
 # 6.2 alívio de choque cross-port (A -> B, 205 bar)
 YCH = 221.0
@@ -244,7 +256,7 @@ ax.add_patch(Circle((XR - 13.0, 84.0), 3.2, fc="white", ec=K, lw=LS_, zorder=5))
 txt(XR - 13.0, 84.0, "M", fontsize=5.0, fontweight="bold")
 ln((XR - 9.8, 84.0), (XR - 5.5, 84.0), lw=LS_)
 item(XR - 19.0, 86.0, "8.0", ha="right")
-txt(XR - 19.0, 80.5, "trocador ar-óleo\n≥ %s kW/K · 12/24V" % _f(te["P01_spec"], 3), fontsize=4.4, ha="right")
+txt(XR - 19.0, 80.5, "trocador ASA 0177 (12V)\n0,280 kW/K (≥ %s)" % _f(te["P01_spec"], 3), fontsize=4.4, ha="right")
 
 # by-pass 8.1 (3,0 bar) em paralelo à direita do trocador
 ln((XR, 93.0), (XR + 14.0, 93.0), (XR + 14.0, 86.5))
@@ -276,7 +288,7 @@ item(XR - 16.0, 52.0, "9.0", ha="right")
 txt(XR - 16.0, 46.5, "filtro 10 µm (β≥200)\nby-pass %s bar" % _f(fi["bypass"], 1), fontsize=4.4, ha="right")
 
 # =====================================================================================================================
-# 6. Coluna da direita: Lista de componentes, Legenda, Pendências e Carimbo
+# 6. Coluna da direita: Lista de componentes, Legenda, Pendências e Carimbo (idêntico ao padrão LS)
 # =====================================================================================================================
 CX0, CX1 = 300.0, 413.0
 comp = componentes(R)
@@ -312,18 +324,17 @@ for k, (estilo, t_) in enumerate([("trab", "linha de trabalho (pressão, retorno
         ln((CX0 + 3, yy), (CX0 + 16, yy), lw=0.6, ls=ENV)
     txt(CX0 + 19, yy, t_, fontsize=4.8, ha="left")
 txt(CX0 + 3, YL0 - 22.0,
-    "Y1 proporcional (rampa de partida 4 s). Sem energia: carretel no centro motor\n"
-    "(A, B → T); rolo desacelera em roda-livre pela retenção 6.1 sem cavitação.\n"
-    "Dreno L (3/8\") liga direto ao tanque, isolado da contrapressão do retorno.",
-    fontsize=4.4, ha="left", va="top")
+    "PVEH 157B4092 IP67 (rampa 5 s; erro ativo 500 ms) + PVPX 157B4236 NO (emergência).\n"
+    "Carretel aberto PVG 32 é estrangulado (~110 bar @ 35 L/min): parada livre garantida\n"
+    "pela retenção Sun CXFA-XBN (6.1, 0,07 bar) no motor. Dreno L (3/8\") direto ao tanque.",
+    fontsize=4.2, ha="left", va="top")
 
 caixa(CX0, 50.0, CX1 - CX0, 35.0, lw=0.6, fc=None)
 txt(CX0 + 2, 81.5, "Pendências do projeto", fontsize=6.0, fontweight="bold", ha="left", color=VERM)
 pend = (
-    "Confirmar em catálogo: curva de potência líquida contínua do motor 23 hp a %s rpm; "
-    "mancal frontal reforçado (outboard bearing) no motor 7.0 para F_r = %s N (ou mancal de apoio no eixo); "
-    "curva P_01 real do trocador ar-óleo (pedido ≥ %s kW/K); e massa/inércia reais do tambor no CAD final "
-    "(J = %s kg·m² estimado analiticamente). Validar T_óleo e contrapressão do dreno L (< %s bar) em bancada."
+    "Confirmar: curva líquida SAE J1349 do B&S 24,0 HP @ %s rpm; mancal frontal reforçado (outboard bearing) "
+    "no motor 7.0 para F_r = %s N; capacidade do estator 12 VDC p/ 18,6 A do trocador ASA0177AD01 (≥ %s kW/K); "
+    "massa/inércia no CAD final (J = %s kg·m²). Validar T_óleo e dreno L (< %s bar) em bancada."
     % (_f(mc["n_rpm"]), _f(tr["F_radial_cont"]), _f(te["P01_spec"], 3), _f(ro["J_kgm2"], 3), _f(aj["dreno_max"], 1))
 )
 for k, l_ in enumerate(textwrap.wrap(pend, 64)):
@@ -331,8 +342,8 @@ for k, l_ in enumerate(textwrap.wrap(pend, 64)):
 
 caixa(CX0, 8.0, CX1 - CX0, 39.0, lw=0.9, fc=None)
 txt((CX0 + CX1) / 2, 41.5, "Desbastador florestal de tambor 70 cm", fontsize=7.5, fontweight="bold")
-txt((CX0 + CX1) / 2, 36.2, "Unidade 23 hp · bomba %s cm³ · motor %s cm³ · manifold anti-cavitação"
-    % (_f(b["VD"], 1), _f(m["VD"], 1)), fontsize=5.3)
+txt((CX0 + CX1) / 2, 36.2, "Unidade B&S 24 hp (12 VDC) · bomba %s cm³ · motor %s cm³ · PVG 32"
+    % (_f(b["VD"], 1), _f(m["VD"], 1)), fontsize=5.1)
 ln((CX0, 32.5), (CX1, 32.5), lw=0.5)
 campos = [("Documento", "Esquema hidráulico — Desbastador 70 cm"), ("Símbolos", "ISO 1219-1"),
           ("Revisão", R["revisao"]), ("Projeto", "Fabrício Martins"),

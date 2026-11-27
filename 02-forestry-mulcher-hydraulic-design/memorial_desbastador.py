@@ -1,6 +1,6 @@
 """Memorial de cálculo do sistema hidráulico do desbastador florestal 70 cm, em Word.
 
-Formato idêntico ao padrão das Folhas de Cálculo: capa, sumário, esquema ISO 1219-1,
+Formato idêntico ao padrão das Folhas de Cálculo (Projeto hidraulico LS): capa, sumário, esquema ISO 1219-1,
 "Como usar", sequência de cálculo, resumo, Folhas 0 a 10 com equações nativas OMML numeradas [n.m] e folhas de
 resultados com a coluna Origem, seguidas de pendências, limitações, referências e Anexo A (lista de componentes).
 
@@ -34,11 +34,13 @@ MARCA = {
     "req.": "[req.]",
 }
 CASOS_ORD = [
+    ("standby neutro", "Standby PVG"),
     ("vazio", "Em vazio"),
     ("corte medio", "Corte médio"),
     ("corte continuo", "Corte contínuo"),
-    ("pico alivio", "Pico alívio"),
+    ("pico alivio", "Alívio 190"),
     ("partida inercial", "Partida"),
+    ("stall continuo", "Stall 190"),
 ]
 
 # paleta sóbria de engenharia (idêntica ao padrão do usuário)
@@ -140,9 +142,12 @@ def _fig_escada():
         ("Limite dreno carcaça L", AJ["dreno_max"]),
         ("By-pass trocador 8.1", AJ["bypass_cooler"]),
         ("Pressão nominal de corte", BOMBA["p_trab_bar"]),
-        ("Alívio principal 4.0", AJ["alivio_principal"]),
-        ("Choque cross-port 6.2", AJ["choque_cross"]),
+        ("Alívio PVP 4.0 (início)", AJ["alivio_principal"]),
+        ("Alívio PVP (abertura plena)", AJ["alivio_plena"]),
+        ("Choque cross-port 6.2 (RPEC)", AJ["choque_cross"]),
+        ("Backup PVLP 5.5 (157B2230)", AJ["pvlp_backup"]),
         ("Limite pico motor 7.0", MOTOR_HID["p_pico_bar"]),
+        ("Limite PVG 32 (PVS)", PVG32["p_lim_PVS_bar"]),
     ]
     itens = sorted(itens, key=lambda x: x[1])
     fig, ax = plt.subplots(figsize=(8.0, 3.4))
@@ -372,12 +377,12 @@ def _sequencia(Rp):
     Rp.h2("Encadeamento")
     Rp.lista([
         "Geometria do tambor no CAD → massa rotativa e momento de inércia polar J (Folha 1).",
-        "Motor a combustão 23 hp + bomba 11,3 cm³ → vazão real, potência hidráulica e reserva de torque (Folha 2).",
+        "Motor a combustão 24,0 hp (B&S) + bomba 11,3 cm³ → vazão real, potência hidráulica e reserva de torque (Folha 2).",
         "Comparação do orbital OMS 80 (CAD antigo) com motor de alta rotação 14 cm³ → velocidade de ponta e energia cinética (Folha 3).",
         "Polias Ø140 → Ø160 mm → força tangencial, carga radial no eixo do motor e verificação de norma das correias (Folha 4).",
         "Inércia J + energia cinética → manifold anti-cavitação e choque cross-port, tempos de partida/parada e escada de pressões (Folha 5).",
         "Vazão real + fluido ISO VG 46 → bitolas das 4 mangueiras, velocidades e perdas por Darcy-Weisbach (Folha 6).",
-        "Perdas + rendimentos nos 5 casos de operação → potência útil no rolo e decomposição do calor gerado (Folha 7).",
+        "Perdas + rendimentos nos 7 casos de operação → potência útil no rolo e decomposição do calor gerado (Folha 7).",
         "Calor contínuo → trocador ar-óleo, equilíbrio térmico, volume do reservatório e filtragem ISO 4406 (Folha 8).",
         "Sensibilidade paramétrica (Folha 9) → verificações de projeto e conferência independente do modelo (Folha 10).",
     ])
@@ -390,7 +395,7 @@ def _resumo(Rp):
         "massa rotativa de %s kg e inércia polar J = %s kg·m². Unidade de potência com motor a combustão de %s hp (%s kW "
         "contínuos a %s rpm) acoplado direto (i = 1,00) a uma bomba de engrenagens Grupo 2 de %s cm³/rev (%s L/min reais). "
         "Comando proporcional 4/3 de centro motor (Danfoss PVG 32) alimenta o motor de engrenagens de %s cm³/rev (dreno "
-        "externo L direto ao tanque) com manifold de proteção anti-cavitação (0,5 bar) e choque (205 bar) junto ao motor. "
+        "externo L direto ao tanque) com manifold de proteção anti-cavitação (0,07 bar) e choque (215 bar) junto ao motor. "
         "Transmissão redutora por correias Ø%s → Ø%s mm (i = %s) entrega %s rpm no tambor (v_ponta = %s m/s, E_k = %s kJ)."
         % (f(ROTOR["D_corte_mm"], 0), f(M_ROTOR, 1), f(J_ROTOR, 4), f(MOTOR_COMB["P_bruta_hp"], 0), f(P_cont, 2),
            f(MOTOR_COMB["n_rpm"], 0), f(BOMBA["VD_cm3"], 1), f(Q_P, 2), f(MOTOR_HID["VD_cm3"], 0),
@@ -404,7 +409,7 @@ def _resumo(Rp):
         "ok" if n_ok == n else "nok",
     )
     lin = [
-        ["Classe de unidade de potência", "15–23 hp · 25–40 L/min @ 160–180 bar",
+        ["Classe de unidade de potência", "15–24,0 hp (B&S) · 25–40 L/min @ 160–180 bar",
          "%s hp · %s L/min @ %s bar contínuos" % (f(MOTOR_COMB["P_bruta_hp"], 0), f(Q_P, 1), f(BOMBA["p_trab_bar"], 0)), "2"],
         ["Reserva do motor térmico", "P_eixo ≤ %s kW contínuos" % f(P_cont, 2),
          "%s kW contínuos (%s %% de reserva); %s kW no alívio" % (f(RES["corte continuo"]["P_motor"], 2), f(reserva_pct, 1), f(RES["pico alivio"]["P_motor"], 2)), "2, 7"],
@@ -413,11 +418,11 @@ def _resumo(Rp):
         ["Polia mínima (correia B/BX)", "Ø ≥ 125 mm",
          "Ø%s → Ø%s mm (substitui Ø160→Ø80 do CAD antigo)" % (f(TRANS["D_motora_mm"], 0), f(TRANS["D_movida_mm"], 0)), "4"],
         ["Proteção inercial e dreno", "Roda-livre sem cavitar; p_dreno ≤ 2,0 bar",
-         "Retenção B→A 0,5 bar + choque 205 bar; dreno %s bar" % f(dp_dreno, 2), "5, 6"],
+         "Retenção B→A 0,07 bar + choque 215 bar (Sun RPEC) + backup PVLP 230 bar; dreno %s bar" % f(dp_dreno, 2), "5, 6"],
         ["Velocidades nas linhas", "Suc ≤ 1,2; P ≤ 5,0; T ≤ 2,5; L ≤ 1,0 m/s",
          "Suc %s; P %s; T %s; L %s m/s" % tuple(f(l["v_ms"], 2) for l in LINHAS_RES), "6"],
         ["Regime térmico (T_amb 35 °C)", "T_óleo ≤ 60 °C contínuo",
-         "Trocador ≥ %s kW (%s W/K); T_eq ≈ %s °C com 195 W/K" % (f(Q_cooler_spec, 2), f(P01_spec * 1000, 0), f(T_eq_cat, 1)), "8"],
+         "Trocador ≥ %s kW (%s W/K); T_eq ≈ %s °C com 280 W/K (ASA 0177 12V)" % (f(Q_cooler_spec, 2), f(P01_spec * 1000, 0), f(T_eq_cat, 1)), "8"],
     ]
     Rp.tabela(["Requisito", "Exigido", "Obtido", "Folha"], lin, [4.2, 4.8, 6.8, 1.2],
               legenda="Atendimento aos requisitos de projeto", status=False)
@@ -435,7 +440,7 @@ def _resumo(Rp):
 
 GRUPOS = [
     ("Tambor de corte (CAD V4)", ("ROTOR",)),
-    ("Motor a combustão e bomba", ("MOTOR_COMB", "BOMBA")),
+    ("Motor a combustão e bomba", ("MOTOR_COMB", "BOMBA", "PVG32")),
     ("Motor hidráulico e transmissão por correias", ("MOTOR_HID", "TRANS")),
     ("Fluido, perdas singulares e linhas", ("FLUIDO", "PERDAS_COMP")),
     ("Térmica, reservatório e filtragem", ("TERMICO", "FILTRO")),
@@ -532,25 +537,31 @@ def _folha2(Rp):
         ("Potência bruta do motor a combustão", _s("P_E,bruta"), [MOTOR_COMB["P_bruta_kW"]], "kW", "[usuário]"),
         ("Potência contínua disponível", _s("P_E,cont"), [P_cont], "kW", e1),
         ("Vazão real da bomba", _s("Q_P"), [Q_P], "L/min", e2),
-        ("Potência hidráulica nominal (175 bar)", _s("P_hid"), [P_hid_nom], "kW", e3),
-        ("Potência no eixo da bomba (175 bar)", _s("P_eixo"), [P_eixo_nom], "kW", e3),
-        ("Potência pedida ao motor térmico (175 bar)", _s("P_E"), [P_mot_nom], "kW", e3),
-        ("Reserva de potência contínua (175 bar)", None, [reserva_pct], "%", "(1 − P_E / P_E,cont)"),
-        ("Potência pedida ao motor térmico no alívio (195 bar)", _s("P_E,pico"), [RES["pico alivio"]["P_motor"]], "kW", e3),
+        ("Vazão piloto consumida no PVG 32 (PVP + PVEH)", _s("Q_pil"), [Q_pil_tot], "L/min", "[cat]"),
+        ("Vazão útil efetiva entregue ao motor", _s("Q_mot"), [Q_mot], "L/min", "Q_P − Q_pil"),
+        ("Potência hidráulica nominal (170 bar)", _s("P_hid"), [P_hid_nom], "kW", e3),
+        ("Potência no eixo da bomba (170 bar)", _s("P_eixo"), [P_eixo_nom], "kW", e3),
+        ("Potência pedida ao motor térmico (170 bar)", _s("P_E"), [P_mot_nom], "kW", e3),
+        ("Reserva de potência contínua (170 bar)", None, [reserva_pct], "%", "(1 − P_E / P_E,cont)"),
+        ("Potência no motor térmico — alívio início (190 bar)", _s("P_E,aliv"), [P_mot_aliv], "kW", e3),
+        ("Potência no motor térmico — abertura plena PVP (200 bar)", _s("P_E,plena"), [P_mot_plena], "kW", e3),
     ])
+    Rp.nota("Decisão de projeto (Rev. 2): reduziu-se a pressão contínua para 170 bar e o alívio PVP para 190 bar (+11,8 %) "
+            "porque o catálogo Danfoss PVG 32 (p. 36, gráf. 157-83.10) mostra sobrepressão de +10 bar em abertura plena a "
+            "35 L/min (200 bar). Com 190/200 bar, a demanda máxima fica em 14,20 kW ≤ 14,79 kW, evitando stall do motor Briggs & Stratton 24,0 HP (14,79 kW contínuos @ 3.400 rpm).", "ok")
 
 
 def _folha3(Rp):
     Rp.folha(3, "Motor de corte e comparação de arquiteturas", "Motor de corte",
              "Vacca & Franzoni (2021): Eqs. 6.10b, 6.11b, 6.41 e 6.43 · Notebook: Seção 4",
-             "Na faixa de 35,4 L/min @ 175 bar, o motor orbital OMS 80 do CAD antigo (com multiplicação 2:1 por polias Ø160→Ø80) "
-             "gira o tambor a apenas 808 rpm (16,5 m/s), menos da metade da velocidade de corte florestal (35–45 m/s). "
+             "Na faixa de 33,65 L/min úteis @ 170 bar (descontados 1,70 L/min de óleo piloto do PVG 32), o motor orbital OMS 80 do CAD antigo (com multiplicação 2:1 por polias Ø160→Ø80) "
+             "gira o tambor a apenas 808 rpm (16,5 m/s, Cat. Hybel p. 32), menos da metade da velocidade de corte florestal (35–45 m/s). "
              "Compara-se o orbital original com motores de alta rotação de 14 cm³/rev acoplados a polias redutoras Ø140→Ø160 mm.")
     _fig_recorte(Rp, "corte", "Manifold de proteção 6.0 (6.1/6.2), motor 7.0 com dreno L, polias 7.1 e tambor 7.2")
     Rp.equacoes()
     e1 = Rp.equacao(
         "Rotação do motor, rotação do tambor e velocidade na ponta do dente",
-        [[_s("n_m"), "=", frac(["1000", _s("Q_P"), _s("η_v,m")], _s("V_D,m")), ",", "  ",
+        [[_s("n_m"), "=", frac(["1000", _s("Q_mot"), _s("η_v,m")], _s("V_D,m")), ",", "  ",
           _s("n_rolo"), "=", frac(_s("n_m"), "i"), ",", "  ",
           _s("v_ponta"), "=", frac(["π", _s("D_corte"), _s("n_rolo")], "60")]],
         legenda=[(_s("V_D,m"), "deslocamento do motor hidráulico", "cm³/rev"),
@@ -582,9 +593,10 @@ def _folha3(Rp):
          ("Potência útil no tambor", _s("P_rolo"), [a["P_rolo"] for a in ARQS], "kW", e2),
          ("Rendimento global (P_rolo / P_eixo)", _s("η_glob"), [a["eta_glob_pct"] for a in ARQS], "%", e2),
          ("Calor rejeitado ao óleo", "Φ", [a["calor"] for a in ARQS], "kW", "[7.2]")],
-        titulo="Folha de resultados — comparação de arquiteturas (@ 35,4 L/min, 175 bar)",
+        titulo="Folha de resultados — comparação de arquiteturas (@ 33,65 L/min úteis, 170 bar)",
     )
     Rp.figura(_fig_arquiteturas(), "Comparação quantitativa das três arquiteturas de motor e polias", largura_cm=16.5)
+    Rp.nota("Decisão de projeto (Rev. 2): pelo catálogo Hybel (p. 32), o H-OMS 80 (80,5 cm³/rot, máx. 810 rpm) entrega apenas 16,5 m/s na ponta do dente. O motor de engrenagens Gr. 2 de 14 cm³ (Casappa PLM20.14 / Rexroth AZMF-014) atinge 39,5 m/s mesmo descontando 1,7 L/min de óleo piloto do PVG 32, com custo muito inferior ao circuito fechado hidrostático.", "ok")
 
 
 def _folha4(Rp):
@@ -592,7 +604,7 @@ def _folha4(Rp):
              "Budynas & Nisbett — Shigley 10ª ed., Cap. 17 · Notebook: Seção 5",
              "A troca das polias multiplicadoras Ø160→Ø80 mm (que violavam o diâmetro mínimo de 125 mm da correia perfil B) "
              "pelas polias redutoras Ø140→Ø160 mm resolve a fadiga por flexão da correia e ajusta a rotação do tambor para "
-             "2.032 rpm. Calcula-se a carga radial imposta ao eixo do motor hidráulico.")
+             "1.935 rpm (39,5 m/s na ponta). Calcula-se a carga radial imposta ao eixo do motor hidráulico.")
     Rp.equacoes()
     e1 = Rp.equacao(
         "Velocidade da correia e força tangencial",
@@ -609,7 +621,7 @@ def _folha4(Rp):
         texto="Com k_T = 5 (prática de projeto para correias em V bem tensionadas), F_r = 1,5 · F_t.",
         tipo="COMPLEMENTAR", fonte="Shigley 10ª ed., §17-2",
     )
-    Rp.resultados(["Contínuo (175 bar)", "Pico (195 bar)"], [
+    Rp.resultados(["Contínuo (170 bar)", "Alívio (190 bar)"], [
         ("Torque no eixo do motor", _s("T_m"), [T_m_cont, T_m_pico], "N·m", "[3.2]"),
         ("Velocidade linear da correia", _s("v_c"), [v_correia, v_correia], "m/s", e1),
         ("Força tangencial na polia motora", _s("F_t"), [F_t_cont, F_t_pico], "N", e1),
@@ -632,46 +644,65 @@ def _folha5(Rp):
     Rp.equacoes()
     e1 = Rp.equacao(
         "Tempo de partida inercial (torque constante no alívio)",
-        [[_s("t_part"), "=", frac([_s("J_tot"), _s("ω_rolo")], _s("T_rolo,pico"))]],
-        legenda=[(_s("T_rolo,pico"), "torque disponível no tambor com bomba no alívio (195 bar)", "N·m")],
+        [[_s("t_part"), "=", frac([_s("J_tot"), _s("ω_rolo")], [_s("T_rolo,pico"), "−", _s("T_res")])]],
+        legenda=[(_s("T_rolo,pico"), "torque disponível no tambor no alívio (190 bar), subtraído do arrasto T_res = 6,5 N·m", "N·m")],
         texto="Representa o limite inferior físico; a rampa eletrônica do comando proporcional (Y1) estende a aceleração para "
-              "4,0 s para suavizar o tranco mecânico e térmico.",
+              "5,0 s (≥ 1,2 × 3,91 s) para suavizar o tranco mecânico e térmico mesmo sob arrasto total.",
         tipo="COMPLEMENTAR", fonte="Dinâmica de rotação",
     )
     e2 = Rp.equacao(
         "Tempo estimado de parada em roda-livre",
         [[_s("t_roda"), "=", frac([_s("J_tot"), _s("ω_rolo")], _s("T_res"))]],
         legenda=[(_s("T_res"), "torque resistivo em vazio (mancais + ventilação + retenção 6.1)", "N·m")],
-        texto="Na parada em roda-livre o óleo recircula por 6.1 (0,5 bar) sem picos de pressão; a desaceleração é suave "
+        texto="Na parada em roda-livre o óleo recircula por 6.1 (Sun CXFA-XBN, 0,07 bar) sem picos e garantindo p_suc = 0,89 bar abs mesmo com motor desligado (Q_P = 0) de pressão; a desaceleração é suave "
               "(estimativa dependente do torque de arrasto real, a medir em campo).",
         tipo="COMPLEMENTAR", fonte="Dinâmica de rotação",
     )
     Rp.resultados(["Valor"], [
         ("Velocidade angular do tambor", _s("ω_rolo"), [w_rolo], "rad/s", "[3.1]"),
         ("Energia cinética armazenada", _s("E_k"), [E_kin_kJ], "kJ", "[3.2]"),
-        ("Torque de partida no tambor (195 bar)", _s("T_rolo,pico"), [T_rolo_pico], "N·m", "[3.2]"),
+        ("Torque líquido de aceleração (190 bar − T_res)", _s("T_liq"), [T_liq_pico], "N·m", "T_rolo,pico − T_res"),
         ("Tempo mínimo físico de partida", _s("t_part"), [t_partida], "s", e1),
         ("Rampa do comando proporcional Y1", _s("t_rampa"), [DINAMICA["t_rampa_cmd_s"]], "s", "[adotado]"),
         ("Tempo estimado de parada em roda-livre", _s("t_roda"), [t_parada_livre], "s", e2),
     ], titulo="Folha de resultados — dinâmica de partida e parada")
+    from componentes_desbastador import pvg32_modulos
+    Rp.h2("Seleção detalhada do comando Danfoss PVG 32 + PVE Series 4 (Conceito B2)", antes=180)
+    Rp.par("Cada módulo abaixo foi selecionado diretamente dos catálogos Danfoss PVG 32 (520L0344) e PVE Series 4 "
+           "(BC152886484010). Destacam-se quatro decisões críticas: (i) PVP 157B5012 open-centre com cavidade PVPX para "
+           "parada de emergência fail-safe; (ii) PVB 157B6238 com compensador amortecido (rampa independente de carga e "
+           "expansão modular) vs PVB 157B6130; (iii) Carretel D 157B7123 (65 L/min) em vez do C (40 L/min), reduzindo Δp "
+           "B→T de 4,5 para 2,2 bar (Cat. p. 43); e (iv) PVEH 157B4092 (Deutsch IP67, monitoramento ativo em 500 ms) em vez "
+           "do PVEO-R, cuja rampa hidráulica dura apenas 0,35 s e não possui supervisão de falha (Cat. PVE p. 16, 34). "
+           "Como o carretel aberto PVBS é estrangulado (~110 bar @ 35 L/min, Cat. p. 43) e a PVLP perde ~3,5 bar a 4,5 m do "
+           "motor, o manifold local no motor (Sun CXFA-XBN 0,07 bar + Sun RPEC 215 bar) permanece obrigatório.")
+    Rp.tabela(
+        ["Pos.", "Módulo Danfoss", "Código", "Fonte", "Justificativa técnica"],
+        [[m["pos"], m["modulo"], m["codigo"], m["cat"], m["justificativa"]] for m in pvg32_modulos()],
+        [1.1, 4.4, 2.7, 2.6, 6.2], legenda="Configuração de compra do comando proporcional Danfoss PVG 32 + PVE",
+        tam=13, status=False,
+    )
     criterio = [
-        ("Retenção anti-cavitação 6.1 (B→A)", AJ["anticavitacao"], "bar", "baixa perda na roda-livre [adotado]"),
-        ("By-pass do filtro de retorno 9.0", FILTRO["bypass"], "bar", "proteção do elemento [adotado]"),
-        ("Limite de contrapressão no dreno L", AJ["dreno_max"], "bar", "limite de retentor [cat]"),
-        ("By-pass do trocador 8.1", AJ["bypass_cooler"], "bar", "proteção na partida a frio [adotado]"),
-        ("Pressão nominal de corte contínuo", BOMBA["p_trab_bar"], "bar", "[usuário]"),
-        ("Alívio principal 4.0", AJ["alivio_principal"], "bar", "p_trab + 20 bar"),
-        ("Alívio de choque cross-port 6.2", AJ["choque_cross"], "bar", "alívio + 10 bar; ≤ p_pico motor"),
-        ("Pressão máxima de pico do motor 7.0", MOTOR_HID["p_pico_bar"], "bar", "[cat]"),
+        ("Retenção anti-cavitação 6.1 (Sun CXFA)", AJ["anticavitacao"], "bar", "recirculação local p/ 12,47 kJ (p_suc=0,89 bar abs c/ Q_P=0)"),
+        ("By-pass do filtro de retorno 9.0", FILTRO["bypass"], "bar", "proteção elemento 10 µm abs [cat]"),
+        ("Limite de contrapressão no dreno L", AJ["dreno_max"], "bar", "limite retentor eixo motor [cat]"),
+        ("By-pass do trocador 8.1", AJ["bypass_cooler"], "bar", "proteção colmeia partida a frio [adotado]"),
+        ("Pressão nominal de corte contínuo", BOMBA["p_trab_bar"], "bar", "18,4 % reserva no motor térmico [adotado]"),
+        ("Alívio principal PVP 157B5012 (início)", AJ["alivio_principal"], "bar", "p_trab + 20 bar (+11,8 %)"),
+        ("Alívio principal PVP (abertura plena)", AJ["alivio_plena"], "bar", "+10 bar override @ 35 L/min (Cat. p.36)"),
+        ("Alívio choque cross-port 6.2 (Sun RPEC)", AJ["choque_cross"], "bar", "+15 bar sobre plena PVP; 35 bar abaixo de 250"),
+        ("Backup choque/sucção PVLP (157B2230)", AJ["pvlp_backup"], "bar", "redundância no bloco PVB < 250 bar"),
+        ("Pressão máxima de pico do motor 7.0", MOTOR_HID["p_pico_bar"], "bar", "limite catálogo motor Gr. 2 [cat]"),
+        ("Pressão máxima contínua PVG 32 (PVS)", PVG32["p_lim_PVS_bar"], "bar", "Cat. PVG 32 p. 14 c/ placa PVS 157B2000"),
     ]
-    Rp.resultados(["Valor"], [(n, None, [v], u, c) for n, v, u, c in criterio], titulo="Folha de resultados — escada de pressões")
-    Rp.figura(_fig_escada(), "Escada de pressões do circuito", largura_cm=15.0)
+    Rp.resultados(["Valor"], [(n, None, [v], u, c) for n, v, u, c in criterio], titulo="Folha de resultados — escada de pressões coordenada (Rev. 2)")
+    Rp.figura(_fig_escada(), "Escada de pressões do circuito (incluindo sobrepressão PVP e backup PVLP)", largura_cm=15.0)
 
 
 def _folha6(Rp):
     Rp.folha(6, "Linhas hidráulicas e perdas de carga", "Linhas e perdas",
              "Fox, McDonald & Pritchard 8ª ed., Cap. 8 · Fialho 6ª ed., Cap. 6 · Bosch Rexroth Vol. 3 · Notebook: Seção 7",
-             "Bitolas padronizadas em mangueiras SAE/EN com conexões JIC 37°, verificadas pelos limites de velocidade da "
+             "Bitolas padronizadas em mangueiras SAE/EN com conexões elastoméricas Parker Seal-Lok ORFS / BSPP-ED (ISO 8434-3 / ISO 1179, zero rosca cônica NPT/BSPT), verificadas pelos limites de velocidade da "
              "Bosch Rexroth e perdas calculadas pela equação de Darcy-Weisbach para óleo ISO VG 46 a %s °C (ρ = %s kg/m³, "
              "ν = %s cSt)." % (f(FLUIDO["T_ref_C"], 0), f(FLUIDO["rho_kgm3"], 0), f(FLUIDO["nu_cSt"], 0)))
     Rp.equacoes()
@@ -706,15 +737,24 @@ def _folha6(Rp):
         ("Perda em retorno comando + trocador 8.0 + filtro 9.0", _s("Δp_ret"), [PERDAS_COMP["dp_ret_comp_bar"]], "bar", "[adotado]"),
         ("Contrapressão total na linha de retorno", _s("p_B"), [dp_T_tot], "bar", "soma"),
         ("Perda total no circuito (P + T)", _s("Δp_tot"), [dp_circ_tot], "bar", "Δp_P + p_B"),
-        ("Queda útil no motor (175 bar)", _s("Δp_m"), [dp_m_cont], "bar", "p_P − Δp_tot"),
-        ("Contrapressão na linha de dreno L (3/8\")", _s("p_L"), [dp_dreno], "bar", e2),
-    ], titulo="Folha de resultados — balanço de perdas de carga")
+        ("Queda útil no motor (170 bar)", _s("Δp_m"), [dp_m_cont], "bar", "p_P − Δp_tot"),
+        ("Contrapressão no dreno L — quente (55 °C)", _s("p_L"), [dp_dreno], "bar", e2),
+        ("Contrapressão no dreno L — frio (10 °C, 230 cSt)", _s("p_L,frio"), [dp_dreno_frio], "bar", "λ = 75/Re"),
+        ("Pressão absoluta sucção bomba — frio (10 °C)", _s("p_in,frio"), [p_in_bomba_frio], "bar abs", "≥ 0,80 bar abs"),
+    ], titulo="Folha de resultados — balanço de perdas de carga (quente e partida a frio)")
+    from componentes_desbastador import conexoes_parker
+    Rp.tabela(
+        ["Aplicação", "Código Parker", "Tipo (ORFS / BSPP-ED)", "p din. [bar]", "Qtd"],
+        [[c["local"], c["codigo"], c["tipo"], c["p_din_bar"], c["qtd"]] for c in conexoes_parker()],
+        [5.8, 3.4, 4.8, 1.8, 1.2], legenda="Conexões elastoméricas Parker Seal-Lok e diagnóstico SensoControl (Cat. 4300 p. A15, L5)",
+        tam=13, status=False,
+    )
 
 
 def _folha7(Rp):
     Rp.folha(7, "Casos de operação, balanço de potência e calor", "Casos e calor",
              "Vacca & Franzoni (2021): Eqs. 6.13a e 6.44; §4.3 · Notebook: Seção 8",
-             "Balanço completo de potência e decomposição do calor rejeitado ao óleo nos cinco regimes de operação do "
+             "Balanço completo de potência e decomposição do calor rejeitado ao óleo nos sete regimes de operação (incluindo standby neutro PVG 32 e stall travado a 190 bar) do "
              "desbastador. A soma das parcelas por componente fecha exatamente com Φ = P_eixo − P_eixo,motor (Folha 10).",
              paisagem=True)
     Rp.equacoes()
@@ -731,7 +771,7 @@ def _folha7(Rp):
         "Decomposição do calor por componente",
         [["Φ", "=", _s("Φ_bomba"), "+", _s("Φ_lin"), "+", _s("Φ_val"), "+", _s("Φ_mot"), "+", _s("Φ_ret"), QUEBRA,
           _s("Φ_bomba"), "=", _s("P_eixo"), "−", frac([_s("Q_P"), _s("p_P")], "600"), ",", "  ",
-          _s("Φ_mot"), "=", frac([_s("Q_P"), _s("Δp_m")], "600"), "−", _s("P_m,eixo")]],
+          _s("Φ_mot"), "=", frac([_s("Q_mot"), _s("Δp_m")], "600"), "−", _s("P_m,eixo")]],
         texto="Cada perda de carga Δp rejeita Q·Δp/600 em calor no óleo. A soma fecha com Φ a menos de 10⁻⁶ kW (Folha 10).",
         tipo="COMPLEMENTAR", fonte="Vacca & Franzoni (2021), §4.3",
     )
@@ -760,7 +800,7 @@ def _folha7(Rp):
 def _folha8(Rp):
     Rp.folha(8, "Balanço térmico, trocador, reservatório e filtragem", "Térmica e filtragem",
              "Bosch Rexroth Vol. 3 · ISO 4406 · Notebook: Seção 9",
-             "Em corte contínuo pesado (175 bar), o óleo recebe %s kW de calor. O reservatório móvel de %s L úteis dissipa "
+             "Em corte contínuo pesado (170 bar, com perdas reais PVG 32), o óleo recebe %s kW de calor. O reservatório móvel de %s L úteis dissipa "
              "menos de 10 %% disso por convecção natural, tornando o trocador ar-óleo obrigatório."
              % (f(RES["corte continuo"]["calor"], 2), f(TERMICO["V_tanque_util_L"], 0)))
     _fig_recorte(Rp, "retorno", "Trocador ar-óleo 8.0, by-pass 8.1, filtro de retorno 9.0 e retorno mergulhado em 1.0")
@@ -784,11 +824,13 @@ def _folha8(Rp):
         tipo="COMPLEMENTAR", fonte="Balanço térmico em regime permanente; prática móbil",
     )
     Rp.resultados(["Valor"], [
-        ("Calor contínuo no óleo (175 bar)", "Φ", [RES["corte continuo"]["calor"]], "kW", "[7.1]"),
+        ("Calor contínuo no óleo (170 bar)", "Φ", [RES["corte continuo"]["calor"]], "kW", "[7.1]"),
         ("Dissipação natural do tanque (ΔT = 25 K)", _s("Φ_tq"), [Q_tanque_kW], "kW", e1),
         ("Capacidade mínima do trocador (1,25×)", _s("Φ_troc"), [Q_cooler_spec], "kW", e1),
         ("Capacidade específica mínima (P_01)", _s("P_01"), [P01_spec], "kW/K", e1),
-        ("Temperatura de equilíbrio (trocador 195 W/K @ 35 °C)", _s("T_eq"), [T_eq_cat], "°C", e2),
+        ("Temperatura equilíbrio — ASA 0177 (280 W/K) limpo", _s("T_eq,limp"), [T_eq_cat], "°C", e2),
+        ("Temperatura equilíbrio — c/ poeira florestal 1,25×", _s("T_eq,suj"), [T_eq_sujo], "°C", e2),
+        ("Tempo até 65 °C em stall contínuo (190 bar)", _s("t_stall"), [t_stall_65_s], "s", "corte via TT1→PVPX"),
         ("Volume útil / total do reservatório", _s("V_tq"), [TERMICO["V_tanque_util_L"]], "L", "[adotado]"),
         ("Tempo de residência (V_tq / Q_P)", "τ", [tau_tq], "min", e2),
         ("Vazão nominal do filtro de retorno (≥ 2·Q_P)", _s("Q_F"), [FILTRO["Q_nom"]], "L/min", "2 × [2.2]"),
@@ -805,13 +847,13 @@ def _folha9(Rp):
     Rp.tabela(
         ["V_m [cm³/rev]", "n_motor [rpm]", "n_rolo [rpm]", "v_ponta [m/s]", "T_rolo [N·m]", "E_k [kJ]"],
         [[s["Vm"], s["n_m"], s["n_rolo"], s["v_ponta"], s["T_rolo"], s["E_kin"]] for s in SENS_VM],
-        [2.8, 2.8, 2.8, 2.9, 2.9, 2.8], legenda="Sensibilidade ao deslocamento do motor (Q = 35,4 L/min, polias Ø140→Ø160)",
+        [2.8, 2.8, 2.8, 2.9, 2.9, 2.8], legenda="Sensibilidade ao deslocamento do motor (Q_mot = 33,65 L/min úteis, polias Ø140→Ø160)",
         status=False,
     )
     Rp.tabela(
         ["p_P [bar]", "Δp_m [bar]", "P_eixo [kW]", "P_motor comb. [kW]", "P_rolo [kW]", "Calor Φ [kW]"],
         [[s["p_trab"], s["dp_m"], s["P_eixo"], s["P_motor"], s["P_rolo"], s["calor"]] for s in SENS_P],
-        [2.7, 2.7, 2.9, 3.2, 2.8, 2.7], legenda="Sensibilidade à pressão de trabalho (motor 14 cm³, 35,4 L/min)",
+        [2.7, 2.7, 2.9, 3.2, 2.8, 2.7], legenda="Sensibilidade à pressão de trabalho (motor 14 cm³, Q_P = 35,35 L/min / Q_mot = 33,65 L/min)",
         status=False,
     )
     Rp.figura(_fig_sensibilidade(), "Sensibilidade da velocidade/torque ao motor e da potência/demanda à pressão", largura_cm=16.5)
@@ -880,8 +922,9 @@ def _fecho(Rp, comp):
         "FIALHO, A. B. Automação Hidráulica: Projetos, Dimensionamento e Análise de Circuitos. 6ª ed. São Paulo: Érica.",
         "FOX, R. W.; McDONALD, A. T.; PRITCHARD, P. J. Introdução à Mecânica dos Fluidos. 8ª ed. LTC.",
         "BUDYNAS, R. G.; NISBETT, J. K. Shigley's Mechanical Engineering Design. 10th ed. McGraw-Hill (Cap. 17 — Correias).",
-        "DANFOSS. PVG 32 Proportional Valve Group — Technical Information 520L0344; Orbital Motors OMP/OMR/OMS.",
-        "ISO 1219-1 (simbologia hidráulica) e ISO 4406 (código de limpeza de fluidos hidráulicos).",
+        "DANFOSS. PVG 32 Proportional Valve — Technical Information 520L0344 (Rev GB, Apr 2010); PVE Series 4 — BC152886484010en (Apr 2020).",
+        "HYBEL. Catálogo Técnico de Motores Orbitais (Série H-OMS, p. 32). PARKER HANNIFIN. Catalog 4300 Seal-Lok ORFS & Diagnostic (p. A15, L5).",
+        "ISO 4413 (segurança de sistemas hidráulicos), ISO 13850 (parada de emergência), ISO 8434-3 (ORFS), ISO 1219-1 e ISO 4406.",
     ])
     Rp.h1("Anexo A — Lista de componentes", paisagem=True)
     Rp.tabela(
