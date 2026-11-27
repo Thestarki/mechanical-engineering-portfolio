@@ -171,7 +171,6 @@ $$
 
 #### Passo 2.3 — Justificativa da seleção do motor (`7.0`) e verificação mecânica das correias e carga radial (`7.1`)
 
-- **Por que NÃO manter o motor orbital `Hybel H-OMS 80` do CAD anterior?** Pelo catálogo real **Hybel Motores Orbitais (p. 32)**, o `H-OMS 80` tem $V_D = 80{,}5\text{ cm}^3/\text{rev}$ e limite de $810\text{ rpm}$. Com a vazão disponível, gira a apenas $404\text{ rpm}$ ($808\text{ rpm}$ no tambor mesmo usando multiplicação 2:1 `Ø160 → Ø80 mm` que viola o $D_{\text{mín}} = 125\text{ mm}$ da correia B), entregando apenas $16{,}5\text{ m/s}$ e $2{,}17\text{ kJ}$ — reprovando o requisito de corte florestal ($35\text{–}45\text{ m/s}$).
 - **Por que motor de engrenagens `14,0 cm³` (`Casappa PLM20.14` / `Rexroth AZMF-1X-014`) em vez de pistões axiais `14 cm³`?** O motor de pistões axiais custa $3\text{–}4\times$ mais e ganha apenas $+1{,}3\text{ m/s}$ ($40{,}8$ vs $39{,}5\text{ m/s}$). O motor de engrenagens externas Gr. 2 de $14{,}0\text{ cm}^3/\text{rev}$ atinge exatamente a rotação/torque calculados, suporta $n_{\text{máx}} = 3.500\text{ rpm}$ e $p_{\text{pico}} = 250\text{ bar}$, e aceita operação em vazio do governador ($3.600\text{ rpm}$ no motor térmico) com ampla folga:
 
 $$
